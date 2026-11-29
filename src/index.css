@@ -516,6 +516,14 @@
 
 .app-main-content .site-footer-brand { grid-column: auto; }
 
+.app-main-content .dashboard-stats-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.app-main-content .dashboard-stats-grid > :last-child {
+  grid-column: span 2;
+}
+
 @container app-content (min-width: 40rem) {
   .app-main-content .dashboard-stats-grid,
   .app-main-content .dashboard-quick-actions-grid,
@@ -535,6 +543,10 @@
   .app-main-content .admin-dashboard-stats-grid,
   .app-main-content .collaborator-dashboard-stats-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .app-main-content .dashboard-stats-grid > :last-child {
+    grid-column: auto;
   }
 }
 

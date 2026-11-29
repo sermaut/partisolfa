@@ -2,4 +2,5 @@
 - [x] Add role-aware navy navigation and color-coded dashboard indicators.
 - [x] Optimise the existing layout from 320 px to 1920 px without changing its approved visual identity.
 - [x] Validate public pages and the signed-in user dashboard at 13 widths, confirm no horizontal overflow, and keep the update unpublished.
+- [x] Show the five user dashboard metric cards in two mobile columns, with the final card spanning both columns and the existing icon/text alignment preserved.
 - [ ] Live-check admin and collaborator dashboards with authorized sessions — blocked because the available session has no access to those roles.
