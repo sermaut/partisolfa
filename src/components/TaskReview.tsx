@@ -29,7 +29,7 @@ export function TaskReview({ taskId, taskStatus }: { taskId: string; taskStatus:
 
   const save = async () => {
     setSaving(true);
-    const { error } = await (supabase as any).from("task_reviews").upsert({
+    const { error } = await supabase.from("task_reviews").upsert({
       task_id: taskId, user_id: user.id, rating, comment: comment.trim()
     }, { onConflict: "task_id,user_id" });
     if (error) toast({ title: "Não foi possível guardar", description: "Tente novamente mais tarde.", variant: "destructive" });
