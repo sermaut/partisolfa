@@ -91,7 +91,7 @@ export function Header() {
     navigate('/');
   };
 
-  const avatarUrl = (profile as any)?.avatar_url;
+  const avatarUrl = profile?.avatar_url;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-[100] border-b border-sidebar-border bg-sidebar text-sidebar-foreground shadow-md">
