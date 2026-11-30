@@ -411,7 +411,11 @@ export default function NovaSolicitacao() {
               <ResponsiveDialogSection delay={0.3}>
                 <div className="space-y-3">
                   <Label>Formato do Resultado *</Label>
-                  <RadioGroup value={resultFormat} onValueChange={(v) => setResultFormat(v as any)} className="space-y-2">
+                  <RadioGroup value={resultFormat} onValueChange={(value) => {
+                    if (value === 'pdf' || value === 'audio' || value === 'image') {
+                      setResultFormat(value);
+                    }
+                  }} className="space-y-2">
                     {[
                       { value: 'pdf', label: 'Partitura PDF', icon: FileText },
                       { value: 'audio', label: 'Áudio', icon: Headphones },
