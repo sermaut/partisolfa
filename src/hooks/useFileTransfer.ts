@@ -190,7 +190,7 @@ export function useFileTransfer() {
 
       if (error) throw error;
       return true;
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Delete error:', error);
       toast({
         title: 'Erro ao eliminar',
