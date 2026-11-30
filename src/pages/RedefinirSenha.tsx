@@ -78,10 +78,10 @@ export default function RedefinirSenha() {
       setTimeout(() => {
         navigate('/login');
       }, 3000);
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast({
         title: 'Erro ao redefinir',
-        description: error.message || 'Tente novamente mais tarde.',
+        description: error instanceof Error ? error.message : 'Tente novamente mais tarde.',
         variant: 'destructive',
       });
     } finally {
