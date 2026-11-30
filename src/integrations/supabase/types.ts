@@ -237,6 +237,36 @@ export type Database = {
           },
         ]
       }
+      task_reviews: {
+        Row: {
+          id: string
+          task_id: string
+          user_id: string
+          rating: number
+          comment: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          task_id: string
+          user_id: string
+          rating: number
+          comment: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          task_id?: string
+          user_id?: string
+          rating?: number
+          comment?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       task_files: {
         Row: {
           created_at: string
