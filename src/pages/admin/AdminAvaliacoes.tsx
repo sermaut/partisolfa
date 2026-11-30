@@ -21,8 +21,8 @@ export default function AdminAvaliacoes() {
     if (isLoading) return;
     if (!user) { navigate("/login"); return; }
     if (!isAdmin) { navigate("/dashboard"); return; }
-    (supabase as any).from("task_reviews").select("*").order("created_at", { ascending: false })
-      .then(({ data, error }: any) => {
+    supabase.from("task_reviews").select("*").order("created_at", { ascending: false })
+      .then(({ data, error }) => {
         if (error) toast({ title: "Erro", description: "Não foi possível carregar as avaliações.", variant: "destructive" });
         else setItems(data || []);
         setLoading(false);
