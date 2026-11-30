@@ -30,10 +30,10 @@ export default function RecuperarSenha() {
         title: 'E-mail enviado!',
         description: 'Verifique a sua caixa de entrada para redefinir a palavra-passe.',
       });
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast({
         title: 'Erro ao enviar e-mail',
-        description: error.message || 'Tente novamente mais tarde.',
+        description: error instanceof Error ? error.message : 'Tente novamente mais tarde.',
         variant: 'destructive',
       });
     } finally {
