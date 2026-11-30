@@ -571,6 +571,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.app-main-content .dashboard-quick-actions-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .app-main-content .dashboard-stats-grid > :last-child {
   grid-column: span 2;
 }
@@ -587,6 +591,7 @@
   }
 
   .app-main-content .site-footer-brand { grid-column: span 2; }
+  .app-main-content .dashboard-quick-actions-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @container app-content (min-width: 64rem) {
@@ -610,7 +615,7 @@
 }
 
 @container app-content (min-width: 72rem) {
-  .app-main-content .dashboard-quick-actions-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .app-main-content .dashboard-quick-actions-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 @container app-content (min-width: 70rem) {

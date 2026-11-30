@@ -6,9 +6,6 @@ import {
   CreditCard, 
   Clock, 
   CheckCircle, 
-  AlertCircle,
-  Download,
-  Music,
   FileMusic,
   Wallet,
   History,
@@ -45,26 +42,11 @@ interface Notification {
   created_at: string;
 }
 
-const statusConfig = {
-  pending: { label: 'Pendente', class: 'status-pending', cardTone: 'orange', icon: Clock },
-  in_progress: { label: 'Em Progresso', class: 'status-progress', cardTone: 'blue', icon: AlertCircle },
-  completed: { label: 'Concluída', class: 'status-completed', cardTone: 'green', icon: CheckCircle },
-  cancelled: { label: 'Cancelada', class: 'status-cancelled', cardTone: 'red', icon: AlertCircle },
-};
-
-const serviceLabels: Record<string, string> = {
-  aperfeicoamento: 'Aperfeiçoamento (legado)',
-  arranjo: 'Arranjo Musical',
-  transposicao: 'Transposição Musical',
-  acc: 'Criação de ACCs (legado)',
-};
-
 
 export default function Dashboard() {
   const { user, profile, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const [tasks, setTasks] = useState<Task[]>([]);
   const [allTasks, setAllTasks] = useState<Task[]>([]);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -84,16 +66,6 @@ export default function Dashboard() {
 
   const fetchData = async () => {
     try {
-      // Fetch recent tasks (limited)
-      const { data: tasksData, error: tasksError } = await supabase
-        .from('tasks')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(5);
-
-      if (tasksError) throw tasksError;
-      setTasks(tasksData || []);
-
       // Fetch all tasks for statistics
       const { data: allTasksData, error: allTasksError } = await supabase
         .from('tasks')
@@ -148,17 +120,6 @@ export default function Dashboard() {
       });
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const markNotificationAsRead = async (id: string) => {
-    const { error } = await supabase
-      .from('notifications')
-      .update({ is_read: true })
-      .eq('id', id);
-
-    if (!error) {
-      setNotifications(prev => prev.filter(n => n.id !== id));
     }
   };
 
@@ -375,117 +336,22 @@ export default function Dashboard() {
               <span>Ver Histórico</span>
             </Link>
           </Button>
+
+          <Button variant="outline" size="lg" asChild className="h-auto py-6 flex-col gap-2 border-destructive bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:text-destructive-foreground">
+            <Link to="/notificacoes">
+              <Bell className="w-6 h-6" />
+              <span>Notificações</span>
+            </Link>
+          </Button>
+
+          <Button variant="outline" size="lg" asChild className="h-auto py-6 flex-col gap-2 border-success bg-success text-success-foreground hover:bg-success/90 hover:text-success-foreground">
+            <Link to="/solicitacoes">
+              <FileMusic className="w-6 h-6" />
+              <span>Solicitações Recentes</span>
+            </Link>
+          </Button>
         </motion.div>
 
-        {/* Notifications */}
-        {notifications.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45 }}
-            className="mb-8"
-          >
-            <h2 className="font-display text-xl font-semibold mb-4">Notificações</h2>
-            <div className="space-y-3">
-              {notifications.map((notif) => (
-                <div
-                  key={notif.id}
-                  className="brand-card brand-card--blue rounded-xl p-4 flex items-start justify-between gap-4"
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="brand-card-icon w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Bell className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="font-medium">{notif.title}</p>
-                      <p className="brand-card-muted text-sm">{notif.message}</p>
-                    </div>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                  className="text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground"
-                    onClick={() => markNotificationAsRead(notif.id)}
-                  >
-                    Marcar lida
-                  </Button>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        )}
-
-        {/* Recent Tasks */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-        >
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display text-xl font-semibold">Solicitações Recentes</h2>
-            <Button variant="ghost" size="sm" asChild>
-              <Link to="/historico">Ver todas</Link>
-            </Button>
-          </div>
-
-          {tasks.length === 0 ? (
-            <div className="glass-card rounded-xl p-12 text-center">
-              <Music className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-              <h3 className="font-display text-lg font-semibold mb-2">
-                Nenhuma solicitação ainda
-              </h3>
-              <p className="text-muted-foreground mb-4">
-                Comece criando a sua primeira solicitação de serviço musical.
-              </p>
-              <Button variant="premium" asChild disabled={(profile?.credits || 0) < 1}>
-                <Link to="/nova-solicitacao">
-                  <Plus className="w-4 h-4 mr-2" />
-                  Nova Solicitação
-                </Link>
-              </Button>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {tasks.map((task) => {
-                const status = statusConfig[task.status as keyof typeof statusConfig];
-                const StatusIcon = status.icon;
-                
-                return (
-                  <Link
-                    key={task.id}
-                    to={`/tarefa/${task.id}`}
-                    className={`brand-card brand-card--${status.cardTone} rounded-xl p-4 flex items-center justify-between gap-4 hover:border-primary/50 transition-colors block`}
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className="brand-card-icon w-10 h-10 rounded-xl flex items-center justify-center">
-                        {task.service_type === 'arranjo' ? (
-                          <FileMusic className="w-5 h-5" />
-                        ) : (
-                          <Music className="w-5 h-5" />
-                        )}
-                      </div>
-                      <div>
-                        <p className="font-medium">{task.title}</p>
-                        <p className="brand-card-muted text-sm">
-                          {serviceLabels[task.service_type as keyof typeof serviceLabels]}
-                        </p>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-center gap-4">
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${status.class}`}>
-                        {status.label}
-                      </span>
-                      {task.status === 'completed' && (
-                        <Download className="w-5 h-5 text-success-foreground" />
-                      )}
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          )}
-        </motion.div>
       </div>
     </Layout>
   );

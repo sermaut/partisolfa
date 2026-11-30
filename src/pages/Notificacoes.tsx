@@ -277,16 +277,16 @@ export default function Notificacoes() {
                 <motion.div
                   key={notification.id}
                   whileTap={{ scale: 0.99 }}
-                  className={`brand-card brand-card--${notification.is_read ? 'cyan' : 'blue'} rounded-xl p-4 transition-colors cursor-pointer hover:border-primary/30`}
+                  className={`surface-${notification.is_read ? 'cyan' : 'blue'} rounded-xl p-4 transition-colors cursor-pointer hover:border-primary/30`}
                   onClick={() => openNotification(notification)}
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-3 min-w-0">
                       <div className="mt-1 shrink-0">
                         {notification.is_read ? (
-                          <CheckCircle className="w-4 h-4 text-primary-foreground/75" />
+                          <CheckCircle className="w-4 h-4 text-info" />
                         ) : (
-                          <Circle className="w-4 h-4 text-primary-foreground fill-primary-foreground" />
+                          <Circle className="w-4 h-4 text-primary fill-primary" />
                         )}
                       </div>
                       <div className="min-w-0">
@@ -306,7 +306,7 @@ export default function Notificacoes() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-8 w-8 text-primary-foreground/80 hover:text-destructive shrink-0"
+                      className="h-8 w-8 text-muted-foreground hover:text-destructive shrink-0"
                       onClick={(e) => {
                         e.stopPropagation();
                         deleteNotification(notification.id);
