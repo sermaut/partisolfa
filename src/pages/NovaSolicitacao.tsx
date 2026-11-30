@@ -304,24 +304,24 @@ export default function NovaSolicitacao() {
                   key={service.key}
                   type="button"
                   onClick={() => setServiceType(service.key)}
-                  className={`glass-card rounded-xl p-6 text-left transition-all relative ${
-                    serviceType === service.key ? 'ring-2 ring-primary border-primary' : 'hover:border-primary/50'
+                  aria-pressed={serviceType === service.key}
+                  className={`service-choice-card service-choice-card--${service.key} rounded-xl p-6 text-left relative ${
+                    serviceType === service.key ? 'is-selected' : ''
                   }`}
                 >
                   <div className="flex flex-col gap-3">
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                      serviceType === service.key ? 'bg-primary' : 'bg-primary/20'
-                    }`}>
-                      <service.icon className={`w-6 h-6 ${serviceType === service.key ? 'text-primary-foreground' : 'text-primary'}`} />
+                    <div className="service-choice-icon w-12 h-12 rounded-xl flex items-center justify-center">
+                      <service.icon className="w-6 h-6" />
                     </div>
                     <div>
                       <p className="font-semibold">{service.label}</p>
                       <p className="text-sm text-muted-foreground">{service.desc}</p>
-                      <p className="text-sm font-medium text-primary mt-2">{service.cost}</p>
+                      <p className="service-choice-cost text-sm font-semibold mt-2">{service.cost}</p>
                       <p className="text-xs text-muted-foreground mt-1">Prazo máximo: 3 dias</p>
+                      <p className="service-choice-hint">{serviceType === service.key ? 'Serviço selecionado' : 'Selecionar este serviço'}</p>
                     </div>
                   </div>
-                  {serviceType === service.key && <CheckCircle className="absolute top-4 right-4 w-5 h-5 text-primary" />}
+                  {serviceType === service.key && <CheckCircle className="service-choice-selected absolute top-4 right-4 w-5 h-5" />}
                 </button>
               ))}
             </div>

@@ -62,7 +62,7 @@ export default function Servicos() {
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <motion.article key={service.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .12 }} className={`relative rounded-2xl border bg-white p-7 shadow-[0_18px_45px_-30px_rgba(15,35,65,.5)] sm:p-8 ${service.popular ? 'border-blue-300 ring-1 ring-blue-100' : 'border-slate-200'}`}>
+                <motion.article key={service.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .12 }} className={`service-showcase-card service-showcase-card--${service.id} relative rounded-2xl border p-7 shadow-[0_18px_45px_-30px_rgba(15,35,65,.5)] sm:p-8 ${service.popular ? 'ring-1 ring-blue-200' : ''}`}>
                   {service.popular && <div className="absolute -top-3 left-7 inline-flex items-center gap-1 rounded-full bg-[#ffc629] px-4 py-1.5 text-xs font-extrabold text-[#17243a]"><Star className="h-3.5 w-3.5" /> Mais solicitado</div>}
                   <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${service.accent === 'blue' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}><Icon className="h-7 w-7" /></div>
                   <h2 className="text-2xl font-extrabold">{service.title}</h2>
@@ -85,7 +85,7 @@ export default function Servicos() {
           <div className="container mx-auto max-w-5xl">
             <div className="mb-10 text-center"><h2 className="text-3xl font-extrabold">Porque escolher a <span className="text-blue-700">PARTISOLFA</span>?</h2><p className="mt-3 text-slate-600">Um processo simples, acompanhado e transparente.</p></div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {benefits.map(({ icon: Icon, title, description }) => <div key={title} className="rounded-2xl border border-slate-200 p-6"><div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><Icon className="h-5 w-5" /></div><h3 className="font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{description}</p></div>)}
+              {benefits.map(({ icon: Icon, title, description }) => <div key={title} className="service-benefit-card rounded-2xl border p-6"><div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><Icon className="h-5 w-5" /></div><h3 className="font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{description}</p></div>)}
             </div>
           </div>
         </section>

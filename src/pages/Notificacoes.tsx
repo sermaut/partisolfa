@@ -277,7 +277,7 @@ export default function Notificacoes() {
                 <motion.div
                   key={notification.id}
                   whileTap={{ scale: 0.99 }}
-                  className={`surface-${notification.is_read ? 'cyan' : 'blue'} rounded-xl p-4 transition-colors cursor-pointer hover:border-primary/30`}
+                  className={`notification-list-card surface-${notification.is_read ? 'cyan' : 'blue'} rounded-xl p-4 transition-colors cursor-pointer hover:border-primary/30`}
                   onClick={() => openNotification(notification)}
                 >
                   <div className="flex items-start justify-between gap-4">
