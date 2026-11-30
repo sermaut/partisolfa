@@ -913,5 +913,14 @@ thead tr th { border-bottom: 1px solid hsl(var(--border)); }
 main section { scroll-margin-top: 6rem; }
 
 @media (max-width: 640px) {
+  .dashboard-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-section-tag {
+    margin-top: 0.15rem;
+  }
+
   .container { width: 100%; }
 }
