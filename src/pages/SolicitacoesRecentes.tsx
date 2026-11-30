@@ -39,10 +39,10 @@ interface Task {
 }
 
 const statusConfig = {
-  pending: { label: 'Pendente', class: 'status-pending', cardTone: 'orange', icon: Clock },
-  in_progress: { label: 'Em Progresso', class: 'status-progress', cardTone: 'blue', icon: AlertCircle },
-  completed: { label: 'Concluída', class: 'status-completed', cardTone: 'green', icon: CheckCircle },
-  cancelled: { label: 'Cancelada', class: 'status-cancelled', cardTone: 'red', icon: XCircle },
+  pending: { label: 'Pendente', class: 'status-pending', surfaceTone: 'orange', icon: Clock },
+  in_progress: { label: 'Em Progresso', class: 'status-progress', surfaceTone: 'blue', icon: AlertCircle },
+  completed: { label: 'Concluída', class: 'status-completed', surfaceTone: 'green', icon: CheckCircle },
+  cancelled: { label: 'Cancelada', class: 'status-cancelled', surfaceTone: 'pink', icon: XCircle },
 };
 
 const serviceLabels: Record<string, string> = {
@@ -210,7 +210,7 @@ export default function SolicitacoesRecentes() {
                 return (
                   <div
                     key={task.id}
-                    className={`brand-card brand-card--${status?.cardTone || 'blue'} rounded-xl p-5`}
+                    className={`surface-${status?.surfaceTone || 'blue'} rounded-xl p-5`}
                   >
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex items-start gap-4">
