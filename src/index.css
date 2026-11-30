@@ -224,61 +224,49 @@
   }
 
   .metric-card {
-    border: 1px solid transparent;
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
     box-shadow: var(--shadow-card);
-    color: hsl(var(--primary-foreground));
+    color: hsl(var(--foreground));
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   }
 
-  .metric-card--blue {
-    background: hsl(var(--primary));
-    border-color: hsl(var(--primary));
-  }
-
-  .metric-card--green {
-    background: hsl(var(--success));
-    border-color: hsl(var(--success));
-    color: hsl(var(--success-foreground));
-  }
-
-  .metric-card--orange {
-    background: hsl(var(--warning));
-    border-color: hsl(var(--warning));
-    color: hsl(var(--warning-foreground));
-  }
-
-  .metric-card--violet {
-    background: hsl(var(--report));
-    border-color: hsl(var(--report));
-    color: hsl(var(--report-foreground));
-  }
-
-  .metric-card--red {
-    background: hsl(var(--destructive));
-    border-color: hsl(var(--destructive));
-    color: hsl(var(--destructive-foreground));
-  }
+  .metric-card--blue { background: hsl(var(--surface-blue)); border-color: hsl(var(--primary) / 0.24); }
+  .metric-card--green { background: hsl(var(--surface-green)); border-color: hsl(var(--success) / 0.24); }
+  .metric-card--orange { background: hsl(var(--surface-orange)); border-color: hsl(var(--warning) / 0.24); }
+  .metric-card--violet { background: hsl(var(--surface-violet)); border-color: hsl(var(--report) / 0.24); }
+  .metric-card--red { background: hsl(var(--surface-pink)); border-color: hsl(var(--destructive) / 0.22); }
 
   .brand-card {
-    border: 1px solid transparent;
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
     box-shadow: var(--shadow-card);
+    color: hsl(var(--foreground));
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   }
 
-  .brand-card--blue { background: hsl(var(--primary)); border-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
-  .brand-card--cyan { background: hsl(var(--info)); border-color: hsl(var(--info)); color: hsl(var(--info-foreground)); }
-  .brand-card--green { background: hsl(var(--success)); border-color: hsl(var(--success)); color: hsl(var(--success-foreground)); }
-  .brand-card--orange { background: hsl(var(--warning)); border-color: hsl(var(--warning)); color: hsl(var(--warning-foreground)); }
-  .brand-card--violet { background: hsl(var(--report)); border-color: hsl(var(--report)); color: hsl(var(--report-foreground)); }
-  .brand-card--red { background: hsl(var(--destructive)); border-color: hsl(var(--destructive)); color: hsl(var(--destructive-foreground)); }
+  .brand-card--blue { background: hsl(var(--surface-blue)); border-color: hsl(var(--primary) / 0.24); }
+  .brand-card--cyan { background: hsl(var(--surface-cyan)); border-color: hsl(var(--info) / 0.24); }
+  .brand-card--green { background: hsl(var(--surface-green)); border-color: hsl(var(--success) / 0.24); }
+  .brand-card--orange { background: hsl(var(--surface-orange)); border-color: hsl(var(--warning) / 0.24); }
+  .brand-card--violet { background: hsl(var(--surface-violet)); border-color: hsl(var(--report) / 0.24); }
+  .brand-card--red { background: hsl(var(--surface-pink)); border-color: hsl(var(--destructive) / 0.22); }
 
-  .brand-card-muted { color: currentColor; opacity: 0.84; }
-  .brand-card-icon { display: inline-flex; align-items: center; justify-content: center; background: hsl(var(--primary-foreground) / 0.15); color: currentColor; }
+  .brand-card-muted { color: hsl(var(--foreground)); opacity: 0.78; }
+  .brand-card-icon { display: inline-flex; align-items: center; justify-content: center; background: hsl(var(--primary) / 0.10); color: hsl(var(--primary)); }
 
-  .brand-details-card { overflow: hidden; }
-  .brand-details-card--blue > summary { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
-  .brand-details-card--cyan > summary { background: hsl(var(--info)); color: hsl(var(--info-foreground)); }
-  .brand-details-card--violet > summary { background: hsl(var(--report)); color: hsl(var(--report-foreground)); }
-  .brand-details-card--green > summary { background: hsl(var(--success)); color: hsl(var(--success-foreground)); }
-  .brand-details-card > summary .text-muted-foreground { color: currentColor; opacity: 0.84; }
+  .brand-card--cyan .brand-card-icon { background: hsl(var(--info) / 0.12); color: hsl(var(--info)); }
+  .brand-card--green .brand-card-icon { background: hsl(var(--success) / 0.12); color: hsl(var(--success)); }
+  .brand-card--orange .brand-card-icon { background: hsl(var(--warning) / 0.12); color: hsl(var(--warning)); }
+  .brand-card--violet .brand-card-icon { background: hsl(var(--report) / 0.12); color: hsl(var(--report)); }
+  .brand-card--red .brand-card-icon { background: hsl(var(--destructive) / 0.12); color: hsl(var(--destructive)); }
+
+  .brand-details-card { overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+  .brand-details-card--blue > summary { background: hsl(var(--surface-blue)); color: hsl(var(--foreground)); }
+  .brand-details-card--cyan > summary { background: hsl(var(--surface-cyan)); color: hsl(var(--foreground)); }
+  .brand-details-card--violet > summary { background: hsl(var(--surface-violet)); color: hsl(var(--foreground)); }
+  .brand-details-card--green > summary { background: hsl(var(--surface-green)); color: hsl(var(--foreground)); }
+  .brand-details-card > summary .text-muted-foreground { color: currentColor; opacity: 0.78; }
 
   .icon-container-premium,
   .icon-container-success,
@@ -304,9 +292,13 @@
   }
 
   .stat-card:hover,
-  .glass-card:hover {
+  .glass-card:hover,
+  .metric-card:hover,
+  .brand-card:hover,
+  .brand-details-card:hover {
     border-color: hsl(var(--primary) / 0.42);
     box-shadow: var(--shadow-elevated);
+    transform: translateY(-1px);
   }
 
   .animated-border {
