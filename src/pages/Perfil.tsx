@@ -45,8 +45,8 @@ export default function Perfil() {
 
     if (profile) {
       setFullName(profile.full_name || '');
-      setPhone((profile as any).phone || '');
-      setAvatarUrl((profile as any).avatar_url || null);
+      setPhone(profile.phone || '');
+      setAvatarUrl(profile.avatar_url || null);
       fetchReferralData();
     }
   }, [profile, user, authLoading, navigate]);

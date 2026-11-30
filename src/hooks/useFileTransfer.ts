@@ -53,11 +53,11 @@ export function useFileTransfer() {
       onProgress?.(100);
       
       return data.path;
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Upload error:', error);
       toast({
         title: 'Erro no upload',
-        description: error.message || 'Não foi possível enviar o ficheiro.',
+        description: error instanceof Error ? error.message : 'Não foi possível enviar o ficheiro.',
         variant: 'destructive',
       });
       return null;
@@ -154,11 +154,11 @@ export function useFileTransfer() {
 
       setDownloadProgress(100);
       return true;
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Download error:', error);
       toast({
         title: 'Erro no download',
-        description: error.message || 'Não foi possível descarregar o ficheiro.',
+        description: error instanceof Error ? error.message : 'Não foi possível descarregar o ficheiro.',
         variant: 'destructive',
       });
       return false;
@@ -190,11 +190,11 @@ export function useFileTransfer() {
 
       if (error) throw error;
       return true;
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Delete error:', error);
       toast({
         title: 'Erro ao eliminar',
-        description: error.message || 'Não foi possível eliminar o ficheiro.',
+        description: error instanceof Error ? error.message : 'Não foi possível eliminar o ficheiro.',
         variant: 'destructive',
       });
       return false;

@@ -256,7 +256,7 @@ export default function AdminTarefas() {
       })
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'task_files' }, (payload) => {
         // If viewing a task detail, refresh its files
-        if (selectedTask && payload.new && (payload.new as any).task_id === selectedTask.id) {
+        if (selectedTask && payload.new && payload.new.task_id === selectedTask.id) {
           openTaskDetail(selectedTask);
         }
       })
