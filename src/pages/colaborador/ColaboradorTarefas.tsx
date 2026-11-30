@@ -453,23 +453,24 @@ export default function ColaboradorTarefas() {
   const renderAssignmentCard = (assignment: TaskAssignment) => {
     const ServiceIcon = serviceConfig[assignment.task?.service_type as keyof typeof serviceConfig]?.icon || Music;
     const serviceLabel = serviceConfig[assignment.task?.service_type as keyof typeof serviceConfig]?.label || 'Serviço';
+    const cardTone = assignment.status === 'pending' ? 'orange' : assignment.status === 'accepted' ? 'blue' : assignment.status === 'completed' ? 'green' : 'red';
     
     return (
       <motion.div
         key={assignment.id}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="bg-card rounded-xl border border-border p-4"
+        className={`brand-card brand-card--${cardTone} rounded-xl p-4`}
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-4">
-            <div className="p-3 rounded-xl bg-primary/10">
-              <ServiceIcon className="w-6 h-6 text-primary" />
+            <div className="brand-card-icon p-3 rounded-xl">
+              <ServiceIcon className="w-6 h-6" />
             </div>
             <div>
               <p className="font-semibold">{assignment.task?.title}</p>
-              <p className="text-sm text-muted-foreground">{serviceLabel}</p>
-              <p className="text-xs text-muted-foreground mt-1">
+              <p className="brand-card-muted text-sm">{serviceLabel}</p>
+              <p className="brand-card-muted text-xs mt-1">
                 Atribuída em {format(new Date(assignment.assigned_at), "d 'de' MMMM", { locale: pt })}
               </p>
             </div>

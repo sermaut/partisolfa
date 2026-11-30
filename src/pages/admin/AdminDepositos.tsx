@@ -63,9 +63,9 @@ interface Deposit {
 }
 
 const statusConfig = {
-  pending: { label: 'Pendente', class: 'status-pending', icon: Clock },
-  approved: { label: 'Aprovado', class: 'status-completed', icon: CheckCircle },
-  rejected: { label: 'Rejeitado', class: 'status-cancelled', icon: XCircle },
+  pending: { label: 'Pendente', class: 'status-pending', cardTone: 'orange', icon: Clock },
+  approved: { label: 'Aprovado', class: 'status-completed', cardTone: 'green', icon: CheckCircle },
+  rejected: { label: 'Rejeitado', class: 'status-cancelled', cardTone: 'red', icon: XCircle },
 };
 
 export default function AdminDepositos() {
@@ -337,21 +337,21 @@ export default function AdminDepositos() {
                 return (
                   <div
                     key={deposit.id}
-                    className="glass-card rounded-xl p-5"
+                    className={`brand-card brand-card--${status.cardTone} rounded-xl p-5`}
                   >
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
-                          <CreditCard className="w-6 h-6 text-accent" />
+                        <div className="brand-card-icon w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                          <CreditCard className="w-6 h-6" />
                         </div>
                         <div>
                           <h3 className="font-semibold">
                             {deposit.amount_kz.toLocaleString()} Kz → {deposit.credits_amount} créditos
                           </h3>
-                          <p className="text-sm text-muted-foreground">
+                          <p className="brand-card-muted text-sm">
                             {formatDate(deposit.created_at)}
                           </p>
-                          <p className="text-sm text-primary mt-1">
+                          <p className="brand-card-muted text-sm mt-1">
                             {deposit.profiles?.full_name} ({deposit.profiles?.email})
                           </p>
                         </div>

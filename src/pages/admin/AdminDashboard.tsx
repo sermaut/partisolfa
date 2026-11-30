@@ -220,125 +220,125 @@ export default function AdminDashboard() {
           </div>
 
           {/* Quick Links */}
-          <Link to="/admin/avaliacoes" className="glass-card surface-violet p-5 mb-5 flex items-center justify-between hover:border-primary/50"><span className="flex items-center gap-3"><MessageSquare className="text-report" /><span><strong>Avaliações dos clientes</strong><span className="block text-sm text-muted-foreground">Gerir comentários e satisfação</span></span></span><ArrowRight className="text-primary" /></Link>
+          <Link to="/admin/avaliacoes" className="brand-card brand-card--violet p-5 mb-5 flex items-center justify-between hover:border-primary/50"><span className="flex items-center gap-3"><MessageSquare className="text-report-foreground" /><span><strong>Avaliações dos clientes</strong><span className="brand-card-muted block text-sm">Gerir comentários e satisfação</span></span></span><ArrowRight className="text-report-foreground" /></Link>
           <div className="admin-dashboard-actions grid gap-4">
             <Link
               to="/admin/tarefas"
-              className="glass-card surface-blue p-6 hover:border-primary/50 transition-colors group"
+              className="brand-card brand-card--blue p-6 hover:border-primary/50 transition-colors group"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                    <ClipboardList className="w-6 h-6 text-primary" />
+                  <div className="brand-card-icon w-12 h-12 rounded-md flex items-center justify-center group-hover:bg-primary-foreground/20 transition-colors">
+                    <ClipboardList className="w-6 h-6" />
                   </div>
                   <div>
                     <h3 className="font-semibold">Gerir Tarefas</h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="brand-card-muted text-sm">
                       Ver e processar solicitações
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <ArrowRight className="w-5 h-5 brand-card-muted transition-colors" />
               </div>
             </Link>
 
             <Link
               to="/admin/depositos"
-              className="glass-card surface-orange p-6 hover:border-primary/50 transition-colors group"
+              className="brand-card brand-card--orange p-6 hover:border-primary/50 transition-colors group"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-md bg-warning/10 flex items-center justify-center group-hover:bg-warning/20 transition-colors">
-                    <CreditCard className="w-6 h-6 text-warning" />
+                  <div className="brand-card-icon w-12 h-12 rounded-md flex items-center justify-center group-hover:bg-primary-foreground/20 transition-colors">
+                    <CreditCard className="w-6 h-6" />
                   </div>
                   <div>
                     <h3 className="font-semibold">Gerir Depósitos</h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="brand-card-muted text-sm">
                       Aprovar pedidos de depósito
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <ArrowRight className="w-5 h-5 brand-card-muted transition-colors" />
               </div>
             </Link>
 
             <Link
               to="/admin/usuarios"
-              className="glass-card surface-green p-6 hover:border-primary/50 transition-colors group"
+              className="brand-card brand-card--green p-6 hover:border-primary/50 transition-colors group"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-md bg-success/10 flex items-center justify-center group-hover:bg-success/20 transition-colors">
-                    <Users className="w-6 h-6 text-success" />
+                  <div className="brand-card-icon w-12 h-12 rounded-md flex items-center justify-center group-hover:bg-primary-foreground/20 transition-colors">
+                    <Users className="w-6 h-6" />
                   </div>
                   <div>
                     <h3 className="font-semibold">Usuários</h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="brand-card-muted text-sm">
                       {stats.totalUsers} usuários registados
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <ArrowRight className="w-5 h-5 brand-card-muted transition-colors" />
               </div>
             </Link>
 
             <Link
               to="/admin/referrals"
-              className="glass-card surface-violet p-6 hover:border-primary/50 transition-colors group"
+              className="brand-card brand-card--violet p-6 hover:border-primary/50 transition-colors group"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-md bg-report/10 flex items-center justify-center group-hover:bg-report/20 transition-colors">
-                    <Gift className="w-6 h-6 text-report" />
+                  <div className="brand-card-icon w-12 h-12 rounded-md flex items-center justify-center group-hover:bg-primary-foreground/20 transition-colors">
+                    <Gift className="w-6 h-6" />
                   </div>
                   <div>
                     <h3 className="font-semibold">Referências</h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="brand-card-muted text-sm">
                       {stats.awardedReferrals}/{stats.totalReferrals} com bónus
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <ArrowRight className="w-5 h-5 brand-card-muted transition-colors" />
               </div>
             </Link>
 
             <Link
               to="/admin/colaboradores"
-              className="glass-card rounded-xl p-6 hover:border-primary/50 transition-colors group"
+              className="brand-card brand-card--cyan rounded-xl p-6 hover:border-primary/50 transition-colors group"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-md bg-info/10 flex items-center justify-center group-hover:bg-info/20 transition-colors">
-                    <UserCog className="w-6 h-6 text-info" />
+                  <div className="brand-card-icon w-12 h-12 rounded-md flex items-center justify-center group-hover:bg-primary-foreground/20 transition-colors">
+                    <UserCog className="w-6 h-6" />
                   </div>
                   <div>
                     <h3 className="font-semibold">Colaboradores</h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="brand-card-muted text-sm">
                       {stats.totalCollaborators} colaborador{stats.totalCollaborators !== 1 ? 'es' : ''}
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <ArrowRight className="w-5 h-5 brand-card-muted transition-colors" />
               </div>
             </Link>
 
             <Link
               to="/admin/levantamentos"
-              className="glass-card rounded-xl p-6 hover:border-primary/50 transition-colors group"
+              className="brand-card brand-card--orange rounded-xl p-6 hover:border-primary/50 transition-colors group"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-md bg-warning/10 flex items-center justify-center group-hover:bg-warning/20 transition-colors">
-                    <Wallet className="w-6 h-6 text-warning" />
+                  <div className="brand-card-icon w-12 h-12 rounded-md flex items-center justify-center group-hover:bg-primary-foreground/20 transition-colors">
+                    <Wallet className="w-6 h-6" />
                   </div>
                   <div>
                     <h3 className="font-semibold">Levantamentos</h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="brand-card-muted text-sm">
                       {stats.pendingWithdrawals} pendente{stats.pendingWithdrawals !== 1 ? 's' : ''}
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <ArrowRight className="w-5 h-5 brand-card-muted transition-colors" />
               </div>
             </Link>
           </div>

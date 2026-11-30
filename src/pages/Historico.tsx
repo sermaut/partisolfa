@@ -35,10 +35,10 @@ interface Task {
 }
 
 const statusConfig = {
-  pending: { label: 'Pendente', class: 'status-pending', icon: Clock },
-  in_progress: { label: 'Em Progresso', class: 'status-progress', icon: AlertCircle },
-  completed: { label: 'Concluída', class: 'status-completed', icon: CheckCircle },
-  cancelled: { label: 'Cancelada', class: 'status-cancelled', icon: AlertCircle },
+  pending: { label: 'Pendente', class: 'status-pending', cardTone: 'orange', icon: Clock },
+  in_progress: { label: 'Em Progresso', class: 'status-progress', cardTone: 'blue', icon: AlertCircle },
+  completed: { label: 'Concluída', class: 'status-completed', cardTone: 'green', icon: CheckCircle },
+  cancelled: { label: 'Cancelada', class: 'status-cancelled', cardTone: 'red', icon: AlertCircle },
 };
 
 const serviceLabels: Record<string, string> = {
@@ -210,23 +210,23 @@ export default function Historico() {
                   >
                     <Link
                       to={`/tarefa/${task.id}`}
-                      className="glass-card rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary/50 transition-colors block"
+                      className={`brand-card brand-card--${status.cardTone} rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary/50 transition-colors block`}
                     >
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-gold/20 flex items-center justify-center flex-shrink-0">
+                        <div className="brand-card-icon w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
                           {task.service_type === 'arranjo' ? (
-                            <FileMusic className="w-6 h-6 text-primary" />
+                            <FileMusic className="w-6 h-6" />
                           ) : (
-                            <Music className="w-6 h-6 text-primary" />
+                            <Music className="w-6 h-6" />
                           )}
                         </div>
                         <div>
                           <h3 className="font-semibold mb-1">{task.title}</h3>
-                          <p className="text-sm text-muted-foreground mb-2">
+                          <p className="brand-card-muted text-sm mb-2">
                             {serviceLabels[task.service_type as keyof typeof serviceLabels]}
                           </p>
                           {task.description && (
-                            <p className="text-sm text-muted-foreground line-clamp-1 max-w-md">
+                            <p className="brand-card-muted text-sm line-clamp-1 max-w-md">
                               {task.description}
                             </p>
                           )}
@@ -234,7 +234,7 @@ export default function Historico() {
                       </div>
 
                       <div className="flex items-center gap-4 md:flex-shrink-0">
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <div className="brand-card-muted flex items-center gap-2 text-sm">
                           <Calendar className="w-4 h-4" />
                           {formatDate(task.created_at)}
                         </div>
@@ -243,7 +243,7 @@ export default function Historico() {
                           {status.label}
                         </span>
                         {task.status === 'completed' && (
-                          <Download className="w-5 h-5 text-success" />
+                          <Download className="w-5 h-5 text-success-foreground" />
                         )}
                       </div>
                     </Link>

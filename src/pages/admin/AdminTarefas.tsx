@@ -101,10 +101,10 @@ interface Collaborator {
 }
 
 const statusConfig = {
-  pending: { label: 'Pendente', class: 'status-pending', icon: Clock },
-  in_progress: { label: 'Em Progresso', class: 'status-progress', icon: AlertCircle },
-  completed: { label: 'Concluída', class: 'status-completed', icon: CheckCircle },
-  cancelled: { label: 'Cancelada', class: 'status-cancelled', icon: AlertCircle },
+  pending: { label: 'Pendente', class: 'status-pending', cardTone: 'orange', icon: Clock },
+  in_progress: { label: 'Em Progresso', class: 'status-progress', cardTone: 'blue', icon: AlertCircle },
+  completed: { label: 'Concluída', class: 'status-completed', cardTone: 'green', icon: CheckCircle },
+  cancelled: { label: 'Cancelada', class: 'status-cancelled', cardTone: 'red', icon: AlertCircle },
 };
 
 const serviceLabels: Record<string, string> = {
@@ -881,24 +881,24 @@ export default function AdminTarefas() {
                 const StatusIcon = status.icon;
 
                 return (
-                  <div key={task.id} className="glass-card rounded-xl p-5">
+                  <div key={task.id} className={`brand-card brand-card--${status.cardTone} rounded-xl p-5`}>
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-gold/20 flex items-center justify-center flex-shrink-0">
+                        <div className="brand-card-icon w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
                           {task.service_type === 'arranjo' ? (
-                            <FileMusic className="w-6 h-6 text-primary" />
+                            <FileMusic className="w-6 h-6" />
                           ) : task.service_type === 'acc' ? (
-                            <Headphones className="w-6 h-6 text-primary" />
+                            <Headphones className="w-6 h-6" />
                           ) : (
-                            <Music className="w-6 h-6 text-primary" />
+                            <Music className="w-6 h-6" />
                           )}
                         </div>
                         <div>
                           <h3 className="font-semibold">{task.title}</h3>
-                          <p className="text-sm text-muted-foreground">
+                          <p className="brand-card-muted text-sm">
                             {serviceLabels[task.service_type] || task.service_type} • {formatDate(task.created_at)}
                           </p>
-                          <p className="text-sm text-primary mt-1">
+                          <p className="brand-card-muted text-sm mt-1">
                             {task.profiles?.full_name} ({task.profiles?.email})
                           </p>
                         </div>

@@ -107,24 +107,28 @@ export default function ColaboradorDashboard() {
       icon: ClipboardList,
       href: '/colaborador/tarefas',
       badge: stats.pendingAssignments > 0 ? stats.pendingAssignments : null,
+      tone: 'orange',
     },
     {
       title: 'Solicitar Levantamento',
       description: 'Levantar saldo',
       icon: ArrowDownCircle,
       href: '/colaborador/levantamento',
+      tone: 'green',
     },
     {
       title: 'Depositar Créditos',
       description: 'Adicionar saldo',
       icon: Wallet,
       href: '/deposito',
+      tone: 'cyan',
     },
     {
       title: 'Notificações',
       description: 'Ver mensagens',
       icon: Bell,
       href: '/notificacoes',
+      tone: 'violet',
     },
   ];
 
@@ -217,11 +221,11 @@ export default function ColaboradorDashboard() {
               <Link
                 key={link.title}
                 to={link.href}
-                className="bg-card rounded-xl border border-border p-4 hover:border-primary/50 transition-colors group relative"
+                className={`brand-card brand-card--${link.tone} rounded-xl p-4 hover:border-primary/50 transition-colors group relative`}
               >
-                <link.icon className="w-8 h-8 text-primary mb-3 group-hover:scale-110 transition-transform" />
+                <link.icon className="w-8 h-8 text-primary-foreground mb-3 group-hover:scale-110 transition-transform" />
                 <p className="font-medium">{link.title}</p>
-                <p className="text-sm text-muted-foreground">{link.description}</p>
+                <p className="brand-card-muted text-sm">{link.description}</p>
                 {link.badge && (
                   <Badge className="absolute top-2 right-2" variant="destructive">
                     {link.badge}

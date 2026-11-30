@@ -39,10 +39,10 @@ interface Task {
 }
 
 const statusConfig = {
-  pending: { label: 'Pendente', class: 'status-pending', icon: Clock },
-  in_progress: { label: 'Em Progresso', class: 'status-progress', icon: AlertCircle },
-  completed: { label: 'Concluída', class: 'status-completed', icon: CheckCircle },
-  cancelled: { label: 'Cancelada', class: 'status-cancelled', icon: XCircle },
+  pending: { label: 'Pendente', class: 'status-pending', cardTone: 'orange', icon: Clock },
+  in_progress: { label: 'Em Progresso', class: 'status-progress', cardTone: 'blue', icon: AlertCircle },
+  completed: { label: 'Concluída', class: 'status-completed', cardTone: 'green', icon: CheckCircle },
+  cancelled: { label: 'Cancelada', class: 'status-cancelled', cardTone: 'red', icon: XCircle },
 };
 
 const serviceLabels: Record<string, string> = {
@@ -210,20 +210,20 @@ export default function SolicitacoesRecentes() {
                 return (
                   <div
                     key={task.id}
-                    className="glass-card rounded-xl p-5"
+                    className={`brand-card brand-card--${status?.cardTone || 'blue'} rounded-xl p-5`}
                   >
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-gold/20 flex items-center justify-center flex-shrink-0">
+                        <div className="brand-card-icon w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
                           {task.service_type === 'arranjo' ? (
-                            <FileMusic className="w-6 h-6 text-primary" />
+                            <FileMusic className="w-6 h-6" />
                           ) : (
-                            <Music className="w-6 h-6 text-primary" />
+                            <Music className="w-6 h-6" />
                           )}
                         </div>
                         <div>
                           <h3 className="font-semibold">{task.title}</h3>
-                          <p className="text-sm text-muted-foreground">
+                          <p className="brand-card-muted text-sm">
                             {serviceLabels[task.service_type as keyof typeof serviceLabels]} • {formatDate(task.created_at)}
                           </p>
                           <span className={`inline-flex items-center mt-2 px-3 py-1 rounded-full text-xs font-medium ${status?.class}`}>

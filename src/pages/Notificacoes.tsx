@@ -277,28 +277,26 @@ export default function Notificacoes() {
                 <motion.div
                   key={notification.id}
                   whileTap={{ scale: 0.99 }}
-                  className={`glass-card rounded-xl p-4 transition-colors cursor-pointer hover:border-primary/30 ${
-                    !notification.is_read ? 'border-primary/50 bg-primary/5' : ''
-                  }`}
+                  className={`brand-card brand-card--${notification.is_read ? 'cyan' : 'blue'} rounded-xl p-4 transition-colors cursor-pointer hover:border-primary/30`}
                   onClick={() => openNotification(notification)}
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-3 min-w-0">
                       <div className="mt-1 shrink-0">
                         {notification.is_read ? (
-                          <CheckCircle className="w-4 h-4 text-muted-foreground" />
+                          <CheckCircle className="w-4 h-4 text-primary-foreground/75" />
                         ) : (
-                          <Circle className="w-4 h-4 text-primary fill-primary" />
+                          <Circle className="w-4 h-4 text-primary-foreground fill-primary-foreground" />
                         )}
                       </div>
                       <div className="min-w-0">
-                        <h3 className={`font-semibold text-sm truncate ${!notification.is_read ? 'text-primary' : ''}`}>
+                        <h3 className="font-semibold text-sm truncate">
                           {notification.title}
                         </h3>
-                        <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                        <p className="brand-card-muted text-xs mt-1 line-clamp-2">
                           {notification.message}
                         </p>
-                        <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+                        <p className="brand-card-muted text-xs mt-1 flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           {formatDate(notification.created_at)}
                         </p>
@@ -308,7 +306,7 @@ export default function Notificacoes() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-8 w-8 text-muted-foreground hover:text-destructive shrink-0"
+                      className="h-8 w-8 text-primary-foreground/80 hover:text-destructive shrink-0"
                       onClick={(e) => {
                         e.stopPropagation();
                         deleteNotification(notification.id);

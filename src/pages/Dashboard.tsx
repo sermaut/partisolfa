@@ -46,10 +46,10 @@ interface Notification {
 }
 
 const statusConfig = {
-  pending: { label: 'Pendente', class: 'status-pending', icon: Clock },
-  in_progress: { label: 'Em Progresso', class: 'status-progress', icon: AlertCircle },
-  completed: { label: 'Concluída', class: 'status-completed', icon: CheckCircle },
-  cancelled: { label: 'Cancelada', class: 'status-cancelled', icon: AlertCircle },
+  pending: { label: 'Pendente', class: 'status-pending', cardTone: 'orange', icon: Clock },
+  in_progress: { label: 'Em Progresso', class: 'status-progress', cardTone: 'blue', icon: AlertCircle },
+  completed: { label: 'Concluída', class: 'status-completed', cardTone: 'green', icon: CheckCircle },
+  cancelled: { label: 'Cancelada', class: 'status-cancelled', cardTone: 'red', icon: AlertCircle },
 };
 
 const serviceLabels: Record<string, string> = {
@@ -297,39 +297,39 @@ export default function Dashboard() {
             transition={{ delay: 0.32 }}
             className="mb-8"
           >
-            <Link to="/perfil" className="glass-card rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 hover:border-primary/50 transition-colors block">
+            <Link to="/perfil" className="brand-card brand-card--violet rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 hover:border-primary/50 transition-colors block">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-gold/20 flex items-center justify-center">
-                  <Gift className="w-6 h-6 text-primary" />
+                <div className="brand-card-icon w-12 h-12 rounded-xl flex items-center justify-center">
+                  <Gift className="w-6 h-6" />
                 </div>
                 <div>
                   <h3 className="font-display font-semibold text-lg">Programa de Convites</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="brand-card-muted text-sm">
                     Convide amigos e ganhe créditos!
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-6">
                 <div className="text-center">
-                  <div className="flex items-center gap-1 text-muted-foreground">
+                  <div className="brand-card-muted flex items-center gap-1">
                     <Users className="w-4 h-4" />
                     <span className="text-xs">Convidados</span>
                   </div>
                   <p className="text-xl font-display font-bold">{referralStats.total}</p>
                 </div>
                 <div className="text-center">
-                  <div className="flex items-center gap-1 text-success">
+                  <div className="brand-card-muted flex items-center gap-1">
                     <CheckCircle className="w-4 h-4" />
                     <span className="text-xs">Com Bónus</span>
                   </div>
-                  <p className="text-xl font-display font-bold text-success">{referralStats.awarded}</p>
+                  <p className="text-xl font-display font-bold text-report-foreground">{referralStats.awarded}</p>
                 </div>
                 <div className="text-center">
-                  <div className="flex items-center gap-1 text-primary">
+                  <div className="brand-card-muted flex items-center gap-1">
                     <Wallet className="w-4 h-4" />
                     <span className="text-xs">Ganhos</span>
                   </div>
-                  <p className="text-xl font-display font-bold text-primary">
+                  <p className="text-xl font-display font-bold text-report-foreground">
                     {referralStats.bonusCredits.toFixed(1)}
                   </p>
                 </div>
@@ -362,14 +362,14 @@ export default function Dashboard() {
             </Link>
           </Button>
 
-          <Button variant="outline" size="lg" asChild className="h-auto py-6 flex-col gap-2">
+          <Button variant="outline" size="lg" asChild className="h-auto py-6 flex-col gap-2 border-info bg-info text-info-foreground hover:bg-info/90 hover:text-info-foreground">
             <Link to="/deposito">
               <CreditCard className="w-6 h-6" />
               <span>Depositar Créditos</span>
             </Link>
           </Button>
 
-          <Button variant="outline" size="lg" asChild className="h-auto py-6 flex-col gap-2">
+          <Button variant="outline" size="lg" asChild className="h-auto py-6 flex-col gap-2 border-report bg-report text-report-foreground hover:bg-report/90 hover:text-report-foreground">
             <Link to="/historico">
               <History className="w-6 h-6" />
               <span>Ver Histórico</span>
@@ -390,20 +390,21 @@ export default function Dashboard() {
               {notifications.map((notif) => (
                 <div
                   key={notif.id}
-                  className="glass-card rounded-xl p-4 flex items-start justify-between gap-4"
+                  className="brand-card brand-card--blue rounded-xl p-4 flex items-start justify-between gap-4"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                      <Bell className="w-5 h-5 text-primary" />
+                    <div className="brand-card-icon w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                      <Bell className="w-5 h-5" />
                     </div>
                     <div>
                       <p className="font-medium">{notif.title}</p>
-                      <p className="text-sm text-muted-foreground">{notif.message}</p>
+                      <p className="brand-card-muted text-sm">{notif.message}</p>
                     </div>
                   </div>
                   <Button
                     variant="ghost"
                     size="sm"
+                  className="text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground"
                     onClick={() => markNotificationAsRead(notif.id)}
                   >
                     Marcar lida
@@ -453,19 +454,19 @@ export default function Dashboard() {
                   <Link
                     key={task.id}
                     to={`/tarefa/${task.id}`}
-                    className="glass-card rounded-xl p-4 flex items-center justify-between gap-4 hover:border-primary/50 transition-colors block"
+                    className={`brand-card brand-card--${status.cardTone} rounded-xl p-4 flex items-center justify-between gap-4 hover:border-primary/50 transition-colors block`}
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-gold/20 flex items-center justify-center">
+                      <div className="brand-card-icon w-10 h-10 rounded-xl flex items-center justify-center">
                         {task.service_type === 'arranjo' ? (
-                          <FileMusic className="w-5 h-5 text-primary" />
+                          <FileMusic className="w-5 h-5" />
                         ) : (
-                          <Music className="w-5 h-5 text-primary" />
+                          <Music className="w-5 h-5" />
                         )}
                       </div>
                       <div>
                         <p className="font-medium">{task.title}</p>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="brand-card-muted text-sm">
                           {serviceLabels[task.service_type as keyof typeof serviceLabels]}
                         </p>
                       </div>
@@ -476,7 +477,7 @@ export default function Dashboard() {
                         {status.label}
                       </span>
                       {task.status === 'completed' && (
-                        <Download className="w-5 h-5 text-success" />
+                        <Download className="w-5 h-5 text-success-foreground" />
                       )}
                     </div>
                   </Link>
