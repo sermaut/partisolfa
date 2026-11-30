@@ -45,7 +45,7 @@ export default function Perfil() {
 
     if (profile) {
       setFullName(profile.full_name || '');
-      setPhone((profile as any).phone || '');
+      setPhone(profile.phone || '');
       setAvatarUrl((profile as any).avatar_url || null);
       fetchReferralData();
     }
