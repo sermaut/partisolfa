@@ -31,7 +31,7 @@ export default function AdminAvaliacoes() {
 
   const remove = async (id: string) => {
     setDeleting(id);
-    const { error } = await (supabase as any).from("task_reviews").delete().eq("id", id);
+    const { error } = await supabase.from("task_reviews").delete().eq("id", id);
     if (error) toast({ title: "Não foi possível eliminar", description: "Apenas a administração pode eliminar comentários.", variant: "destructive" });
     else { setItems(rows => rows.filter(row => row.id !== id)); toast({ title: "Comentário eliminado" }); }
     setDeleting(null);
