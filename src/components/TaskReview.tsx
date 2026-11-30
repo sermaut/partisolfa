@@ -15,8 +15,14 @@ export function TaskReview({ taskId, taskStatus }: { taskId: string; taskStatus:
 
   useEffect(() => {
     if (!user || taskStatus !== "completed") return;
-    (supabase as any).from("task_reviews").select("*").eq("task_id", taskId).maybeSingle()
-      .then(({ data }: any) => { if (data) { setRating(data.rating); setComment(data.comment); setExists(true); } });
+    supabase.from("task_reviews").select("*").eq("task_id", taskId).maybeSingle()
+      .then(({ data }) => {
+        if (data) {
+          setRating(data.rating);
+          setComment(data.comment);
+          setExists(true);
+        }
+      });
   }, [taskId, taskStatus, user]);
 
   if (taskStatus !== "completed" || !user) return null;
