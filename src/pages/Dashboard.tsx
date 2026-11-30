@@ -11,6 +11,7 @@ import {
   History,
   Bell,
   TrendingUp,
+  ArrowUpRight,
   PieChart,
   BarChart3,
   Gift,
@@ -160,6 +161,15 @@ export default function Dashboard() {
           </p>
         </motion.div>
 
+        <div className="dashboard-section-heading">
+          <div>
+            <p className="dashboard-section-eyebrow">Resumo da conta</p>
+            <h2 className="dashboard-section-title">Indicadores informativos</h2>
+            <p className="dashboard-section-description">Consulte aqui o estado da sua conta e das suas solicitações.</p>
+          </div>
+          <span className="dashboard-section-tag">Só para consulta</span>
+        </div>
+
         {/* Stats Cards */}
         <div className="dashboard-stats-grid grid gap-4 mb-8">
           <motion.div
@@ -300,6 +310,15 @@ export default function Dashboard() {
         )}
         {/* Charts hidden by design preference */}
 
+        <div className="dashboard-section-heading dashboard-section-heading--actions">
+          <div>
+            <p className="dashboard-section-eyebrow">Navegação direta</p>
+            <h2 className="dashboard-section-title">Acessos rápidos</h2>
+            <p className="dashboard-section-description">Selecione um cartão para abrir a respetiva área.</p>
+          </div>
+          <span className="dashboard-section-tag dashboard-section-tag--interactive">Toque para abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>
+        </div>
+
         {/* Quick Actions */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -311,43 +330,48 @@ export default function Dashboard() {
             variant="premium" 
             size="lg" 
             asChild 
-            className="h-auto py-6 flex-col gap-2"
+            className="dashboard-quick-action h-auto py-6 flex-col gap-2"
             disabled={(profile?.credits || 0) < 1}
           >
             <Link to="/nova-solicitacao">
               <Plus className="w-6 h-6" />
               <span>Nova Solicitação</span>
+              {(profile?.credits || 0) >= 1 && <span className="quick-action-hint">Abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>}
               {(profile?.credits || 0) < 1 && (
                 <span className="text-xs opacity-70">Saldo insuficiente</span>
               )}
             </Link>
           </Button>
 
-          <Button variant="outline" size="lg" asChild className="h-auto py-6 flex-col gap-2 border-info bg-info text-info-foreground hover:bg-info/90 hover:text-info-foreground">
+          <Button variant="outline" size="lg" asChild className="dashboard-quick-action h-auto py-6 flex-col gap-2 border-info bg-info text-info-foreground hover:bg-info/90 hover:text-info-foreground">
             <Link to="/deposito">
               <CreditCard className="w-6 h-6" />
               <span>Depositar Créditos</span>
+              <span className="quick-action-hint">Abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>
             </Link>
           </Button>
 
-          <Button variant="outline" size="lg" asChild className="h-auto py-6 flex-col gap-2 border-report bg-report text-report-foreground hover:bg-report/90 hover:text-report-foreground">
+          <Button variant="outline" size="lg" asChild className="dashboard-quick-action h-auto py-6 flex-col gap-2 border-report bg-report text-report-foreground hover:bg-report/90 hover:text-report-foreground">
             <Link to="/historico">
               <History className="w-6 h-6" />
               <span>Ver Histórico</span>
+              <span className="quick-action-hint">Abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>
             </Link>
           </Button>
 
-          <Button variant="outline" size="lg" asChild className="h-auto py-6 flex-col gap-2 border-destructive bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:text-destructive-foreground">
+          <Button variant="outline" size="lg" asChild className="dashboard-quick-action h-auto py-6 flex-col gap-2 border-destructive bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:text-destructive-foreground">
             <Link to="/notificacoes">
               <Bell className="w-6 h-6" />
               <span>Notificações</span>
+              <span className="quick-action-hint">Abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>
             </Link>
           </Button>
 
-          <Button variant="outline" size="lg" asChild className="h-auto py-6 flex-col gap-2 border-success bg-success text-success-foreground hover:bg-success/90 hover:text-success-foreground">
+          <Button variant="outline" size="lg" asChild className="dashboard-quick-action h-auto py-6 flex-col gap-2 border-success bg-success text-success-foreground hover:bg-success/90 hover:text-success-foreground">
             <Link to="/solicitacoes">
               <FileMusic className="w-6 h-6" />
               <span>Solicitações Recentes</span>
+              <span className="quick-action-hint">Abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>
             </Link>
           </Button>
         </motion.div>
