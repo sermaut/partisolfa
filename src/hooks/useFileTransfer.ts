@@ -154,7 +154,7 @@ export function useFileTransfer() {
 
       setDownloadProgress(100);
       return true;
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Download error:', error);
       toast({
         title: 'Erro no download',
