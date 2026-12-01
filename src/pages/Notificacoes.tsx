@@ -293,10 +293,10 @@ export default function Notificacoes() {
                         <h3 className="font-semibold text-sm truncate">
                           {notification.title}
                         </h3>
-                        <p className="brand-card-muted text-xs mt-1 line-clamp-2">
+                        <p className="text-muted-foreground text-xs mt-1 line-clamp-2">
                           {notification.message}
                         </p>
-                        <p className="brand-card-muted text-xs mt-1 flex items-center gap-1">
+                        <p className="text-muted-foreground text-xs mt-1 flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           {formatDate(notification.created_at)}
                         </p>

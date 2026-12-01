@@ -13,6 +13,7 @@ import {
   FileAudio,
   Image,
   File,
+  FileText,
   Loader2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -45,10 +46,10 @@ interface TaskFile {
 }
 
 const statusConfig = {
-  pending: { label: 'Pendente', class: 'status-pending', cardTone: 'orange', icon: Clock, description: 'A sua solicitação está na fila para processamento.' },
-  in_progress: { label: 'Em Progresso', class: 'status-progress', cardTone: 'blue', icon: AlertCircle, description: 'A sua solicitação está a ser processada.' },
-  completed: { label: 'Concluída', class: 'status-completed', cardTone: 'green', icon: CheckCircle, description: 'O resultado está disponível para download.' },
-  cancelled: { label: 'Cancelada', class: 'status-cancelled', cardTone: 'red', icon: AlertCircle, description: 'Esta solicitação foi cancelada.' },
+  pending: { label: 'Pendente', class: 'status-pending', surfaceTone: 'orange', icon: Clock, description: 'A sua solicitação está na fila para processamento.' },
+  in_progress: { label: 'Em Progresso', class: 'status-progress', surfaceTone: 'blue', icon: AlertCircle, description: 'A sua solicitação está a ser processada.' },
+  completed: { label: 'Concluída', class: 'status-completed', surfaceTone: 'green', icon: CheckCircle, description: 'O resultado está disponível para download.' },
+  cancelled: { label: 'Cancelada', class: 'status-cancelled', surfaceTone: 'pink', icon: AlertCircle, description: 'Esta solicitação foi cancelada.' },
 };
 
 const serviceLabels: Record<string, string> = {
@@ -154,11 +155,39 @@ export default function TarefaDetalhe() {
   const getFileIcon = (type: string) => {
     switch (type) {
       case 'audio':
-        return <FileAudio className="w-5 h-5 text-primary" />;
+        return <FileAudio className="w-5 h-5 text-report" />;
       case 'image':
         return <Image className="w-5 h-5 text-success" />;
+      case 'document':
+        return <FileText className="w-5 h-5 text-primary" />;
       default:
-        return <File className="w-5 h-5 text-warning" />;
+        return <File className="w-5 h-5 text-info" />;
+    }
+  };
+
+  const getFileSurface = (type: string) => {
+    switch (type) {
+      case 'audio':
+        return 'surface-violet';
+      case 'image':
+        return 'surface-green';
+      case 'document':
+        return 'surface-blue';
+      default:
+        return 'surface-cyan';
+    }
+  };
+
+  const getFileTypeLabel = (type: string) => {
+    switch (type) {
+      case 'audio':
+        return 'Áudio';
+      case 'image':
+        return 'Imagem';
+      case 'document':
+        return 'Documento PDF';
+      default:
+        return 'Ficheiro';
     }
   };
 
@@ -255,29 +284,41 @@ export default function TarefaDetalhe() {
           </div>
 
           {/* Status Message */}
-          <div className={`brand-card brand-card--${status.cardTone} rounded-xl p-4 mb-6`}>
-            <p className="brand-card-muted">{status.description}</p>
+          <div className={`surface-${status.surfaceTone} rounded-xl border p-4 sm:p-5 mb-6`}>
+            <div className="flex items-start gap-3">
+              <div className="mt-0.5 rounded-lg bg-card/70 p-2 text-primary">
+                <StatusIcon className="h-5 w-5" />
+              </div>
+              <p className="min-w-0 flex-1 pt-1 leading-relaxed text-foreground">{status.description}</p>
+            </div>
           </div>
 
-          {/* Result Files (Expanded by default, prominent) */}
+          {/* Result Files */}
           {resultFiles.length > 0 && (
-            <div className="brand-card brand-card--green rounded-xl p-5 mb-6">
-              <h2 className="font-display text-lg font-semibold mb-4 flex items-center gap-2 text-success-foreground">
-                <Download className="w-5 h-5" />
-                Resultado Disponível
-              </h2>
+            <section className="surface-green rounded-2xl border p-4 sm:p-6 mb-6">
+              <div className="mb-4 flex items-center gap-3">
+                <div className="icon-container-success flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
+                  <Download className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="font-display text-lg font-semibold text-foreground">Resultado Disponível</h2>
+                  <p className="mt-0.5 text-sm text-muted-foreground">Os ficheiros do seu resultado estão prontos para descarregar.</p>
+                </div>
+              </div>
               <div className="space-y-3">
                 {resultFiles.map((file) => (
                   <div
                     key={file.id}
-                    className="bg-secondary rounded-lg p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                    className={`${getFileSurface(file.file_type)} flex flex-col gap-3 rounded-xl border p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4`}
                   >
-                    <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <div className="shrink-0">{getFileIcon(file.file_type)}</div>
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-card/70 shadow-sm">
+                        {getFileIcon(file.file_type)}
+                      </div>
                       <div className="min-w-0 flex-1">
-                        <p className="font-medium truncate" title={file.file_name}>{file.file_name}</p>
-                        <p className="text-sm text-muted-foreground">
-                          {formatFileSize(file.file_size)}
+                        <p className="break-words font-semibold text-foreground" title={file.file_name}>{file.file_name}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {formatFileSize(file.file_size)} · {getFileTypeLabel(file.file_type)}
                         </p>
                       </div>
                     </div>
@@ -286,7 +327,7 @@ export default function TarefaDetalhe() {
                       size="sm"
                       onClick={() => downloadFile(file)}
                       disabled={downloadingFile === file.id}
-                      className="w-full sm:w-auto shrink-0"
+                      className="min-h-11 w-full shrink-0 sm:w-auto"
                     >
                       {downloadingFile === file.id ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -299,16 +340,15 @@ export default function TarefaDetalhe() {
                     </Button>
                   </div>
                 ))}
-
               </div>
-            </div>
+            </section>
           )}
 
           {/* Collapsible sections - other details */}
-          <details className="glass-card brand-details-card brand-details-card--blue rounded-xl mb-4 group" open={resultFiles.length === 0}>
-            <summary className="cursor-pointer p-5 font-display text-lg font-semibold flex items-center justify-between">
+          <details className="surface-blue mb-4 overflow-hidden rounded-xl border group" open={resultFiles.length === 0}>
+            <summary className="flex cursor-pointer items-center justify-between gap-3 p-5 font-display text-lg font-semibold text-foreground">
               Detalhes da Solicitação
-              <span className="text-sm text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
+              <span className="text-sm text-muted-foreground transition-transform group-open:rotate-180">▼</span>
             </summary>
             <div className="px-5 pb-5 grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -335,8 +375,8 @@ export default function TarefaDetalhe() {
           </details>
 
           {task.description && (
-            <details className="glass-card brand-details-card brand-details-card--cyan rounded-xl mb-4 group">
-              <summary className="cursor-pointer p-5 font-display text-lg font-semibold flex items-center justify-between">
+            <details className="surface-cyan mb-4 overflow-hidden rounded-xl border group">
+              <summary className="flex cursor-pointer items-center justify-between gap-3 p-5 font-display text-lg font-semibold text-foreground">
                 Descrição
                 <span className="text-sm text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
               </summary>
@@ -345,8 +385,8 @@ export default function TarefaDetalhe() {
           )}
 
           {task.recommendations && (
-            <details className="glass-card brand-details-card brand-details-card--violet rounded-xl mb-4 group">
-              <summary className="cursor-pointer p-5 font-display text-lg font-semibold flex items-center justify-between">
+            <details className="surface-violet mb-4 overflow-hidden rounded-xl border group">
+              <summary className="flex cursor-pointer items-center justify-between gap-3 p-5 font-display text-lg font-semibold text-foreground">
                 Recomendações
                 <span className="text-sm text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
               </summary>
@@ -358,8 +398,8 @@ export default function TarefaDetalhe() {
 
           {/* Uploaded Files */}
           {uploadedFiles.length > 0 && (
-            <details className="glass-card brand-details-card brand-details-card--green rounded-xl mb-4 group">
-              <summary className="cursor-pointer p-5 font-display text-lg font-semibold flex items-center justify-between">
+            <details className="surface-green mb-4 overflow-hidden rounded-xl border group">
+              <summary className="flex cursor-pointer items-center justify-between gap-3 p-5 font-display text-lg font-semibold text-foreground">
                 Ficheiros Enviados ({uploadedFiles.length})
                 <span className="text-sm text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
               </summary>
@@ -367,14 +407,16 @@ export default function TarefaDetalhe() {
                 {uploadedFiles.map((file) => (
                   <div
                     key={file.id}
-                    className="bg-secondary/50 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                    className={`${getFileSurface(file.file_type)} flex flex-col gap-3 rounded-xl border p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4`}
                   >
-                    <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <div className="shrink-0">{getFileIcon(file.file_type)}</div>
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-card/70 shadow-sm">
+                        {getFileIcon(file.file_type)}
+                      </div>
                       <div className="min-w-0 flex-1">
-                        <p className="font-medium truncate" title={file.file_name}>{file.file_name}</p>
-                        <p className="text-sm text-muted-foreground">
-                          {formatFileSize(file.file_size)}
+                        <p className="break-words font-semibold text-foreground" title={file.file_name}>{file.file_name}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {formatFileSize(file.file_size)} · {getFileTypeLabel(file.file_type)}
                         </p>
                       </div>
                     </div>
@@ -383,7 +425,7 @@ export default function TarefaDetalhe() {
                       size="sm"
                       onClick={() => downloadFile(file)}
                       disabled={downloadingFile === file.id}
-                      className="w-full sm:w-auto shrink-0"
+                      className="min-h-11 w-full shrink-0 sm:w-auto"
                     >
                       {downloadingFile === file.id ? (
                         <Loader2 className="w-4 h-4 animate-spin" />

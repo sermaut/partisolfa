@@ -268,39 +268,39 @@ export default function Dashboard() {
             transition={{ delay: 0.32 }}
             className="mb-8"
           >
-            <Link to="/perfil" className="brand-card brand-card--violet rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 hover:border-primary/50 transition-colors block">
+            <Link to="/perfil" className="surface-violet rounded-xl border p-6 flex flex-col md:flex-row items-center justify-between gap-4 hover:border-primary/50 transition-colors block">
               <div className="flex items-center gap-4">
-                <div className="brand-card-icon w-12 h-12 rounded-xl flex items-center justify-center">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-report/10 text-report">
                   <Gift className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-display font-semibold text-lg">Programa de Convites</h3>
-                  <p className="brand-card-muted text-sm">
+                  <h3 className="font-display font-semibold text-lg text-foreground">Programa de Convites</h3>
+                  <p className="text-muted-foreground text-sm">
                     Convide amigos e ganhe créditos!
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-6">
                 <div className="text-center">
-                  <div className="brand-card-muted flex items-center gap-1">
+                  <div className="text-muted-foreground flex items-center gap-1">
                     <Users className="w-4 h-4" />
                     <span className="text-xs">Convidados</span>
                   </div>
                   <p className="text-xl font-display font-bold">{referralStats.total}</p>
                 </div>
                 <div className="text-center">
-                  <div className="brand-card-muted flex items-center gap-1">
+                  <div className="text-muted-foreground flex items-center gap-1">
                     <CheckCircle className="w-4 h-4" />
                     <span className="text-xs">Com Bónus</span>
                   </div>
-                  <p className="text-xl font-display font-bold text-report-foreground">{referralStats.awarded}</p>
+                  <p className="text-xl font-display font-bold text-report">{referralStats.awarded}</p>
                 </div>
                 <div className="text-center">
-                  <div className="brand-card-muted flex items-center gap-1">
+                  <div className="text-muted-foreground flex items-center gap-1">
                     <Wallet className="w-4 h-4" />
                     <span className="text-xs">Ganhos</span>
                   </div>
-                  <p className="text-xl font-display font-bold text-report-foreground">
+                  <p className="text-xl font-display font-bold text-report">
                     {referralStats.bonusCredits.toFixed(1)}
                   </p>
                 </div>
