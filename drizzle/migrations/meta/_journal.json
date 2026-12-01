@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796108043271,
+      "tag": "0000_create_task_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796108066212,
+      "tag": "0001_secure_task_reviews_access",
+      "breakpoints": true
+    }
+  ]
+}

@@ -5,3 +5,4 @@
 - [x] Show the five user dashboard metric cards in two mobile columns, with the final card spanning both columns and the existing icon/text alignment preserved.
 - [ ] Live-check admin and collaborator dashboards with authorized sessions — blocked because the available session has no access to those roles.
 - [ ] Harmonize cards across the site with the vivid homepage/dashboard palette, preserving legibility and functionality.
+- [ ] Restore customer task reviews in Lovable Cloud with owner/admin access controls.
