@@ -148,7 +148,7 @@ export default function NovaSolicitacao() {
     switch (type) {
       case 'audio': return <FileAudio className="w-5 h-5 text-primary" />;
       case 'image': return <Image className="w-5 h-5 text-success" />;
-      case 'document': return <File className="w-5 h-5 text-warning" />;
+      case 'document': return <FileText className="w-5 h-5 text-primary" />;
     }
   };
 
@@ -493,14 +493,18 @@ export default function NovaSolicitacao() {
                         {files.map((file, index) => (
                           <li
                             key={index}
-                            className="flex items-center justify-between p-2.5 bg-secondary/50 rounded-lg border border-border"
+                            className={`${file.type === 'audio' ? 'surface-violet' : file.type === 'image' ? 'surface-green' : 'surface-blue'} flex items-center justify-between gap-3 rounded-xl border p-3`}
                           >
-                            <div className="flex items-center gap-2 min-w-0">
-                              {getFileIcon(file.type)}
-                              <span className="text-sm truncate">{file.file.name}</span>
-                              <span className="text-xs text-muted-foreground shrink-0">
-                                ({(file.file.size / (1024 * 1024)).toFixed(1)} MB)
-                              </span>
+                            <div className="flex min-w-0 items-center gap-3">
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-card/70 shadow-sm">
+                                {getFileIcon(file.type)}
+                              </div>
+                              <div className="min-w-0">
+                                <span className="block break-words text-sm font-semibold text-foreground">{file.file.name}</span>
+                                <span className="mt-0.5 block text-xs text-muted-foreground">
+                                  {(file.file.size / (1024 * 1024)).toFixed(1)} MB · {file.type === 'audio' ? 'Áudio' : file.type === 'image' ? 'Imagem' : 'Documento PDF'}
+                                </span>
+                              </div>
                             </div>
                             <Button
                               variant="ghost"
