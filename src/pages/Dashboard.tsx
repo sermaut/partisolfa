@@ -293,14 +293,14 @@ export default function Dashboard() {
                     <CheckCircle className="w-4 h-4" />
                     <span className="text-xs">Com Bónus</span>
                   </div>
-                  <p className="text-xl font-display font-bold text-report-foreground">{referralStats.awarded}</p>
+                  <p className="text-xl font-display font-bold text-report">{referralStats.awarded}</p>
                 </div>
                 <div className="text-center">
                   <div className="text-muted-foreground flex items-center gap-1">
                     <Wallet className="w-4 h-4" />
                     <span className="text-xs">Ganhos</span>
                   </div>
-                  <p className="text-xl font-display font-bold text-report-foreground">
+                  <p className="text-xl font-display font-bold text-report">
                     {referralStats.bonusCredits.toFixed(1)}
                   </p>
                 </div>
