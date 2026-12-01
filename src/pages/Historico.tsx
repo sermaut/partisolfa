@@ -35,10 +35,10 @@ interface Task {
 }
 
 const statusConfig = {
-  pending: { label: 'Pendente', class: 'status-pending', cardTone: 'orange', icon: Clock },
-  in_progress: { label: 'Em Progresso', class: 'status-progress', cardTone: 'blue', icon: AlertCircle },
-  completed: { label: 'Concluída', class: 'status-completed', cardTone: 'green', icon: CheckCircle },
-  cancelled: { label: 'Cancelada', class: 'status-cancelled', cardTone: 'red', icon: AlertCircle },
+  pending: { label: 'Pendente', class: 'status-pending', surfaceTone: 'orange', icon: Clock },
+  in_progress: { label: 'Em Progresso', class: 'status-progress', surfaceTone: 'blue', icon: AlertCircle },
+  completed: { label: 'Concluída', class: 'status-completed', surfaceTone: 'green', icon: CheckCircle },
+  cancelled: { label: 'Cancelada', class: 'status-cancelled', surfaceTone: 'pink', icon: AlertCircle },
 };
 
 const serviceLabels: Record<string, string> = {
@@ -210,7 +210,7 @@ export default function Historico() {
                   >
                     <Link
                       to={`/tarefa/${task.id}`}
-                      className={`brand-card brand-card--${status.cardTone} rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary/50 transition-colors block`}
+                      className={`surface-${status.surfaceTone || 'blue'} rounded-xl border p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary/50 transition-colors block`}
                     >
                       <div className="flex items-start gap-4">
                         <div className="brand-card-icon w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -221,12 +221,12 @@ export default function Historico() {
                           )}
                         </div>
                         <div>
-                          <h3 className="font-semibold mb-1">{task.title}</h3>
-                          <p className="brand-card-muted text-sm mb-2">
+                          <h3 className="text-foreground font-semibold mb-1">{task.title}</h3>
+                          <p className="text-muted-foreground text-sm mb-2">
                             {serviceLabels[task.service_type as keyof typeof serviceLabels]}
                           </p>
                           {task.description && (
-                            <p className="brand-card-muted text-sm line-clamp-1 max-w-md">
+                            <p className="text-muted-foreground text-sm line-clamp-1 max-w-md">
                               {task.description}
                             </p>
                           )}
@@ -234,7 +234,7 @@ export default function Historico() {
                       </div>
 
                       <div className="flex items-center gap-4 md:flex-shrink-0">
-                        <div className="brand-card-muted flex items-center gap-2 text-sm">
+                        <div className="text-muted-foreground flex items-center gap-2 text-sm">
                           <Calendar className="w-4 h-4" />
                           {formatDate(task.created_at)}
                         </div>
