@@ -9,16 +9,16 @@ const services = [
   {
     title: 'Arranjo Musical',
     description: 'Arranjos profissionais personalizados, com correcção harmónica e melhoria de vozes.',
-    price: '450 Kz',
-    credits: '3 créditos',
+    price: '100 Kz por voz/partição',
+    credits: '2 créditos por voz/partição',
     icon: FileMusic,
     tone: 'blue',
   },
   {
-    title: 'Transposição Musical',
-    description: 'Transposição fiel do arranjo original, sem alterações harmónicas ou criativas.',
-    price: '250 Kz',
-    credits: '~1,67 créditos',
+    title: 'Transcrição Musical',
+    description: 'Transcrição musical conforme o número de vozes ou partições pretendido.',
+    price: '50 Kz por voz/partição',
+    credits: '1 crédito por voz/partição',
     icon: Music,
     tone: 'gold',
   },
@@ -49,7 +49,7 @@ export default function Index() {
               Damos forma à sua <span className="text-[#ffc629]">música.</span>
             </h1>
             <p className="mb-9 max-w-xl text-base leading-7 text-blue-100/80 sm:text-lg">
-              Arranjos e transposições musicais com atenção ao detalhe. Envie a sua partitura ou áudio e acompanhe cada solicitação na sua conta PARTISOLFA.
+              Arranjos e transcrições musicais com atenção ao detalhe. Envie a sua partitura ou áudio e acompanhe cada solicitação na sua conta PARTISOLFA.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button asChild size="xl" className="h-12 bg-[#ffc629] px-7 font-bold text-[#17243a] shadow-lg shadow-yellow-500/20 hover:bg-[#ffd65b]">
@@ -87,7 +87,7 @@ export default function Index() {
               </div>
               <div className="relative grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-white/10 bg-white/10 p-4"><FileMusic className="mb-2 h-5 w-5 text-[#ffc629]" /><p className="text-sm font-bold">Arranjos</p><p className="mt-1 text-xs text-blue-100/65">Harmonia e vozes</p></div>
-                <div className="rounded-xl border border-white/10 bg-white/10 p-4"><AudioWaveform className="mb-2 h-5 w-5 text-sky-300" /><p className="text-sm font-bold">Transposição</p><p className="mt-1 text-xs text-blue-100/65">Fidelidade ao original</p></div>
+                <div className="rounded-xl border border-white/10 bg-white/10 p-4"><AudioWaveform className="mb-2 h-5 w-5 text-sky-300" /><p className="text-sm font-bold">Transcrição</p><p className="mt-1 text-xs text-blue-100/65">Por voz ou partição</p></div>
               </div>
             </div>
             <div className="absolute -bottom-1 -left-2 rounded-xl border border-white/15 bg-[#102f50] px-4 py-3 shadow-xl sm:-left-8"><div className="flex items-center gap-2 text-sm font-semibold"><Headphones className="h-4 w-4 text-[#ffc629]" /> Música com precisão</div></div>
@@ -106,7 +106,7 @@ export default function Index() {
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <motion.article key={service.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .12 }} className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-7 shadow-[0_14px_40px_-28px_rgba(15,35,65,.45)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-9">
+                <motion.article key={service.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .12 }} className="group relative overflow-hidden rounded-2xl border-2 border-primary/40 bg-white p-7 shadow-[0_14px_40px_-28px_rgba(15,35,65,.45)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/70 hover:shadow-xl sm:p-9">
                   <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${service.tone === 'blue' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}><Icon className="h-7 w-7" /></div>
                   <h3 className="text-2xl font-extrabold">{service.title}</h3>
                   <p className="mt-3 min-h-14 leading-7 text-slate-600">{service.description}</p>

@@ -9,7 +9,8 @@ import {
   Copy, 
   Check,
   Calculator,
-  FileImage
+  FileImage,
+  Phone
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,13 +19,45 @@ import { Layout } from '@/components/layout/Layout';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const BANK_DETAILS = {
   bank: 'BAI – Banco Angolano de Investimentos',
   iban: '0040 0000 63929866101 68',
 };
 
-const KZ_PER_CREDIT = 150;
+const KZ_PER_CREDIT = 50;
+
+type PaymentMethod = 'bai' | 'express' | 'unitel_money';
+
+const PAYMENT_OPTIONS: Array<{
+  value: PaymentMethod;
+  label: string;
+  details: string;
+  copyValue: string;
+  recommended?: boolean;
+}> = [
+  {
+    value: 'express',
+    label: 'Multicaixa Express',
+    details: '927 800 658',
+    copyValue: '927800658',
+    recommended: true,
+  },
+  {
+    value: 'unitel_money',
+    label: 'Unitel Money',
+    details: '927 800 658',
+    copyValue: '927800658',
+    recommended: true,
+  },
+  {
+    value: 'bai',
+    label: 'Transferência bancária · BAI',
+    details: `${BANK_DETAILS.bank} · IBAN ${BANK_DETAILS.iban}`,
+    copyValue: BANK_DETAILS.iban.replace(/\s/g, ''),
+  },
+];
 
 export default function Deposito() {
   const { user, profile } = useAuth();
@@ -36,18 +69,20 @@ export default function Deposito() {
   const [proofFile, setProofFile] = useState<File | null>(null);
   const [proofPreview, setProofPreview] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [copiedIban, setCopiedIban] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | ''>('');
+  const [copiedPayment, setCopiedPayment] = useState<PaymentMethod | null>(null);
 
   const calculatedCredits = amount ? parseFloat(amount) / KZ_PER_CREDIT : 0;
 
-  const copyIban = () => {
-    navigator.clipboard.writeText(BANK_DETAILS.iban.replace(/\s/g, ''));
-    setCopiedIban(true);
-    toast({
-      title: 'IBAN copiado!',
-      description: 'O IBAN foi copiado para a área de transferência.',
-    });
-    setTimeout(() => setCopiedIban(false), 2000);
+  const copyPaymentDetails = async (option: (typeof PAYMENT_OPTIONS)[number]) => {
+    try {
+      await navigator.clipboard.writeText(option.copyValue);
+      setCopiedPayment(option.value);
+      toast({ title: 'Dados copiados!', description: `${option.label}: ${option.details}` });
+      setTimeout(() => setCopiedPayment(null), 2000);
+    } catch {
+      toast({ title: 'Não foi possível copiar', description: 'Selecione e copie os dados do método escolhido.', variant: 'destructive' });
+    }
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -95,20 +130,20 @@ export default function Deposito() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!amount || !proofFile) {
+    if (!amount || !proofFile || !paymentMethod) {
       toast({
         title: 'Campos obrigatórios',
-        description: 'Por favor, preencha o valor e anexe o comprovativo.',
+        description: 'Escolha o método de pagamento, informe o valor e anexe o comprovativo.',
         variant: 'destructive',
       });
       return;
     }
 
     const amountValue = parseFloat(amount);
-    if (isNaN(amountValue) || amountValue < KZ_PER_CREDIT) {
+    if (isNaN(amountValue) || amountValue < KZ_PER_CREDIT || amountValue % KZ_PER_CREDIT !== 0) {
       toast({
         title: 'Valor inválido',
-        description: `O valor mínimo é ${KZ_PER_CREDIT} Kz (1 crédito).`,
+        description: `O valor deve ser um múltiplo de ${KZ_PER_CREDIT} Kz (1 crédito).`,
         variant: 'destructive',
       });
       return;
@@ -133,6 +168,7 @@ export default function Deposito() {
         user_id: user!.id,
         amount_kz: amountValue,
         credits_amount: calculatedCredits,
+        payment_method: paymentMethod,
         proof_file_path: filePath,
         proof_file_name: proofFile.name,
       });
@@ -191,43 +227,43 @@ export default function Deposito() {
             </div>
           </div>
 
-          {/* Bank Details */}
-          <div className="glass-card rounded-xl p-6 mb-8">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
-                <Building2 className="w-5 h-5 text-primary" />
+          {/* Payment Methods */}
+          <div className="glass-card mb-8 rounded-xl p-6">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/20">
+                <Building2 className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <p className="font-semibold">Dados Bancários</p>
-                <p className="text-sm text-muted-foreground">Para transferência</p>
+                <p className="font-semibold">Método de pagamento</p>
+                <p className="text-sm text-muted-foreground">Escolha uma opção e anexe sempre o comprovativo.</p>
               </div>
             </div>
-
-            <div className="space-y-4">
-              <div>
-                <p className="text-sm text-muted-foreground">Banco</p>
-                <p className="font-medium">{BANK_DETAILS.bank}</p>
-              </div>
-              
-              <div>
-                <p className="text-sm text-muted-foreground">IBAN</p>
-                <div className="flex items-center gap-2">
-                  <p className="font-mono font-medium text-lg">{BANK_DETAILS.iban}</p>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={copyIban}
-                    className="h-8 w-8"
-                  >
-                    {copiedIban ? (
-                      <Check className="w-4 h-4 text-success" />
-                    ) : (
-                      <Copy className="w-4 h-4" />
-                    )}
+            <RadioGroup
+              value={paymentMethod}
+              onValueChange={(value) => {
+                if (value === 'bai' || value === 'express' || value === 'unitel_money') setPaymentMethod(value);
+              }}
+              className="space-y-3"
+            >
+              {PAYMENT_OPTIONS.map((option) => (
+                <div key={option.value} className={`flex items-start gap-3 rounded-xl border p-4 ${paymentMethod === option.value ? 'border-primary bg-primary/5' : 'border-border bg-card'}`}>
+                  <RadioGroupItem value={option.value} id={`payment-${option.value}`} className="mt-1" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Label htmlFor={`payment-${option.value}`} className="cursor-pointer font-semibold">{option.label}</Label>
+                      {option.recommended && <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-semibold text-success">Recomendado</span>}
+                    </div>
+                    <p className="mt-1 flex items-start gap-2 break-words text-sm text-muted-foreground">
+                      {option.value !== 'bai' && <Phone className="mt-0.5 h-4 w-4 shrink-0" />}
+                      {option.details}
+                    </p>
+                  </div>
+                  <Button type="button" variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => copyPaymentDetails(option)} aria-label={`Copiar dados de ${option.label}`}>
+                    {copiedPayment === option.value ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
                   </Button>
                 </div>
-              </div>
-            </div>
+              ))}
+            </RadioGroup>
           </div>
 
           {/* Conversion Rate */}
@@ -236,7 +272,7 @@ export default function Deposito() {
               <Calculator className="w-5 h-5 text-primary" />
               <p className="text-sm">
                 <span className="font-semibold text-primary">{KZ_PER_CREDIT} Kz = 1 crédito</span>
-                {' '}• Serviços: 1.5 a 2 créditos
+                {' '}• Arranjo: 2 créditos por voz; Transcrição: 1 crédito por voz
               </p>
             </div>
           </div>

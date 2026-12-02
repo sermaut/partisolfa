@@ -31,6 +31,7 @@ interface Task {
   status: string;
   created_at: string;
   credits_used: number;
+  voice_count: number | null;
   description: string | null;
 }
 
@@ -44,7 +45,8 @@ const statusConfig = {
 const serviceLabels: Record<string, string> = {
   aperfeicoamento: 'Aperfeiçoamento (legado)',
   arranjo: 'Arranjo Musical',
-  transposicao: 'Transposição Musical',
+  transcricao: 'Transcrição Musical',
+  transposicao: 'Transposição Musical (registo antigo)',
   acc: 'Criação de ACCs (legado)',
 };
 
@@ -170,7 +172,8 @@ export default function Historico() {
                 <SelectContent>
                   <SelectItem value="all">Todos os serviços</SelectItem>
                   <SelectItem value="arranjo">Arranjo Musical</SelectItem>
-                  <SelectItem value="transposicao">Transposição Musical</SelectItem>
+                  <SelectItem value="transcricao">Transcrição Musical</SelectItem>
+                  <SelectItem value="transposicao">Transposição (registo antigo)</SelectItem>
                 </SelectContent>
 
               </Select>
@@ -225,6 +228,7 @@ export default function Historico() {
                           <p className="text-muted-foreground text-sm mb-2">
                             {serviceLabels[task.service_type as keyof typeof serviceLabels]}
                           </p>
+                          {task.voice_count && <p className="text-muted-foreground text-sm">{task.voice_count} {task.voice_count === 1 ? 'voz/partição' : 'vozes/partições'}</p>}
                           {task.description && (
                             <p className="text-muted-foreground text-sm line-clamp-1 max-w-md">
                               {task.description}

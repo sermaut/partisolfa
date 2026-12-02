@@ -26,6 +26,7 @@ export type Database = {
           status: Database["public"]["Enums"]["withdrawal_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           amount_kz: number
@@ -57,18 +58,21 @@ export type Database = {
           created_at: string
           credits_amount: number
           id: string
+          payment_method: string | null
           proof_file_name: string
           proof_file_path: string
           status: Database["public"]["Enums"]["deposit_status"]
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           amount_kz: number
           created_at?: string
           credits_amount: number
           id?: string
+          payment_method?: string | null
           proof_file_name: string
           proof_file_path: string
           status?: Database["public"]["Enums"]["deposit_status"]
@@ -81,6 +85,7 @@ export type Database = {
           created_at?: string
           credits_amount?: number
           id?: string
+          payment_method?: string | null
           proof_file_name?: string
           proof_file_path?: string
           status?: Database["public"]["Enums"]["deposit_status"]
@@ -98,6 +103,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -130,6 +136,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -176,6 +183,7 @@ export type Database = {
           referred_id: string
           referrer_id: string
         }
+        ComputedFields: never
         Insert: {
           bonus_amount_kz?: number
           bonus_awarded?: boolean
@@ -207,6 +215,7 @@ export type Database = {
           status: string
           task_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by: string
@@ -248,6 +257,7 @@ export type Database = {
           is_result: boolean
           task_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_name: string
@@ -288,6 +298,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment: string
           created_at?: string
@@ -331,7 +342,9 @@ export type Database = {
           title: string
           updated_at: string
           user_id: string
+          voice_count: number | null
         }
+        ComputedFields: never
         Insert: {
           cancellation_reason?: string | null
           created_at?: string
@@ -346,6 +359,7 @@ export type Database = {
           title: string
           updated_at?: string
           user_id: string
+          voice_count?: number | null
         }
         Update: {
           cancellation_reason?: string | null
@@ -361,6 +375,7 @@ export type Database = {
           title?: string
           updated_at?: string
           user_id?: string
+          voice_count?: number | null
         }
         Relationships: []
       }
@@ -371,6 +386,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -390,7 +406,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      generate_referral_code: { Args: never; Returns: string }
+      generate_referral_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -403,7 +422,12 @@ export type Database = {
     Enums: {
       app_role: "admin" | "user" | "collaborator"
       deposit_status: "pending" | "approved" | "rejected"
-      service_type: "aperfeicoamento" | "arranjo" | "acc" | "transposicao"
+      service_type:
+        | "aperfeicoamento"
+        | "arranjo"
+        | "acc"
+        | "transposicao"
+        | "transcricao"
       task_status: "pending" | "in_progress" | "completed" | "cancelled"
       withdrawal_status: "pending" | "approved" | "rejected"
     }
@@ -535,7 +559,13 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "user", "collaborator"],
       deposit_status: ["pending", "approved", "rejected"],
-      service_type: ["aperfeicoamento", "arranjo", "acc", "transposicao"],
+      service_type: [
+        "aperfeicoamento",
+        "arranjo",
+        "acc",
+        "transposicao",
+        "transcricao",
+      ],
       task_status: ["pending", "in_progress", "completed", "cancelled"],
       withdrawal_status: ["pending", "approved", "rejected"],
     },

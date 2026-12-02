@@ -6,3 +6,4 @@
 - [ ] Live-check admin and collaborator dashboards with authorized sessions — blocked because the available session has no access to those roles.
 - [ ] Harmonize cards across the site with the vivid homepage/dashboard palette, preserving legibility and functionality.
 - [ ] Restore customer task reviews in Lovable Cloud with owner/admin access controls.
+- [ ] Passo 1: actualizar preços por voz/partição, métodos de depósito com comprovativo obrigatório, ligações legais e bordas dos cartões de serviços.

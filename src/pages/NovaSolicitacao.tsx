@@ -36,6 +36,7 @@ import {
 import { Loader2 } from 'lucide-react';
 import { FileDropzone } from '@/components/ui/file-dropzone';
 import { UploadProgressList, type FileProgress } from '@/components/ui/upload-progress-list';
+import { calculateTaskPrice } from '@/lib/taskPricing';
 
 const ACCEPTED_FILE_TYPES = {
   audio: ['audio/mp3', 'audio/mpeg', 'audio/wav', 'audio/x-wav', 'audio/aac', 'audio/x-aac'],
@@ -58,7 +59,8 @@ export default function NovaSolicitacao() {
   const { toast } = useToast();
   
 
-  const [serviceType, setServiceType] = useState<'arranjo' | 'transposicao' | null>(null);
+  const [serviceType, setServiceType] = useState<'arranjo' | 'transcricao' | null>(null);
+  const [voiceCount, setVoiceCount] = useState(1);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [recommendations, setRecommendations] = useState('');
@@ -69,22 +71,16 @@ export default function NovaSolicitacao() {
   const [showFormModal, setShowFormModal] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<FileProgress[]>([]);
 
-  const getServiceCost = () => {
-    if (serviceType === 'arranjo') return { credits: 3, kz: 450 };
-    if (serviceType === 'transposicao') return { credits: 250 / 150, kz: 250 };
-    return { credits: 0, kz: 0 };
-  };
-
-  const { credits: serviceCost, kz: serviceKz } = getServiceCost();
+  const { credits: serviceCost, kz: serviceKz } = calculateTaskPrice(serviceType, voiceCount);
   const hasEnoughCredits = (profile?.credits || 0) >= serviceCost && serviceCost > 0;
 
   // Allowed file types per service
   const allowedTypesForService = (st: typeof serviceType): Array<'audio' | 'image' | 'document'> => {
     if (st === 'arranjo') return ['audio', 'image', 'document'];
-    if (st === 'transposicao') return ['audio', 'image'];
+    if (st === 'transcricao') return ['audio', 'image'];
     return ['audio', 'image', 'document'];
   };
-  const allowedAccept = serviceType === 'transposicao'
+  const allowedAccept = serviceType === 'transcricao'
     ? '.mp3,.wav,.aac,.jpg,.jpeg,.png'
     : '.mp3,.wav,.aac,.pdf,.jpg,.jpeg,.png';
 
@@ -121,8 +117,8 @@ export default function NovaSolicitacao() {
       if (!allowedTypesForService(serviceType).includes(fileType)) {
         toast({
           title: 'Tipo não permitido para este serviço',
-          description: serviceType === 'transposicao'
-            ? 'Transposição Musical aceita apenas imagens e áudios.'
+          description: serviceType === 'transcricao'
+            ? 'Transcrição Musical aceita apenas imagens e áudios.'
             : `${file.name} não é permitido.`,
           variant: 'destructive',
         });
@@ -181,6 +177,7 @@ export default function NovaSolicitacao() {
           description,
           recommendations,
           service_type: serviceType,
+          voice_count: voiceCount,
           credits_used: serviceCost,
           result_format: resultFormat,
           result_comment: resultComment || null,
@@ -297,8 +294,8 @@ export default function NovaSolicitacao() {
             <Label className="text-base">Tipo de Serviço *</Label>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {([
-                { key: 'arranjo' as const, label: 'Arranjo Musical', desc: 'Arranjo profissional com correcção harmónica', cost: '450 Kz (3 créditos)', icon: FileMusic },
-                { key: 'transposicao' as const, label: 'Transposição Musical', desc: 'Cópia fiel sem intervenção no arranjo', cost: '250 Kz (1.67 créditos)', icon: Music },
+                { key: 'arranjo' as const, label: 'Arranjo Musical', desc: 'Arranjo profissional com correcção harmónica', cost: '100 Kz por voz/partição · 2 créditos', icon: FileMusic },
+                { key: 'transcricao' as const, label: 'Transcrição Musical', desc: 'Transcrição musical conforme as vozes ou partições solicitadas', cost: '50 Kz por voz/partição · 1 crédito', icon: Music },
               ]).map((service) => (
                 <button
                   key={service.key}
@@ -327,6 +324,30 @@ export default function NovaSolicitacao() {
             </div>
 
           </div>
+
+          {serviceType && (
+            <div className="glass-card mb-6 rounded-xl border border-primary/30 p-4">
+              <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_10rem] sm:items-end">
+                <div>
+                  <Label htmlFor="voice-count">Número de vozes ou partições *</Label>
+                  <p className="mt-1 text-sm text-muted-foreground">Selecione quantas vozes ou partições pretende receber.</p>
+                </div>
+                <Input
+                  id="voice-count"
+                  type="number"
+                  min={1}
+                  step={1}
+                  value={voiceCount}
+                  onChange={(event) => setVoiceCount(Math.max(1, Math.floor(Number(event.target.value) || 1)))}
+                  className="bg-secondary border-border"
+                  aria-describedby="voice-count-total"
+                />
+              </div>
+              <p id="voice-count-total" className="mt-3 text-sm font-semibold text-primary" aria-live="polite">
+                Total: {serviceKz.toLocaleString('pt-AO')} Kz · {serviceCost} {serviceCost === 1 ? 'crédito' : 'créditos'}
+              </p>
+            </div>
+          )}
 
           {!hasEnoughCredits && serviceType && (
             <div className="glass-card rounded-xl p-4 mb-6 border-warning/50 bg-warning/10">
@@ -360,7 +381,7 @@ export default function NovaSolicitacao() {
           <ResponsiveDialogHeader>
             <ResponsiveDialogTitle className="flex items-center gap-3">
               <div className="icon-container-premium">
-                {serviceType === 'arranjo' ? <FileMusic className="w-5 h-5 text-primary" /> :
+              {serviceType === 'arranjo' ? <FileMusic className="w-5 h-5 text-primary" /> :
                  <Music className="w-5 h-5 text-primary" />}
               </div>
               Nova Solicitação
@@ -461,7 +482,7 @@ export default function NovaSolicitacao() {
                     disabled={files.length >= MAX_FILES}
                     onFiles={handleFilesSelected}
                     hint={
-                      serviceType === 'transposicao'
+                      serviceType === 'transcricao'
                         ? 'Apenas imagens e áudios (MP3, WAV, AAC, JPG, PNG) — máx. 20MB cada'
                         : 'PDFs, imagens e áudios (MP3, WAV, AAC, PDF, JPG, PNG) — máx. 20MB cada'
                     }
@@ -537,7 +558,7 @@ export default function NovaSolicitacao() {
               className="w-full sm:w-auto"
             >
               {isSubmitting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-              Enviar ({serviceCost} créditos)
+              Enviar ({serviceCost} {serviceCost === 1 ? 'crédito' : 'créditos'} · {serviceKz} Kz)
             </Button>
           </ResponsiveDialogFooter>
         </ResponsiveDialogContent>

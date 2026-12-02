@@ -36,6 +36,7 @@ interface Task {
   status: string;
   created_at: string;
   credits_used: number;
+  voice_count: number | null;
 }
 
 const statusConfig = {
@@ -48,7 +49,8 @@ const statusConfig = {
 const serviceLabels: Record<string, string> = {
   aperfeicoamento: 'Aperfeiçoamento (legado)',
   arranjo: 'Arranjo Musical',
-  transposicao: 'Transposição Musical',
+  transcricao: 'Transcrição Musical',
+  transposicao: 'Transposição Musical (registo antigo)',
   acc: 'Criação de ACCs (legado)',
 };
 
@@ -226,6 +228,7 @@ export default function SolicitacoesRecentes() {
                           <p className="text-muted-foreground text-sm">
                             {serviceLabels[task.service_type as keyof typeof serviceLabels]} • {formatDate(task.created_at)}
                           </p>
+                          {task.voice_count && <p className="mt-1 text-sm text-muted-foreground">{task.voice_count} {task.voice_count === 1 ? 'voz/partição' : 'vozes/partições'}</p>}
                           <span className={`inline-flex items-center mt-2 px-3 py-1 rounded-full text-xs font-medium ${status?.class}`}>
                             <StatusIcon className="w-3 h-3 mr-1" />
                             {status?.label}

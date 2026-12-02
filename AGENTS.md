@@ -2,3 +2,4 @@
 - Keep responsive behavior in shared layout/component styles and use content-width breakpoints for authenticated pages, so the approved visual design remains consistent as available space changes.
 - Use shared semantic color-card variants for repeated informational cards, while keeping form controls, tables, and modal shells neutral so strong colors remain accessible and purposeful.
 - Keep customer reviews in a dedicated `public.task_reviews` table with authenticated owner/admin access through RLS, because reviews have distinct ownership and retention rules from tasks.
+- Store per-task voice/part counts on tasks and selected payment methods on deposits, preserving each record’s existing ownership rules so operational details stay with their records.

@@ -11,20 +11,20 @@ const services = [
     description: 'Criamos arranjos profissionais personalizados para qualquer hino, com correcção harmónica e harmonização completa.',
     icon: FileMusic,
     features: ['Correcção de erros harmónicos e melódicos','Harmonização profissional de hinos','Melhoria de vozes musicais e contrapontos','Partes instrumentais/vocais separadas por partições','Aceita PDFs, imagens e áudios'],
-    price: '450 Kz',
-    credits: '3 créditos',
+    price: '100 Kz por voz/partição',
+    credits: '2 créditos por voz/partição',
     delivery: 'Até 3 dias',
     popular: true,
     accent: 'blue',
   },
   {
-    id: 'transposicao',
-    title: 'Transposição Musical',
-    description: 'Recriamos arranjos de forma fiel ao original, sem intervenção no conteúdo anexado.',
+    id: 'transcricao',
+    title: 'Transcrição Musical',
+    description: 'Transcrevemos música para o número de vozes ou partições pretendido.',
     icon: Music,
-    features: ['Sem ajuste de erros harmónicos','Sem melhoria de vozes musicais e contrapontos','Sem intervenção no arranjo anexado','Transposição fiel ao original','Aceita apenas imagens e áudios'],
-    price: '250 Kz',
-    credits: '1,67 créditos',
+    features: ['Transcrição musical conforme o pedido','Escolha o número de vozes ou partições','Preço calculado por voz ou partição','Aceita imagens e áudios'],
+    price: '50 Kz por voz/partição',
+    credits: '1 crédito por voz/partição',
     delivery: 'Até 3 dias',
     popular: false,
     accent: 'amber',
@@ -62,7 +62,7 @@ export default function Servicos() {
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <motion.article key={service.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .12 }} className={`service-showcase-card service-showcase-card--${service.id} relative rounded-2xl border p-7 shadow-[0_18px_45px_-30px_rgba(15,35,65,.5)] sm:p-8 ${service.popular ? 'ring-1 ring-blue-200' : ''}`}>
+                <motion.article key={service.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .12 }} className={`service-showcase-card service-showcase-card--${service.id} relative rounded-2xl border-2 p-7 shadow-[0_18px_45px_-30px_rgba(15,35,65,.5)] sm:p-8 ${service.popular ? 'ring-1 ring-blue-200' : ''}`}>
                   {service.popular && <div className="absolute -top-3 left-7 inline-flex items-center gap-1 rounded-full bg-[#ffc629] px-4 py-1.5 text-xs font-extrabold text-[#17243a]"><Star className="h-3.5 w-3.5" /> Mais solicitado</div>}
                   <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${service.accent === 'blue' ? 'bg-primary/10 text-primary' : 'bg-warning/10 text-warning'}`}><Icon className="h-7 w-7" /></div>
                   <h2 className="text-2xl font-extrabold text-foreground">{service.title}</h2>
@@ -94,7 +94,7 @@ export default function Servicos() {
           <div className="mx-auto max-w-3xl rounded-3xl bg-[#071d35] p-8 text-center text-white sm:p-12">
             <Wand2 className="mx-auto h-10 w-10 text-[#ffc629]" />
             <h2 className="mt-4 text-3xl font-extrabold">Sistema de créditos</h2>
-            <p className="mx-auto mt-4 max-w-xl leading-7 text-blue-100/75">1 crédito equivale a 150 Kz. Ao criar uma conta, recebe automaticamente 1,5 créditos de bónus para experimentar os nossos serviços.</p>
+            <p className="mx-auto mt-4 max-w-xl leading-7 text-blue-100/75">1 crédito equivale a 50 Kz. O preço dos serviços é calculado pelo número de vozes ou partições selecionado.</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Button asChild className="bg-[#ffc629] font-bold text-[#17243a] hover:bg-[#ffd65b]"><Link to="/registar">Criar conta grátis <ArrowRight className="h-4 w-4" /></Link></Button>
               <Button asChild variant="outline" className="border-white/40 bg-white/5 font-semibold text-white hover:bg-white/10 hover:text-white"><Link to="/deposito">Depositar créditos</Link></Button>

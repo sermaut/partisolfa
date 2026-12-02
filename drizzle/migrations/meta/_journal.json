@@ -15,6 +15,13 @@
       "when": 1796108066212,
       "tag": "0001_secure_task_reviews_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796171919983,
+      "tag": "0002_add_voice_count_payment_method_and_transcription",
+      "breakpoints": true
     }
   ]
 }

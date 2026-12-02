@@ -48,10 +48,10 @@ export function Footer() {
           <div>
             <h2 className="font-display text-lg font-semibold mb-4">Informações</h2>
             <nav className="flex flex-col gap-2" aria-label="Informações legais">
-              <Link to="/termos" className="text-muted-foreground hover:text-primary transition-colors">
+              <Link to="/termos-uso" className="text-muted-foreground hover:text-primary transition-colors">
                 Termos de Uso
               </Link>
-              <Link to="/privacidade" className="text-muted-foreground hover:text-primary transition-colors">
+              <Link to="/politica-privacidade" className="text-muted-foreground hover:text-primary transition-colors">
                 Política de Privacidade
               </Link>
               <Link to="/aviso-legal" className="text-muted-foreground hover:text-primary transition-colors">

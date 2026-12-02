@@ -53,6 +53,7 @@ interface Deposit {
   status: string;
   proof_file_path: string;
   proof_file_name: string;
+  payment_method: string | null;
   admin_notes: string | null;
   created_at: string;
   profiles?: {
@@ -66,6 +67,12 @@ const statusConfig = {
   pending: { label: 'Pendente', class: 'status-pending', cardTone: 'orange', icon: Clock },
   approved: { label: 'Aprovado', class: 'status-completed', cardTone: 'green', icon: CheckCircle },
   rejected: { label: 'Rejeitado', class: 'status-cancelled', cardTone: 'red', icon: XCircle },
+};
+
+const paymentMethodLabels: Record<string, string> = {
+  bai: 'Transferência bancária · BAI',
+  express: 'Multicaixa Express',
+  unitel_money: 'Unitel Money',
 };
 
 export default function AdminDepositos() {
@@ -354,6 +361,9 @@ export default function AdminDepositos() {
                           <p className="brand-card-muted text-sm mt-1">
                             {deposit.profiles?.full_name} ({deposit.profiles?.email})
                           </p>
+                          <p className="brand-card-muted text-sm mt-1">
+                            Método: {paymentMethodLabels[deposit.payment_method || ''] || 'Transferência bancária (registo antigo)'}
+                          </p>
                         </div>
                       </div>
 
@@ -409,6 +419,10 @@ export default function AdminDepositos() {
                 <div>
                   <p className="text-muted-foreground">Créditos</p>
                   <p className="font-medium text-lg text-primary">{selectedDeposit.credits_amount}</p>
+                </div>
+                <div>
+                  <p className="text-muted-foreground">Método de pagamento</p>
+                  <p className="font-medium">{paymentMethodLabels[selectedDeposit.payment_method || ''] || 'Transferência bancária (registo antigo)'}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Usuário</p>

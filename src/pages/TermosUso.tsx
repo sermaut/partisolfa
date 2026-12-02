@@ -53,10 +53,10 @@ const TermosUso = () => {
             <h2 className="text-xl font-semibold text-foreground mb-4">4. Sistema de Créditos</h2>
             <p className="text-muted-foreground leading-relaxed">
               Os serviços são pagos através de um sistema de créditos. Os créditos podem ser adquiridos mediante 
-              transferência bancária e são não-reembolsáveis após a confirmação do depósito.
+              transferência bancária, Multicaixa Express ou Unitel Money, sempre com comprovativo. Os créditos são não-reembolsáveis após a confirmação do depósito.
             </p>
             <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
-              <li>1 Crédito = 150 Kz</li>
+              <li>1 Crédito = 50 Kz</li>
               <li>Os créditos não expiram</li>
               <li>Os créditos não são transferíveis entre contas</li>
             </ul>

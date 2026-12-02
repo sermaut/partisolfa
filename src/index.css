@@ -301,18 +301,18 @@
   }
 
   .service-showcase-card {
-    border-width: 1px;
+    border-width: 2px;
     box-shadow: var(--shadow-elevated);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .service-showcase-card--arranjo {
-    border-color: hsl(var(--primary) / 0.35);
+    border-color: hsl(var(--primary) / 0.68);
     background: linear-gradient(145deg, hsl(var(--surface-blue)) 0%, hsl(var(--surface-violet)) 100%);
   }
 
-  .service-showcase-card--transposicao {
-    border-color: hsl(var(--warning) / 0.35);
+  .service-showcase-card--transcricao {
+    border-color: hsl(var(--warning) / 0.68);
     background: linear-gradient(145deg, hsl(var(--surface-orange)) 0%, hsl(var(--surface-cyan)) 100%);
   }
 

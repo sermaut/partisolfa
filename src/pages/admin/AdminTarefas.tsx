@@ -75,6 +75,7 @@ interface Task {
   description: string | null;
   recommendations: string | null;
   credits_used: number;
+  voice_count: number | null;
   result_format: string | null;
   result_comment: string | null;
   cancellation_reason: string | null;
@@ -110,7 +111,8 @@ const statusConfig = {
 const serviceLabels: Record<string, string> = {
   aperfeicoamento: 'Aperfeiçoamento (legado)',
   arranjo: 'Arranjo Musical',
-  transposicao: 'Transposição Musical',
+  transcricao: 'Transcrição Musical',
+  transposicao: 'Transposição Musical (registo antigo)',
   acc: 'Criação de ACCs (legado)',
 };
 
@@ -806,7 +808,8 @@ export default function AdminTarefas() {
                   <SelectContent>
                     <SelectItem value="all">Todos Serviços</SelectItem>
                     <SelectItem value="arranjo">Arranjo Musical</SelectItem>
-                    <SelectItem value="transposicao">Transposição Musical</SelectItem>
+                    <SelectItem value="transcricao">Transcrição Musical</SelectItem>
+                    <SelectItem value="transposicao">Transposição (registo antigo)</SelectItem>
                     <SelectItem value="aperfeicoamento">Aperfeiçoamento (legado)</SelectItem>
                     <SelectItem value="acc">Criação de ACCs (legado)</SelectItem>
                   </SelectContent>
@@ -901,6 +904,7 @@ export default function AdminTarefas() {
                           <p className="brand-card-muted text-sm mt-1">
                             {task.profiles?.full_name} ({task.profiles?.email})
                           </p>
+                          {task.voice_count && <p className="brand-card-muted text-sm mt-1">{task.voice_count} {task.voice_count === 1 ? 'voz/partição' : 'vozes/partições'}</p>}
                         </div>
                       </div>
 
@@ -1101,6 +1105,10 @@ export default function AdminTarefas() {
                     <div className="stat-card">
                       <p className="text-[10px] sm:text-xs text-muted-foreground">Data</p>
                       <p className="font-medium text-xs sm:text-sm">{formatDate(selectedTask.created_at)}</p>
+                    </div>
+                    <div className="stat-card">
+                      <p className="text-[10px] sm:text-xs text-muted-foreground">Vozes/partições</p>
+                      <p className="font-medium text-xs sm:text-sm">{selectedTask.voice_count ?? '—'}</p>
                     </div>
                     <div className="stat-card">
                       <p className="text-[10px] sm:text-xs text-muted-foreground">Usuário</p>

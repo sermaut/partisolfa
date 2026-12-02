@@ -62,6 +62,7 @@ interface TaskAssignment {
     status: string;
     result_format: string | null;
     credits_used: number;
+    voice_count: number | null;
     created_at: string;
     recommendations: string | null;
   };
@@ -83,7 +84,8 @@ interface TaskFile {
 const serviceConfig: Record<string, { label: string; icon: typeof Music }> = {
   aperfeicoamento: { label: 'Aperfeiçoamento (legado)', icon: Music },
   arranjo: { label: 'Arranjo Musical', icon: FileMusic },
-  transposicao: { label: 'Transposição Musical', icon: Music },
+  transcricao: { label: 'Transcrição Musical', icon: Music },
+  transposicao: { label: 'Transposição Musical (registo antigo)', icon: Music },
   acc: { label: 'Criação de ACCs (legado)', icon: Headphones },
 };
 
@@ -470,6 +472,7 @@ export default function ColaboradorTarefas() {
             <div>
               <p className="font-semibold">{assignment.task?.title}</p>
               <p className="brand-card-muted text-sm">{serviceLabel}</p>
+              {assignment.task?.voice_count && <p className="brand-card-muted text-sm">{assignment.task.voice_count} {assignment.task.voice_count === 1 ? 'voz/partição' : 'vozes/partições'}</p>}
               <p className="brand-card-muted text-xs mt-1">
                 Atribuída em {format(new Date(assignment.assigned_at), "d 'de' MMMM", { locale: pt })}
               </p>
@@ -703,6 +706,10 @@ export default function ColaboradorTarefas() {
                 <div className="space-y-1">
                   <p className="text-sm text-muted-foreground">Cliente</p>
                   <p className="font-medium">{selectedAssignment?.client?.full_name}</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-sm text-muted-foreground">Vozes/partições</p>
+                  <p className="font-medium">{selectedAssignment?.task?.voice_count ?? '—'}</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-sm text-muted-foreground">Créditos</p>

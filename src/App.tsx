@@ -107,7 +107,9 @@ const AppContent = () => SITE_BLOCKED ? <SiteBlocked /> : (
         <Route path="/historico" element={<CollaboratorRestrictedRoute><Historico /></CollaboratorRestrictedRoute>} />
         <Route path="/tarefa/:id" element={<TarefaDetalhe />} />
         <Route path="/termos-uso" element={<TermosUso />} />
+        <Route path="/termos" element={<TermosUso />} />
         <Route path="/politica-privacidade" element={<PoliticaPrivacidade />} />
+        <Route path="/privacidade" element={<PoliticaPrivacidade />} />
         <Route path="/aviso-legal" element={<AvisoLegal />} />
         <Route path="/servicos" element={<Servicos />} />
         <Route path="/notificacoes" element={<Notificacoes />} />

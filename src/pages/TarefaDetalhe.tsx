@@ -31,6 +31,7 @@ interface Task {
   created_at: string;
   updated_at: string;
   credits_used: number;
+  voice_count: number | null;
   description: string | null;
   recommendations: string | null;
 }
@@ -55,7 +56,8 @@ const statusConfig = {
 const serviceLabels: Record<string, string> = {
   aperfeicoamento: 'Aperfeiçoamento (legado)',
   arranjo: 'Arranjo Musical',
-  transposicao: 'Transposição Musical',
+  transcricao: 'Transcrição Musical',
+  transposicao: 'Transposição Musical (registo antigo)',
   acc: 'Criação de ACCs (legado)',
 };
 
@@ -366,6 +368,10 @@ export default function TarefaDetalhe() {
               <div>
                 <p className="text-sm text-muted-foreground mb-1">Prazo máximo</p>
                 <p className="text-sm font-medium">Até 3 dias após a criação</p>
+              </div>
+              <div>
+                <p className="text-sm text-muted-foreground mb-1">Vozes ou partições</p>
+                <p className="text-sm font-medium">{task.voice_count ?? '—'}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground mb-1">Créditos utilizados</p>
