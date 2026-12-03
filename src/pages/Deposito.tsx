@@ -80,7 +80,7 @@ export default function Deposito() {
     try {
       await navigator.clipboard.writeText(option.copyValue);
       setCopiedPayment(option.value);
-      toast({ title: 'Dados copiados!', description: `${option.label}: ${option.details}` });
+      toast({ title: 'Dados copiados!', description: `${option.label}: ${option.value === 'bai' ? t(option.details) : option.details}` });
       setTimeout(() => setCopiedPayment(null), 2000);
     } catch {
       toast({ title: 'Não foi possível copiar', description: 'Selecione e copie os dados do método escolhido.', variant: 'destructive' });
@@ -382,7 +382,7 @@ export default function Deposito() {
             </Button>
 
             <p className="text-xs text-center text-muted-foreground">
-              O seu depósito será processado e os créditos serão adicionados à sua conta após verificação.
+              {t("O seu depósito será processado e os créditos serão adicionados à sua conta após verificação.")}
             </p>
           </form>
         </motion.div>
