@@ -48,8 +48,8 @@ export default function Servicos() {
           <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-white/10" />
           <div className="container relative mx-auto max-w-5xl">
             <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl">
-              <span className="text-xs font-bold uppercase tracking-[.24em] text-[#ffd45c]">PARTISOLFA · Soluções musicais</span>
-              <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">{t("Serviços que dão vida à sua")} <span className="text-[#ffc629]">música.</span></h1>
+              <span className="text-xs font-bold uppercase tracking-[.24em] text-[#ffd45c]">{t("PARTISOLFA · Soluções musicais")}</span>
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">{t("Serviços que dão vida à sua")} <span className="text-[#ffc629]">{t("música.")}</span></h1>
               <p className="mt-5 max-w-2xl text-lg leading-8 text-blue-100/75">{t("Compare as opções, consulte os preços e escolha o serviço adequado ao seu projecto musical.")}</p>
             </motion.div>
           </div>
@@ -96,7 +96,7 @@ export default function Servicos() {
           <div className="mx-auto max-w-3xl rounded-3xl bg-[#071d35] p-8 text-center text-white sm:p-12">
             <Wand2 className="mx-auto h-10 w-10 text-[#ffc629]" />
             <h2 className="mt-4 text-3xl font-extrabold">{t("Sistema de créditos")}</h2>
-            <p className="mx-auto mt-4 max-w-xl leading-7 text-blue-100/75">1 crédito equivale a 50 Kz. O preço dos serviços é calculado pelo número de vozes ou partições selecionado.</p>
+            <p className="mx-auto mt-4 max-w-xl leading-7 text-blue-100/75">{t("1 crédito equivale a 50 Kz. O preço dos serviços é calculado pelo número de vozes ou partições selecionado.")}</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Button asChild className="bg-[#ffc629] font-bold text-[#17243a] hover:bg-[#ffd65b]"><Link to="/registar">{t("Criar conta grátis")} <ArrowRight className="h-4 w-4" /></Link></Button>
               <Button asChild variant="outline" className="border-white/40 bg-white/5 font-semibold text-white hover:bg-white/10 hover:text-white"><Link to="/deposito">{t("Depositar créditos")}</Link></Button>
