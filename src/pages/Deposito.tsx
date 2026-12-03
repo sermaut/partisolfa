@@ -80,10 +80,10 @@ export default function Deposito() {
     try {
       await navigator.clipboard.writeText(option.copyValue);
       setCopiedPayment(option.value);
-      toast({ title: 'Dados copiados!', description: `${option.label}: ${t(option.details)}` });
+      toast({ title: 'Dados copiados!', description: `${t(option.label)}: ${option.value === 'bai' ? `${t(BANK_DETAILS.bank)} · IBAN ${BANK_DETAILS.iban}` : option.details}` });
       setTimeout(() => setCopiedPayment(null), 2000);
     } catch {
-      toast({ title: 'Não foi possível copiar', description: 'Selecione e copie os dados do método escolhido.', variant: 'destructive' });
+      toast({ title: 'Não foi possível copiar', description: t('Selecione e copie os dados do método escolhido.'), variant: 'destructive' });
     }
   };
 
@@ -252,15 +252,15 @@ export default function Deposito() {
                   <RadioGroupItem value={option.value} id={`payment-${option.value}`} className="mt-1" />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Label htmlFor={`payment-${option.value}`} className="cursor-pointer font-semibold">{option.label}</Label>
+                      <Label htmlFor={`payment-${option.value}`} className="cursor-pointer font-semibold">{t(option.label)}</Label>
                       {option.recommended && <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-semibold text-success">{t("Recomendado")}</span>}
                     </div>
                     <p className="mt-1 flex items-start gap-2 break-words text-sm text-muted-foreground">
                       {option.value !== 'bai' && <Phone className="mt-0.5 h-4 w-4 shrink-0" />}
-                      {option.details}
+                      {option.value === 'bai' ? `${t(BANK_DETAILS.bank)} · IBAN ${BANK_DETAILS.iban}` : option.details}
                     </p>
                   </div>
-                  <Button type="button" variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => copyPaymentDetails(option)} aria-label={`Copiar dados de ${option.label}`}>
+                  <Button type="button" variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => copyPaymentDetails(option)} aria-label={`${t("Copiar dados de")} ${t(option.label)}`}>
                     {copiedPayment === option.value ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
                   </Button>
                 </div>
@@ -274,7 +274,7 @@ export default function Deposito() {
               <Calculator className="w-5 h-5 text-primary" />
               <p className="text-sm">
                 <span className="font-semibold text-primary">{KZ_PER_CREDIT} Kz = 1 crédito</span>
-                {' '}• Arranjo: 2 créditos por voz; Transcrição: 1 crédito por voz
+                {' '}• {t('Arranjo: 2 créditos por voz; Transcrição: 1 crédito por voz')}
               </p>
             </div>
           </div>
@@ -378,7 +378,7 @@ export default function Deposito() {
               className="w-full"
               disabled={isSubmitting || !amount || !proofFile}
             >
-              {isSubmitting ? 'A enviar...' : 'Submeter Depósito'}
+              {isSubmitting ? t('A enviar...') : t('Submeter Depósito')}
             </Button>
 
             <p className="text-xs text-center text-muted-foreground">
