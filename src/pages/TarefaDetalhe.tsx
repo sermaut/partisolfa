@@ -368,7 +368,7 @@ export default function TarefaDetalhe() {
                 <p className="text-sm">{formatDate(task.updated_at)}</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground mb-1">Prazo máximo</p>
+                <p className="text-sm text-muted-foreground mb-1">{t("Prazo máximo")}</p>
                 <p className="text-sm font-medium">Até 3 dias após a criação</p>
               </div>
               <div>
