@@ -22,7 +22,7 @@ export function Footer() {
             </Link>
             <p className="text-muted-foreground max-w-md">
               {t('A sua plataforma de confiança para serviços musicais profissionais.', 'Votre plateforme de confiance pour des services musicaux professionnels.')} 
-              {t("{t('Aperfeiçoamento de músicas, partituras e criação de arranjos com qualidade garantida.')}")}
+              {t('Aperfeiçoamento de músicas, partituras e criação de arranjos com qualidade garantida.')}
             </p>
           </div>
 
