@@ -20,6 +20,11 @@ const emitBuildVersion = (): Plugin => ({
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  // Expose the version compiled into this bundle so old tabs can compare it
+  // with the version currently published by the server.
+  define: {
+    __PARTISOLFA_BUILD_VERSION__: JSON.stringify(buildVersion),
+  },
   // GitHub Pages preview uses the repository subpath; normal hosting remains at root.
   base: process.env.GITHUB_PAGES === "true" ? "/partisolfa/" : "/",
   server: {
@@ -31,28 +36,27 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     emitBuildVersion(),
     VitePWA({
-      registerType: "autoUpdate",
+      // Prompt mode lets the application delay activation while a form is dirty.
+      registerType: "prompt",
       injectRegister: false,
       includeAssets: ["favicon.ico", "robots.txt"],
       workbox: {
         clientsClaim: true,
-        skipWaiting: true,
+        skipWaiting: false,
         cleanupOutdatedCaches: true,
-        // Never serve an old precached index.html for a normal online visit.
+        // Always request the current HTML from the hosting server.
         navigateFallback: null,
         globPatterns: [
-          "**/*.{js,css,html,ico,png,svg,webp,jpg,jpeg,woff,woff2,ttf,webmanifest}",
+          "**/*.{js,css,ico,png,svg,webp,jpg,jpeg,woff,woff2,ttf,webmanifest}",
         ],
+        globIgnores: ["**/index.html"],
         runtimeCaching: [
           {
-            // Online page visits must revalidate against the published site.
+            // Do not serve an old SPA document from the Workbox runtime cache.
             urlPattern: ({ request }) => request.mode === "navigate",
-            handler: "NetworkFirst",
+            handler: "NetworkOnly",
             options: {
-              cacheName: "partisolfa-pages",
-              networkTimeoutSeconds: 10,
-              fetchOptions: { cache: "no-store" } as unknown as RequestInit,
-              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 },
+              fetchOptions: { cache: "no-store" },
             },
           },
           {
