@@ -581,4 +581,12 @@ export const ptFr: Record<string, string> = {
   "Tarefa {item.task_id.slice(0, 8)}": "Tâche {item.task_id.slice(0, 8)}",
   "Mais": "Plus",
   "Não há": "Il n’y a pas",
+  "Acompanhe todas as suas solicitações e descarregue os resultados.": "Suivez toutes vos demandes et téléchargez les résultats.",
+  "Acompanhe o estado de cada pedido e consulte os resultados.": "Suivez l’état de chaque demande et consultez les résultats.",
+  "O seu perfil": "Votre profil",
+  "Tens a certeza que queres aceitar a tarefa": "Voulez-vous vraiment accepter la tâche",
+  "Tens a certeza que queres rejeitar a tarefa": "Voulez-vous vraiment refuser la tâche",
+  "Ao aceitar, comprometeste a concluí-la.": "En l’acceptant, vous vous engagez à la terminer.",
+  "Por favor, indique o motivo do cancelamento. Os créditos serão devolvidos automaticamente ao usuário.": "Veuillez indiquer le motif de l’annulation. Les crédits seront automatiquement remboursés à l’utilisateur.",
+  "Atribuída em": "Attribuée le",
 };
