@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Music, FileMusic, Sparkles, ArrowRight, Shield, Clock, Award, Headphones, AudioWaveform, Music2 } from 'lucide-react';
@@ -31,6 +32,7 @@ const benefits = [
 ];
 
 export default function Index() {
+  const { t } = useLanguage();
   const { user } = useAuth();
 
   return (
@@ -43,10 +45,10 @@ export default function Index() {
         <div className="container mx-auto grid min-h-[650px] min-w-0 grid-cols-1 items-center gap-12 px-4 py-16 md:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] md:py-24">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }} className="relative z-10 w-full min-w-0 max-w-2xl">
             <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#f6b91a]/35 bg-[#f6b91a]/10 px-4 py-2 text-sm font-semibold tracking-wide text-[#ffd45c]">
-              <Sparkles className="h-4 w-4" /> SERVIÇOS MUSICAIS PROFISSIONAIS
+              <Sparkles className="h-4 w-4" /> {t("SERVIÇOS MUSICAIS PROFISSIONAIS")}
             </span>
             <h1 className="mb-6 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-              Damos forma à sua <span className="text-[#ffc629]">música.</span>
+              {t("Damos forma à sua")} <span className="text-[#ffc629]">música.</span>
             </h1>
             <p className="mb-9 max-w-xl text-base leading-7 text-blue-100/80 sm:text-lg">
               Arranjos e transcrições musicais com atenção ao detalhe. Envie a sua partitura ou áudio e acompanhe cada solicitação na sua conta PARTISOLFA.
@@ -58,13 +60,13 @@ export default function Index() {
                 </Link>
               </Button>
               <Button asChild size="xl" variant="outline" className="h-12 border-white/35 bg-white/5 px-7 font-semibold text-white hover:border-white hover:bg-white/10 hover:text-white">
-                <Link to="/servicos">Explorar serviços</Link>
+                <Link to="/servicos">{t("Explorar serviços")}</Link>
               </Button>
             </div>
             <div className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6">
               <div><p className="text-2xl font-extrabold text-[#ffc629]">1,5</p><p className="mt-1 text-xs text-blue-100/70 sm:text-sm">Créditos de bónus</p></div>
-              <div><p className="text-2xl font-extrabold text-[#ffc629]">2</p><p className="mt-1 text-xs text-blue-100/70 sm:text-sm">Serviços disponíveis</p></div>
-              <div><p className="text-2xl font-extrabold text-[#ffc629]">3 dias</p><p className="mt-1 text-xs text-blue-100/70 sm:text-sm">Prazo previsto</p></div>
+              <div><p className="text-2xl font-extrabold text-[#ffc629]">2</p><p className="mt-1 text-xs text-blue-100/70 sm:text-sm">{t("Serviços disponíveis")}</p></div>
+              <div><p className="text-2xl font-extrabold text-[#ffc629]">3 dias</p><p className="mt-1 text-xs text-blue-100/70 sm:text-sm">{t("Prazo previsto")}</p></div>
             </div>
           </motion.div>
 
@@ -86,11 +88,11 @@ export default function Index() {
                 </div>
               </div>
               <div className="relative grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-white/10 bg-white/10 p-4"><FileMusic className="mb-2 h-5 w-5 text-[#ffc629]" /><p className="text-sm font-bold">Arranjos</p><p className="mt-1 text-xs text-blue-100/65">Harmonia e vozes</p></div>
-                <div className="rounded-xl border border-white/10 bg-white/10 p-4"><AudioWaveform className="mb-2 h-5 w-5 text-sky-300" /><p className="text-sm font-bold">Transcrição</p><p className="mt-1 text-xs text-blue-100/65">Por voz ou partição</p></div>
+                <div className="rounded-xl border border-white/10 bg-white/10 p-4"><FileMusic className="mb-2 h-5 w-5 text-[#ffc629]" /><p className="text-sm font-bold">{t("Arranjos")}</p><p className="mt-1 text-xs text-blue-100/65">Harmonia e vozes</p></div>
+                <div className="rounded-xl border border-white/10 bg-white/10 p-4"><AudioWaveform className="mb-2 h-5 w-5 text-sky-300" /><p className="text-sm font-bold">{t("Transcrição")}</p><p className="mt-1 text-xs text-blue-100/65">Por voz ou partição</p></div>
               </div>
             </div>
-            <div className="absolute -bottom-1 -left-2 rounded-xl border border-white/15 bg-[#102f50] px-4 py-3 shadow-xl sm:-left-8"><div className="flex items-center gap-2 text-sm font-semibold"><Headphones className="h-4 w-4 text-[#ffc629]" /> Música com precisão</div></div>
+            <div className="absolute -bottom-1 -left-2 rounded-xl border border-white/15 bg-[#102f50] px-4 py-3 shadow-xl sm:-left-8"><div className="flex items-center gap-2 text-sm font-semibold"><Headphones className="h-4 w-4 text-[#ffc629]" /> {t("Música com precisão")}</div></div>
           </motion.div>
         </div>
       </section>
@@ -98,9 +100,9 @@ export default function Index() {
       <section className="bg-[#f5f8fc] py-16 text-slate-900 md:py-24">
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[.22em] text-blue-700">O que fazemos</span>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Os nossos <span className="text-blue-700">serviços</span></h2>
-            <p className="mt-4 text-slate-600">Escolha a solução musical adequada ao seu projecto e conheça as condições antes de solicitar.</p>
+            <span className="text-xs font-bold uppercase tracking-[.22em] text-blue-700">{t("O que fazemos")}</span>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{t("Os nossos")} <span className="text-blue-700">serviços</span></h2>
+            <p className="mt-4 text-slate-600">{t("Escolha a solução musical adequada ao seu projecto e conheça as condições antes de solicitar.")}</p>
           </div>
           <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
             {services.map((service, index) => {
@@ -111,14 +113,14 @@ export default function Index() {
                   <h3 className="text-2xl font-extrabold">{service.title}</h3>
                   <p className="mt-3 min-h-14 leading-7 text-slate-600">{service.description}</p>
                   <div className="mt-7 flex items-end justify-between border-t border-slate-100 pt-5">
-                    <div><p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Preço</p><p className="mt-1 text-2xl font-extrabold text-[#173b68]">{service.price}</p><p className="text-xs text-slate-500">{service.credits}</p></div>
-                    <Button asChild className="bg-[#173b68] font-semibold text-white hover:bg-blue-800"><Link to={user ? '/nova-solicitacao' : '/registar'}>Saber mais <ArrowRight className="h-4 w-4" /></Link></Button>
+                    <div><p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{t("Preço")}</p><p className="mt-1 text-2xl font-extrabold text-[#173b68]">{service.price}</p><p className="text-xs text-slate-500">{service.credits}</p></div>
+                    <Button asChild className="bg-[#173b68] font-semibold text-white hover:bg-blue-800"><Link to={user ? '/nova-solicitacao' : '/registar'}>{t("Saber mais")} <ArrowRight className="h-4 w-4" /></Link></Button>
                   </div>
                 </motion.article>
               );
             })}
           </div>
-          <div className="mt-9 text-center"><Button asChild variant="link" className="font-bold text-blue-800"><Link to="/servicos">Ver detalhes de todos os serviços <ArrowRight className="h-4 w-4" /></Link></Button></div>
+          <div className="mt-9 text-center"><Button asChild variant="link" className="font-bold text-blue-800"><Link to="/servicos">{t("Ver detalhes de todos os serviços")} <ArrowRight className="h-4 w-4" /></Link></Button></div>
         </div>
       </section>
 
@@ -132,7 +134,7 @@ export default function Index() {
 
       <section className="bg-[#071d35] py-16 text-center text-white md:py-20">
         <div className="container mx-auto max-w-3xl px-4">
-          <h2 className="text-3xl font-extrabold sm:text-4xl">O próximo passo da sua música começa aqui.</h2>
+          <h2 className="text-3xl font-extrabold sm:text-4xl">{t("O próximo passo da sua música começa aqui.")}</h2>
           <p className="mx-auto mt-4 max-w-xl text-blue-100/75">Crie a sua conta e receba 1,5 créditos de bónus para experimentar os nossos serviços.</p>
           {!user && <Button asChild size="lg" className="mt-8 bg-[#ffc629] font-bold text-[#17243a] hover:bg-[#ffd65b]"><Link to="/registar">Criar conta gratuita <ArrowRight className="h-4 w-4" /></Link></Button>}
         </div>
