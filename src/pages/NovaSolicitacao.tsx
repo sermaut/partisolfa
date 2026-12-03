@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -54,6 +55,7 @@ interface UploadedFile {
 }
 
 export default function NovaSolicitacao() {
+  const { t } = useLanguage();
   const { user, profile, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -285,13 +287,13 @@ export default function NovaSolicitacao() {
             Nova <span className="text-gradient-gold">Solicitação</span>
           </h1>
           <p className="text-muted-foreground mb-8">
-            Envie os ficheiros e informações para o seu serviço musical. 
-            <span className="text-primary font-medium"> Prazo máximo de entrega: 3 dias.</span>
+            {t("Envie os ficheiros e informações para o seu serviço musical.")} 
+            <span className="text-primary font-medium"> {t("Prazo máximo de entrega: 3 dias.")}</span>
           </p>
 
           {/* Service Type Selection */}
           <div className="space-y-4 mb-8">
-            <Label className="text-base">Tipo de Serviço *</Label>
+            <Label className="text-base">{t("Tipo de Serviço *")}</Label>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {([
                 { key: 'arranjo' as const, label: 'Arranjo Musical', desc: 'Arranjo profissional com correcção harmónica', cost: '100 Kz por voz/partição · 2 créditos', icon: FileMusic },
@@ -311,10 +313,10 @@ export default function NovaSolicitacao() {
                       <service.icon className="w-6 h-6" />
                     </div>
                     <div>
-                      <p className="font-semibold">{service.label}</p>
-                      <p className="text-sm text-muted-foreground">{service.desc}</p>
-                      <p className="service-choice-cost text-sm font-semibold mt-2">{service.cost}</p>
-                      <p className="text-xs text-muted-foreground mt-1">Prazo máximo: 3 dias</p>
+                      <p className="font-semibold">{t(service.label)}</p>
+                      <p className="text-sm text-muted-foreground">{t(service.desc)}</p>
+                      <p className="service-choice-cost text-sm font-semibold mt-2">{t(service.cost)}</p>
+                      <p className="text-xs text-muted-foreground mt-1">{t("Prazo máximo: 3 dias")}</p>
                       <p className="service-choice-hint">{serviceType === service.key ? 'Serviço selecionado' : 'Selecionar este serviço'}</p>
                     </div>
                   </div>
@@ -329,8 +331,8 @@ export default function NovaSolicitacao() {
             <div className="glass-card mb-6 rounded-xl border border-primary/30 p-4">
               <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_10rem] sm:items-end">
                 <div>
-                  <Label htmlFor="voice-count">Número de vozes ou partições *</Label>
-                  <p className="mt-1 text-sm text-muted-foreground">Selecione quantas vozes ou partições pretende receber.</p>
+                  <Label htmlFor="voice-count">{t("Número de vozes ou partições *")}</Label>
+                  <p className="mt-1 text-sm text-muted-foreground">{t("Selecione quantas vozes ou partições pretende receber.")}</p>
                 </div>
                 <Input
                   id="voice-count"
@@ -344,7 +346,7 @@ export default function NovaSolicitacao() {
                 />
               </div>
               <p id="voice-count-total" className="mt-3 text-sm font-semibold text-primary" aria-live="polite">
-                Total: {serviceKz.toLocaleString('pt-AO')} Kz · {serviceCost} {serviceCost === 1 ? 'crédito' : 'créditos'}
+                {t("Total:")} {serviceKz.toLocaleString('pt-AO')} Kz · {serviceCost} {serviceCost === 1 ? 'crédito' : 'créditos'}
               </p>
             </div>
           )}
@@ -354,11 +356,11 @@ export default function NovaSolicitacao() {
               <div className="flex items-center gap-3">
                 <AlertCircle className="w-5 h-5 text-warning" />
                 <div>
-                  <p className="font-medium text-warning">Saldo insuficiente</p>
+                  <p className="font-medium text-warning">{t("Saldo insuficiente")}</p>
                   <p className="text-sm text-muted-foreground">
                     Precisa de {serviceCost} créditos.{' '}
                     <Button variant="link" className="p-0 h-auto text-primary" onClick={() => navigate('/deposito')}>
-                      Depositar créditos
+                      {t("Depositar créditos")}
                     </Button>
                   </p>
                 </div>
@@ -369,7 +371,7 @@ export default function NovaSolicitacao() {
           {serviceType && hasEnoughCredits && (
             <Button variant="premium" size="lg" className="w-full" onClick={openFormModal}>
               <Send className="w-5 h-5 mr-2" />
-              Preencher Formulário
+              {t("Preencher Formulário")}
             </Button>
           )}
         </motion.div>
@@ -384,7 +386,7 @@ export default function NovaSolicitacao() {
               {serviceType === 'arranjo' ? <FileMusic className="w-5 h-5 text-primary" /> :
                  <Music className="w-5 h-5 text-primary" />}
               </div>
-              Nova Solicitação
+              {t("Nova Solicitação")}
             </ResponsiveDialogTitle>
 
           </ResponsiveDialogHeader>
@@ -392,7 +394,7 @@ export default function NovaSolicitacao() {
             <div className="space-y-5">
               <ResponsiveDialogSection delay={0.1}>
                 <div className="space-y-2">
-                  <Label htmlFor="modal-title">Título *</Label>
+                  <Label htmlFor="modal-title">{t("Título *")}</Label>
                   <Input
                     id="modal-title"
                     placeholder="Ex: Arranjo para coro - Música Tradicional"
@@ -405,10 +407,10 @@ export default function NovaSolicitacao() {
 
               <ResponsiveDialogSection delay={0.15}>
                 <div className="space-y-2">
-                  <Label htmlFor="modal-desc">Descrição</Label>
+                  <Label htmlFor="modal-desc">{t("Descrição")}</Label>
                   <Textarea
                     id="modal-desc"
-                    placeholder="Descreva detalhadamente o que pretende..."
+                    placeholder={t("Descreva detalhadamente o que pretende...")}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     className="bg-secondary border-border min-h-[80px]"
@@ -418,10 +420,10 @@ export default function NovaSolicitacao() {
 
               <ResponsiveDialogSection delay={0.2}>
                 <div className="space-y-2">
-                  <Label htmlFor="modal-rec">Recomendações Específicas</Label>
+                  <Label htmlFor="modal-rec">{t("Recomendações Específicas")}</Label>
                   <Textarea
                     id="modal-rec"
-                    placeholder="Instrumentos, estilo, andamento, tonalidade..."
+                    placeholder={t("Instrumentos, estilo, andamento, tonalidade...")}
                     value={recommendations}
                     onChange={(e) => setRecommendations(e.target.value)}
                     className="bg-secondary border-border min-h-[80px]"
@@ -431,7 +433,7 @@ export default function NovaSolicitacao() {
 
               <ResponsiveDialogSection delay={0.3}>
                 <div className="space-y-3">
-                  <Label>Formato do Resultado *</Label>
+                  <Label>{t("Formato do Resultado *")}</Label>
                   <RadioGroup value={resultFormat} onValueChange={(value) => {
                     if (value === 'pdf' || value === 'audio' || value === 'image') {
                       setResultFormat(value);
@@ -459,10 +461,10 @@ export default function NovaSolicitacao() {
 
               <ResponsiveDialogSection delay={0.35}>
                 <div className="space-y-2">
-                  <Label htmlFor="modal-comment">Comentário sobre o resultado</Label>
+                  <Label htmlFor="modal-comment">{t("Comentário sobre o resultado")}</Label>
                   <Textarea
                     id="modal-comment"
-                    placeholder="Observações adicionais..."
+                    placeholder={t("Observações adicionais...")}
                     value={resultComment}
                     onChange={(e) => setResultComment(e.target.value)}
                     className="bg-secondary border-border min-h-[60px]"
@@ -475,7 +477,7 @@ export default function NovaSolicitacao() {
                   <Label htmlFor="task-files-input">Ficheiros * (máx. {MAX_FILES})</Label>
                   <FileDropzone
                     id="task-files-input"
-                    label="Selecionar ficheiros"
+                    label={t("Selecionar ficheiros")}
                     multiple
                     accept={allowedAccept}
                     maxSize={MAX_FILE_SIZE}
@@ -504,13 +506,13 @@ export default function NovaSolicitacao() {
                             setFiles([]);
                             setUploadProgress([]);
                           }}
-                          aria-label="Remover todos os ficheiros selecionados"
+                          aria-label={t("Remover todos os ficheiros selecionados")}
                         >
                           <X className="w-3.5 h-3.5 mr-1" />
-                          Remover todos
+                          {t("Remover todos")}
                         </Button>
                       </div>
-                      <ul className="space-y-2" aria-label="Ficheiros selecionados">
+                      <ul className="space-y-2" aria-label={t("Ficheiros selecionados")}>
                         {files.map((file, index) => (
                           <li
                             key={index}
@@ -549,7 +551,7 @@ export default function NovaSolicitacao() {
           </ResponsiveDialogBody>
           <ResponsiveDialogFooter>
             <Button variant="outline" onClick={() => setShowFormModal(false)} className="w-full sm:w-auto">
-              Cancelar
+              {t("Cancelar")}
             </Button>
             <Button
               variant="premium"
