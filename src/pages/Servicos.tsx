@@ -73,7 +73,7 @@ export default function Servicos() {
                     {service.features.map((feature) => <li key={t(feature)} className="flex items-start gap-3 text-sm leading-6 text-muted-foreground"><CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />{t(feature)}</li>)}
                   </ul>
                   <div className="flex items-end justify-between gap-4 border-t border-border pt-5">
-                    <div><p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("Preço")}</p><p className="mt-1 text-2xl font-extrabold text-primary">{service.price}</p><p className="text-xs text-muted-foreground">{t(service.credits)}</p></div>
+                    <div><p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("Preço")}</p><p className="mt-1 text-2xl font-extrabold text-primary">{t(service.price)}</p><p className="text-xs text-muted-foreground">{t(service.credits)}</p></div>
                     <div className="text-right"><p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("Prazo previsto")}</p><p className="mt-1 font-bold text-foreground">{t(service.delivery)}</p></div>
                   </div>
                   <Button asChild variant="premium" className="mt-7 w-full font-bold"><Link to="/nova-solicitacao">{t("Solicitar serviço")} <ArrowRight className="h-4 w-4" /></Link></Button>
