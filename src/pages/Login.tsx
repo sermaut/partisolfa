@@ -156,11 +156,10 @@ export default function Login() {
           </div>
           
           <h2 className="font-display text-4xl font-bold mb-4">
-            Transforme a sua <span className="text-gradient-gold">música</span>
+            {t("Transforme a sua")} <span className="text-gradient-gold">{t("música")}</span>
           </h2>
           <p className="text-muted-foreground max-w-sm mx-auto">
-            Aceda à sua conta para gerir solicitações, depositar créditos e 
-            acompanhar o estado das suas tarefas.
+            {t("Aceda à sua conta para gerir solicitações, depositar créditos e acompanhar o estado das suas tarefas.")}
           </p>
         </motion.div>
 
