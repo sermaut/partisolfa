@@ -28,9 +28,12 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { t } = useLanguage();
   const [unreadCount, setUnreadCount] = useState(0);
   const { user, profile, isAdmin, isCollaborator, signOut } = useAuth();
   const navigate = useNavigate();
@@ -110,6 +113,8 @@ export function Header() {
               PARTISOLFA
             </span>
           </Link>
+
+          <div className="hidden md:block"><LanguageSwitcher /></div>
 
           {/* Desktop Navigation - Always show "Nossos Serviços" */}
           <nav className="hidden md:flex items-center gap-8">
@@ -262,10 +267,10 @@ export function Header() {
             ) : (
               <>
                 <Button variant="ghost" size="lg" asChild>
-                  <Link to="/login">Entrar</Link>
+                  <Link to="/login">{t("Entrar", "Connexion")}</Link>
                 </Button>
                 <Button variant="premium" size="lg" asChild>
-                  <Link to="/registar">Criar Conta</Link>
+                  <Link to="/registar">{t("Criar Conta", "Créer un compte")}</Link>
                 </Button>
               </>
             )}
@@ -312,7 +317,8 @@ export function Header() {
                 </button>
               </div>
 
-              <nav className="mobile-menu-nav" aria-label="Navegação principal">
+              <div className="px-5 pt-4"><LanguageSwitcher /></div>
+              <nav className="mobile-menu-nav" aria-label={t("Navegação principal", "Navigation principale")}>
                 {!user && (
                   <>
                     <Link to="/" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/')}>
