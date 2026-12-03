@@ -693,7 +693,7 @@ export default function AdminColaboradores() {
                             })}
                             {taskCount > 5 && (
                               <p className="text-[10px] sm:text-xs text-muted-foreground text-center pt-2">
-                                E mais {taskCount - 5} tarefa(s)...
+                                {t("E mais")} {taskCount - 5} {t("tarefa(s)...")}
                               </p>
                             )}
                           </div>
@@ -737,7 +737,7 @@ export default function AdminColaboradores() {
                 </Select>
                 {allUsers.length === 0 && (
                   <p className="text-xs sm:text-sm text-muted-foreground">
-                    Não há utilizadores disponíveis para adicionar.
+                    {t("Não há utilizadores disponíveis para adicionar.")}
                   </p>
                 )}
               </div>
@@ -809,8 +809,7 @@ export default function AdminColaboradores() {
           <AlertDialogHeader>
             <AlertDialogTitle className="text-base sm:text-lg">{t("Remover Colaborador")}</AlertDialogTitle>
             <AlertDialogDescription className="text-left text-xs sm:text-sm">
-              Tens a certeza que queres remover <strong>{deletingCollaborator?.full_name}</strong> da função de colaborador?
-              O utilizador continuará a ter acesso à plataforma como utilizador regular.
+              {t("Tens a certeza que queres remover")} <strong>{deletingCollaborator?.full_name}</strong> {t("da função de colaborador? O utilizador continuará a ter acesso à plataforma como utilizador regular.")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex-col sm:flex-row gap-2">
@@ -835,7 +834,7 @@ export default function AdminColaboradores() {
               {t("Eliminar Colaborador")}
             </AlertDialogTitle>
             <AlertDialogDescription className="text-left text-xs sm:text-sm">
-              Tem a certeza que deseja eliminar <strong>{deletingCompletelyCollaborator?.full_name}</strong> completamente?
+              Tem a certeza que deseja eliminar <strong>{deletingCompletelyCollaborator?.full_name}</strong> {t("completamente?")}
               <br /><br />
               Esta acção irá eliminar permanentemente:
               <ul className="list-disc list-inside mt-2 space-y-1 text-xs sm:text-sm">
@@ -845,10 +844,10 @@ export default function AdminColaboradores() {
                 <li>{t("Todas as notificações")}</li>
                 <li>{t("Todas as atribuições de tarefas")}</li>
                 <li>{t("Todos os levantamentos")}</li>
-                <li>Todos os ficheiros associados</li>
+                <li>{t("Todos os ficheiros associados")}</li>
               </ul>
               <br />
-              <strong className="text-destructive">Esta acção não pode ser desfeita.</strong>
+              <strong className="text-destructive">{t("Esta acção não pode ser desfeita.")}</strong>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex-col sm:flex-row gap-2">
