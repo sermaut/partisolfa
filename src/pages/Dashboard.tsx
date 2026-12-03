@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -45,6 +46,7 @@ interface Notification {
 
 
 export default function Dashboard() {
+  const { t } = useLanguage();
   const { user, profile, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -154,17 +156,17 @@ export default function Dashboard() {
           className="mb-8"
         >
           <h1 className="font-display text-3xl md:text-4xl font-bold mb-2">
-            Olá, <span className="text-gradient-gold">{profile?.full_name?.split(' ')[0]}</span>!
+            {t("Olá,")} <span className="text-gradient-gold">{profile?.full_name?.split(' ')[0]}</span>!
           </h1>
           <p className="text-muted-foreground">
-            Bem-vindo ao seu painel de controlo. Gerencie as suas solicitações e créditos aqui.
+            {t("Bem-vindo ao seu painel de controlo. Gerencie as suas solicitações e créditos aqui.")}
           </p>
         </motion.div>
 
         <div className="dashboard-section-heading">
           <div>
-            <p className="dashboard-section-eyebrow">Resumo da conta</p>
-            <h2 className="dashboard-section-title">Indicadores informativos</h2>
+            <p className="dashboard-section-eyebrow">{t("Resumo da conta")}</p>
+            <h2 className="dashboard-section-title">{t("Indicadores informativos")}</h2>
             <p className="dashboard-section-description">Consulte aqui o estado da sua conta e das suas solicitações.</p>
           </div>
           <span className="dashboard-section-tag">Só para consulta</span>
@@ -219,7 +221,7 @@ export default function Dashboard() {
                 <Clock className="w-5 h-5 md:w-6 md:h-6 text-warning-foreground" />
               </div>
               <div>
-                <p className="text-xs md:text-sm text-warning-foreground/85">Pendentes</p>
+                <p className="text-xs md:text-sm text-warning-foreground/85">{t("Pendentes")}</p>
                 <p className="text-lg md:text-2xl font-display font-bold">{pendingTasks + inProgressTasks}</p>
               </div>
             </div>
@@ -236,7 +238,7 @@ export default function Dashboard() {
                 <CheckCircle className="w-5 h-5 md:w-6 md:h-6 text-success-foreground" />
               </div>
               <div>
-                <p className="text-xs md:text-sm text-success-foreground/85">Concluídas</p>
+                <p className="text-xs md:text-sm text-success-foreground/85">{t("Concluídas")}</p>
                 <p className="text-lg md:text-2xl font-display font-bold">{completedTasks}</p>
               </div>
             </div>
@@ -253,7 +255,7 @@ export default function Dashboard() {
                 <Bell className="w-5 h-5 md:w-6 md:h-6 text-destructive-foreground" />
               </div>
               <div>
-                <p className="text-xs md:text-sm text-destructive-foreground/85">Notificações</p>
+                <p className="text-xs md:text-sm text-destructive-foreground/85">{t("Notificações")}</p>
                 <p className="text-lg md:text-2xl font-display font-bold">{notifications.length}</p>
               </div>
             </div>
@@ -276,7 +278,7 @@ export default function Dashboard() {
                 <div>
                   <h3 className="font-display font-semibold text-lg text-foreground">Programa de Convites</h3>
                   <p className="text-muted-foreground text-sm">
-                    Convide amigos e ganhe créditos!
+                    {t("Convide amigos e ganhe créditos!")}
                   </p>
                 </div>
               </div>
@@ -312,9 +314,9 @@ export default function Dashboard() {
 
         <div className="dashboard-section-heading dashboard-section-heading--actions">
           <div>
-            <p className="dashboard-section-eyebrow">Navegação direta</p>
-            <h2 className="dashboard-section-title">Acessos rápidos</h2>
-            <p className="dashboard-section-description">Selecione um cartão para abrir a respetiva área.</p>
+            <p className="dashboard-section-eyebrow">{t("Navegação direta")}</p>
+            <h2 className="dashboard-section-title">{t("Acessos rápidos")}</h2>
+            <p className="dashboard-section-description">{t("Selecione um cartão para abrir a respetiva área.")}</p>
           </div>
           <span className="dashboard-section-tag dashboard-section-tag--interactive">Toque para abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>
         </div>
@@ -335,10 +337,10 @@ export default function Dashboard() {
           >
             <Link to="/nova-solicitacao">
               <Plus className="w-6 h-6" />
-              <span>Nova Solicitação</span>
-              {(profile?.credits || 0) >= 1 && <span className="quick-action-hint">Abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>}
+              <span>{t("Nova Solicitação")}</span>
+              {(profile?.credits || 0) >= 1 && <span className="quick-action-hint">{t("Abrir")} <ArrowUpRight className="w-3.5 h-3.5" /></span>}
               {(profile?.credits || 0) < 1 && (
-                <span className="text-xs opacity-70">Saldo insuficiente</span>
+                <span className="text-xs opacity-70">{t("Saldo insuficiente")}</span>
               )}
             </Link>
           </Button>
@@ -346,32 +348,32 @@ export default function Dashboard() {
           <Button variant="outline" size="lg" asChild className="dashboard-quick-action h-auto py-6 flex-col gap-2 border-info bg-info text-info-foreground hover:bg-info/90 hover:text-info-foreground">
             <Link to="/deposito">
               <CreditCard className="w-6 h-6" />
-              <span>Depositar Créditos</span>
-              <span className="quick-action-hint">Abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>
+              <span>{t("Depositar Créditos")}</span>
+              <span className="quick-action-hint">{t("Abrir")} <ArrowUpRight className="w-3.5 h-3.5" /></span>
             </Link>
           </Button>
 
           <Button variant="outline" size="lg" asChild className="dashboard-quick-action h-auto py-6 flex-col gap-2 border-report bg-report text-report-foreground hover:bg-report/90 hover:text-report-foreground">
             <Link to="/historico">
               <History className="w-6 h-6" />
-              <span>Ver Histórico</span>
-              <span className="quick-action-hint">Abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>
+              <span>{t("Ver Histórico")}</span>
+              <span className="quick-action-hint">{t("Abrir")} <ArrowUpRight className="w-3.5 h-3.5" /></span>
             </Link>
           </Button>
 
           <Button variant="outline" size="lg" asChild className="dashboard-quick-action h-auto py-6 flex-col gap-2 border-destructive bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:text-destructive-foreground">
             <Link to="/notificacoes">
               <Bell className="w-6 h-6" />
-              <span>Notificações</span>
-              <span className="quick-action-hint">Abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>
+              <span>{t("Notificações")}</span>
+              <span className="quick-action-hint">{t("Abrir")} <ArrowUpRight className="w-3.5 h-3.5" /></span>
             </Link>
           </Button>
 
           <Button variant="outline" size="lg" asChild className="dashboard-quick-action h-auto py-6 flex-col gap-2 border-success bg-success text-success-foreground hover:bg-success/90 hover:text-success-foreground">
             <Link to="/solicitacoes">
               <FileMusic className="w-6 h-6" />
-              <span>Solicitações Recentes</span>
-              <span className="quick-action-hint">Abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>
+              <span>{t("Solicitações Recentes")}</span>
+              <span className="quick-action-hint">{t("Abrir")} <ArrowUpRight className="w-3.5 h-3.5" /></span>
             </Link>
           </Button>
         </motion.div>
