@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -61,6 +62,7 @@ const statusConfig = {
 };
 
 export default function AdminLevantamentos() {
+  const { t } = useLanguage();
   const { user, isAdmin, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -221,10 +223,10 @@ export default function AdminLevantamentos() {
               <div>
                 <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-3">
                   <Wallet className="w-7 h-7 text-primary" />
-                  Levantamentos
+                  {t("Levantamentos")}
                 </h1>
                 <p className="text-muted-foreground mt-1">
-                  Gerir pedidos de levantamento dos colaboradores
+                  {t("Gerir pedidos de levantamento dos colaboradores")}
                 </p>
               </div>
             </div>
@@ -235,7 +237,7 @@ export default function AdminLevantamentos() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <Input
-                placeholder="Pesquisar por nome ou email..."
+                placeholder={t("Pesquisar por nome ou email...")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
@@ -247,10 +249,10 @@ export default function AdminLevantamentos() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-card border-border">
-                <SelectItem value="all">Todos</SelectItem>
-                <SelectItem value="pending">Pendentes</SelectItem>
-                <SelectItem value="approved">Aprovados</SelectItem>
-                <SelectItem value="rejected">Rejeitados</SelectItem>
+                <SelectItem value="all">{t("Todos")}</SelectItem>
+                <SelectItem value="pending">{t("Pendentes")}</SelectItem>
+                <SelectItem value="approved">{t("Aprovados")}</SelectItem>
+                <SelectItem value="rejected">{t("Rejeitados")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -314,7 +316,7 @@ export default function AdminLevantamentos() {
                             }}
                           >
                             <CheckCircle className="w-4 h-4 mr-1" />
-                            Aprovar
+                            {t("Aprovar")}
                           </Button>
                           <Button
                             variant="outline"
@@ -327,7 +329,7 @@ export default function AdminLevantamentos() {
                             }}
                           >
                             <XCircle className="w-4 h-4 mr-1" />
-                            Rejeitar
+                            {t("Rejeitar")}
                           </Button>
                         </div>
                       )}
@@ -350,10 +352,10 @@ export default function AdminLevantamentos() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <p className="text-sm text-muted-foreground">
-              Colaborador: <span className="font-medium text-foreground">{processingWithdrawal?.profile?.full_name}</span>
+              {t("Colaborador:")} <span className="font-medium text-foreground">{processingWithdrawal?.profile?.full_name}</span>
             </p>
             <p className="text-sm text-muted-foreground">
-              Valor: <span className="font-medium text-foreground">{processingWithdrawal?.amount_kz.toLocaleString()} Kz</span>
+              {t("Valor:")} <span className="font-medium text-foreground">{processingWithdrawal?.amount_kz.toLocaleString()} Kz</span>
             </p>
             <div className="space-y-2">
               <Label htmlFor="notes">Notas {processAction === 'rejected' && '(motivo)'}</Label>
@@ -368,7 +370,7 @@ export default function AdminLevantamentos() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setShowProcessDialog(false)}>
-              Cancelar
+              {t("Cancelar")}
             </Button>
             <Button 
               onClick={handleProcess} 
