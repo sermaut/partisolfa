@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -46,6 +47,7 @@ interface Notification {
 }
 
 export default function Notificacoes() {
+  const { t } = useLanguage();
   const { user, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -218,7 +220,7 @@ export default function Notificacoes() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <h1 className="font-display text-3xl font-bold">
-                <span className="text-gradient-gold">Notificações</span>
+                <span className="text-gradient-gold">{t("Notificações")}</span>
               </h1>
               {unreadCount > 0 && (
                 <p className="text-muted-foreground mt-1">
@@ -231,7 +233,7 @@ export default function Notificacoes() {
               {unreadCount > 0 && (
                 <Button variant="outline" size="sm" onClick={markAllAsRead}>
                   <CheckCircle className="w-4 h-4 mr-2" />
-                  Marcar todas como lidas
+                  {t("Marcar todas como lidas")}
                 </Button>
               )}
               {notifications.length > 0 && (
@@ -239,20 +241,20 @@ export default function Notificacoes() {
                   <AlertDialogTrigger asChild>
                     <Button variant="outline" size="sm" className="text-destructive">
                       <Trash2 className="w-4 h-4 mr-2" />
-                      Eliminar todas
+                      {t("Eliminar todas")}
                     </Button>
                   </AlertDialogTrigger>
                   <AlertDialogContent className="bg-card">
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Eliminar todas as notificações?</AlertDialogTitle>
+                      <AlertDialogTitle>{t("Eliminar todas as notificações?")}</AlertDialogTitle>
                       <AlertDialogDescription>
                         Esta acção não pode ser revertida.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                      <AlertDialogCancel>{t("Cancelar")}</AlertDialogCancel>
                       <AlertDialogAction onClick={deleteAllNotifications} className="bg-destructive hover:bg-destructive/90">
-                        Eliminar
+                        {t("Eliminar")}
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
@@ -265,10 +267,10 @@ export default function Notificacoes() {
             <div className="glass-card rounded-xl p-12 text-center">
               <Bell className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <h3 className="font-display text-lg font-semibold mb-2">
-                Nenhuma notificação
+                {t("Nenhuma notificação")}
               </h3>
               <p className="text-muted-foreground">
-                Você será notificado quando houver actualizações nas suas solicitações.
+                {t("Você será notificado quando houver actualizações nas suas solicitações.")}
               </p>
             </div>
           ) : (
@@ -363,10 +365,10 @@ export default function Notificacoes() {
               }}
             >
               <Trash2 className="w-4 h-4 mr-2" />
-              Eliminar
+              {t("Eliminar")}
             </Button>
             <Button variant="outline" onClick={() => setSelectedNotification(null)} className="w-full sm:w-auto">
-              Fechar
+              {t("Fechar")}
             </Button>
           </ResponsiveDialogFooter>
         </ResponsiveDialogContent>
