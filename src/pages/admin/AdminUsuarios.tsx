@@ -556,7 +556,7 @@ export default function AdminUsuarios() {
                             />
                           </div>
                           <div>
-                            <Label className="text-xs text-muted-foreground">Email</Label>
+                            <Label className="text-xs text-muted-foreground">{t("Email")}</Label>
                             <Input
                               type="email"
                               value={editForm.email}
@@ -565,7 +565,7 @@ export default function AdminUsuarios() {
                             />
                           </div>
                           <div>
-                            <Label className="text-xs text-muted-foreground">Telefone</Label>
+                            <Label className="text-xs text-muted-foreground">{t("Telefone")}</Label>
                             <Input
                               value={editForm.phone}
                               onChange={(e) => setEditForm(prev => ({ ...prev, phone: e.target.value }))}
@@ -800,10 +800,10 @@ export default function AdminUsuarios() {
                 <li>{t("Todas as solicitações")}</li>
                 <li>{t("Todos os depósitos")}</li>
                 <li>{t("Todas as notificações")}</li>
-                <li>Todos os ficheiros associados</li>
+                <li>{t("Todos os ficheiros associados")}</li>
               </ul>
               <br />
-              <strong className="text-destructive">Esta acção não pode ser desfeita.</strong>
+              <strong className="text-destructive">{t("Esta acção não pode ser desfeita.")}</strong>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex-col sm:flex-row gap-2">
