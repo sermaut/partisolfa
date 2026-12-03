@@ -22,8 +22,7 @@ export function Footer() {
             </Link>
             <p className="text-muted-foreground max-w-md">
               {t('A sua plataforma de confiança para serviços musicais profissionais.', 'Votre plateforme de confiance pour des services musicaux professionnels.')} 
-              Aperfeiçoamento de músicas, partituras e criação de arranjos com 
-              qualidade garantida.
+              {t("{t('Aperfeiçoamento de músicas, partituras e criação de arranjos com qualidade garantida.')}")}
             </p>
           </div>
 
@@ -32,16 +31,16 @@ export function Footer() {
             <h2 className="font-display text-lg font-semibold mb-4">{t('Links Rápidos', 'Liens rapides')}</h2>
             <nav className="flex flex-col gap-2" aria-label="Links rápidos">
               <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">
-                Início
+                {t("Início")}
               </Link>
               <Link to="/servicos" className="text-muted-foreground hover:text-primary transition-colors">
-                Serviços
+                {t("Serviços")}
               </Link>
               <Link to="/registar" className="text-muted-foreground hover:text-primary transition-colors">
-                Criar Conta
+                {t("Criar Conta")}
               </Link>
               <Link to="/login" className="text-muted-foreground hover:text-primary transition-colors">
-                Entrar
+                {t("Entrar")}
               </Link>
             </nav>
           </div>
@@ -50,14 +49,14 @@ export function Footer() {
           <div>
             <h2 className="font-display text-lg font-semibold mb-4">{t('Informações', 'Informations')}</h2>
             <nav className="flex flex-col gap-2" aria-label="Informações legais">
-              <Link to="/termos-uso" className="text-muted-foreground hover:text-primary transition-colors">
-                Termos de Uso
+              <Link to="/termos" className="text-muted-foreground hover:text-primary transition-colors">
+                {t("Termos de Uso")}
               </Link>
-              <Link to="/politica-privacidade" className="text-muted-foreground hover:text-primary transition-colors">
-                Política de Privacidade
+              <Link to="/privacidade" className="text-muted-foreground hover:text-primary transition-colors">
+                {t("Política de Privacidade")}
               </Link>
               <Link to="/aviso-legal" className="text-muted-foreground hover:text-primary transition-colors">
-                Aviso Legal
+                {t("Aviso Legal")}
               </Link>
             </nav>
           </div>
