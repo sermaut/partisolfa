@@ -334,7 +334,7 @@ export default function AdminDepositos() {
                 {t("Nenhum depósito encontrado")}
               </h3>
               <p className="text-muted-foreground">
-                Não existem depósitos com o estado selecionado.
+                {t("Não existem depósitos com o estado selecionado.")}
               </p>
             </div>
           ) : (
@@ -364,7 +364,7 @@ export default function AdminDepositos() {
                             {deposit.profiles?.full_name} ({deposit.profiles?.email})
                           </p>
                           <p className="brand-card-muted text-sm mt-1">
-                            Método: {paymentMethodLabels[deposit.payment_method || ''] || 'Transferência bancária (registo antigo)'}
+                            Método: {t(paymentMethodLabels[deposit.payment_method || ''] || 'Transferência bancária (registo antigo)')}
                           </p>
                         </div>
                       </div>
@@ -546,11 +546,11 @@ export default function AdminDepositos() {
               {t("Eliminar Depósito")}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Tem a certeza que deseja eliminar este depósito de <strong>{deleteDeposit?.amount_kz.toLocaleString()} Kz</strong>?
+              {t("{t('Tem a certeza que deseja eliminar este depósito de')}")} <strong>{deleteDeposit?.amount_kz.toLocaleString()} Kz</strong>?
               <br /><br />
-              Esta acção irá eliminar permanentemente o registo do depósito e o ficheiro comprovativo.
+              {t("Esta acção irá eliminar permanentemente o registo do depósito e o ficheiro comprovativo.")}
               <br /><br />
-              <strong className="text-destructive">Esta acção não pode ser desfeita.</strong>
+              <strong className="text-destructive">{t("Esta acção não pode ser desfeita.")}</strong>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
