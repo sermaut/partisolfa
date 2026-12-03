@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -85,6 +86,7 @@ interface EditFormData {
 }
 
 export default function AdminUsuarios() {
+  const { t } = useLanguage();
   const { user, isAdmin, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -414,18 +416,18 @@ export default function AdminUsuarios() {
             className="mb-4"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Voltar ao painel
+            {t("Voltar ao painel")}
           </Button>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
             <h1 className="font-display text-2xl sm:text-3xl font-bold">
-              <span className="text-gradient-gold">Usuários</span>
+              <span className="text-gradient-gold">{t("Usuários")}</span>
             </h1>
 
             <div className="relative w-full sm:w-80">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
-                placeholder="Pesquisar por nome ou e-mail..."
+                placeholder={t("Pesquisar por nome ou e-mail...")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 bg-secondary"
@@ -438,7 +440,7 @@ export default function AdminUsuarios() {
             <div className="glass-card rounded-xl p-8 sm:p-12 text-center">
               <Users className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <h3 className="font-display text-lg font-semibold mb-2">
-                Nenhum usuário encontrado
+                {t("Nenhum usuário encontrado")}
               </h3>
               <p className="text-muted-foreground">
                 {searchQuery ? 'Tente ajustar a pesquisa.' : 'Não existem usuários registados.'}
@@ -477,7 +479,7 @@ export default function AdminUsuarios() {
                         e.stopPropagation();
                         setDeleteProfile(profile);
                       }}
-                      title="Eliminar"
+                      title={t("Eliminar")}
                     >
                       <Trash2 className="w-4 h-4" />
                     </Button>
@@ -538,7 +540,7 @@ export default function AdminUsuarios() {
                       </Avatar>
                       {detailsProfile.avatar_url && (
                         <div className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                          <span className="text-xs text-white">Ver</span>
+                          <span className="text-xs text-white">{t("Ver")}</span>
                         </div>
                       )}
                     </div>
@@ -546,7 +548,7 @@ export default function AdminUsuarios() {
                       {isEditing ? (
                         <div className="space-y-3">
                           <div>
-                            <Label className="text-xs text-muted-foreground">Nome</Label>
+                            <Label className="text-xs text-muted-foreground">{t("Nome")}</Label>
                             <Input
                               value={editForm.full_name}
                               onChange={(e) => setEditForm(prev => ({ ...prev, full_name: e.target.value }))}
@@ -567,7 +569,7 @@ export default function AdminUsuarios() {
                             <Input
                               value={editForm.phone}
                               onChange={(e) => setEditForm(prev => ({ ...prev, phone: e.target.value }))}
-                              placeholder="Opcional"
+                              placeholder={t("Opcional")}
                               className="bg-secondary mt-1"
                             />
                           </div>
@@ -599,7 +601,7 @@ export default function AdminUsuarios() {
                     <div className="stat-card">
                       <div className="flex items-center gap-2 text-muted-foreground text-xs mb-1">
                         <Wallet className="w-3.5 h-3.5" />
-                        Créditos
+                        {t("Créditos")}
                       </div>
                       {isEditing ? (
                         <Input
@@ -617,14 +619,14 @@ export default function AdminUsuarios() {
                     <div className="stat-card">
                       <div className="flex items-center gap-2 text-muted-foreground text-xs mb-1">
                         <Calendar className="w-3.5 h-3.5" />
-                        Data de Registo
+                        {t("Data de Registo")}
                       </div>
                       <p className="font-medium text-sm sm:text-base">{formatDate(detailsProfile.created_at)}</p>
                     </div>
                     <div className="stat-card col-span-2">
                       <div className="flex items-center gap-2 text-muted-foreground text-xs mb-1">
                         <Gift className="w-3.5 h-3.5" />
-                        Código de Convite
+                        {t("Código de Convite")}
                       </div>
                       <p className="font-mono font-medium text-primary text-sm sm:text-base">{detailsProfile.referral_code || 'N/A'}</p>
                     </div>
@@ -645,23 +647,23 @@ export default function AdminUsuarios() {
                       <div className="space-y-3">
                         <h4 className="font-medium flex items-center gap-2 text-sm">
                           <ClipboardList className="w-4 h-4 text-primary" />
-                          Solicitações
+                          {t("Solicitações")}
                         </h4>
                         <div className="grid grid-cols-2 gap-2">
                           <div className="stat-card">
-                            <p className="text-xs text-muted-foreground">Total</p>
+                            <p className="text-xs text-muted-foreground">{t("Total")}</p>
                             <p className="font-semibold text-base sm:text-lg">{userStats.tasksTotal}</p>
                           </div>
                           <div className="stat-card border-l-2 border-warning/50">
-                            <p className="text-xs text-muted-foreground">Pendentes</p>
+                            <p className="text-xs text-muted-foreground">{t("Pendentes")}</p>
                             <p className="font-semibold text-base sm:text-lg text-warning">{userStats.tasksPending}</p>
                           </div>
                           <div className="stat-card border-l-2 border-primary/50">
-                            <p className="text-xs text-muted-foreground">Em Progresso</p>
+                            <p className="text-xs text-muted-foreground">{t("Em Progresso")}</p>
                             <p className="font-semibold text-base sm:text-lg text-primary">{userStats.tasksInProgress}</p>
                           </div>
                           <div className="stat-card border-l-2 border-success/50">
-                            <p className="text-xs text-muted-foreground">Concluídas</p>
+                            <p className="text-xs text-muted-foreground">{t("Concluídas")}</p>
                             <p className="font-semibold text-base sm:text-lg text-success">{userStats.tasksCompleted}</p>
                           </div>
                         </div>
@@ -673,19 +675,19 @@ export default function AdminUsuarios() {
                       <div className="space-y-3">
                         <h4 className="font-medium flex items-center gap-2 text-sm">
                           <CreditCard className="w-4 h-4 text-primary" />
-                          Depósitos
+                          {t("Depósitos")}
                         </h4>
                         <div className="grid grid-cols-2 gap-2">
                           <div className="stat-card border-l-2 border-success/50">
-                            <p className="text-xs text-muted-foreground">Aprovados</p>
+                            <p className="text-xs text-muted-foreground">{t("Aprovados")}</p>
                             <p className="font-semibold text-base sm:text-lg text-success">{userStats.depositsApproved}</p>
                           </div>
                           <div className="stat-card border-l-2 border-warning/50">
-                            <p className="text-xs text-muted-foreground">Pendentes</p>
+                            <p className="text-xs text-muted-foreground">{t("Pendentes")}</p>
                             <p className="font-semibold text-base sm:text-lg text-warning">{userStats.depositsPending}</p>
                           </div>
                           <div className="stat-card col-span-2 modal-gradient-premium border border-primary/20">
-                            <p className="text-xs text-muted-foreground">Total Depositado</p>
+                            <p className="text-xs text-muted-foreground">{t("Total Depositado")}</p>
                             <p className="font-semibold text-lg sm:text-xl text-primary flex items-center gap-2">
                               <Sparkles className="w-4 h-4" />
                               {userStats.totalDepositedKz.toLocaleString()} Kz
@@ -700,15 +702,15 @@ export default function AdminUsuarios() {
                       <div className="space-y-3">
                         <h4 className="font-medium flex items-center gap-2 text-sm">
                           <UserPlus className="w-4 h-4 text-primary" />
-                          Convites
+                          {t("Convites")}
                         </h4>
                         <div className="grid grid-cols-2 gap-2">
                           <div className="stat-card">
-                            <p className="text-xs text-muted-foreground">Convidado por</p>
+                            <p className="text-xs text-muted-foreground">{t("Convidado por")}</p>
                             <p className="font-medium text-sm truncate">{userStats.referredBy || 'Ninguém'}</p>
                           </div>
                           <div className="stat-card">
-                            <p className="text-xs text-muted-foreground">Pessoas Convidadas</p>
+                            <p className="text-xs text-muted-foreground">{t("Pessoas Convidadas")}</p>
                             <p className="font-semibold text-base sm:text-lg">{userStats.referredCount}</p>
                           </div>
                         </div>
@@ -738,7 +740,7 @@ export default function AdminUsuarios() {
                   }}
                   className="w-full sm:w-auto"
                 >
-                  Cancelar
+                  {t("Cancelar")}
                 </Button>
                 <Button
                   variant="premium"
@@ -757,7 +759,7 @@ export default function AdminUsuarios() {
             ) : (
               <>
                 <Button variant="outline" onClick={closeDetailsDialog} className="w-full sm:w-auto">
-                  Fechar
+                  {t("Fechar")}
                 </Button>
                 <Button
                   variant="premium"
@@ -765,7 +767,7 @@ export default function AdminUsuarios() {
                   className="w-full sm:w-auto"
                 >
                   <Edit className="w-4 h-4 mr-2" />
-                  Editar
+                  {t("Editar")}
                 </Button>
               </>
             )}
@@ -787,17 +789,17 @@ export default function AdminUsuarios() {
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2 text-destructive">
               <AlertTriangle className="w-5 h-5" />
-              Eliminar Usuário
+              {t("Eliminar Usuário")}
             </AlertDialogTitle>
             <AlertDialogDescription className="text-left">
               Tem a certeza que deseja eliminar o usuário <strong>{deleteProfile?.full_name}</strong>?
               <br /><br />
               Esta acção irá eliminar permanentemente:
               <ul className="list-disc list-inside mt-2 space-y-1 text-sm">
-                <li>Perfil do usuário</li>
-                <li>Todas as solicitações</li>
-                <li>Todos os depósitos</li>
-                <li>Todas as notificações</li>
+                <li>{t("Perfil do usuário")}</li>
+                <li>{t("Todas as solicitações")}</li>
+                <li>{t("Todos os depósitos")}</li>
+                <li>{t("Todas as notificações")}</li>
                 <li>Todos os ficheiros associados</li>
               </ul>
               <br />
@@ -805,7 +807,7 @@ export default function AdminUsuarios() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex-col sm:flex-row gap-2">
-            <AlertDialogCancel disabled={isDeleting} className="w-full sm:w-auto">Cancelar</AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeleting} className="w-full sm:w-auto">{t("Cancelar")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDeleteUser}
               disabled={isDeleting}
