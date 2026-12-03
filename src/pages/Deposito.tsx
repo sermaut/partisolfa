@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -60,6 +61,7 @@ const PAYMENT_OPTIONS: Array<{
 ];
 
 export default function Deposito() {
+  const { t } = useLanguage();
   const { user, profile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -206,7 +208,7 @@ export default function Deposito() {
           animate={{ opacity: 1, y: 0 }}
         >
           <h1 className="font-display text-3xl md:text-4xl font-bold mb-2">
-            Depositar <span className="text-gradient-gold">Créditos</span>
+            {t("Depositar")} <span className="text-gradient-gold">{t("Créditos")}</span>
           </h1>
           <p className="text-muted-foreground mb-8">
             Transfira o valor e anexe o comprovativo para adicionar créditos à sua conta.
@@ -216,9 +218,9 @@ export default function Deposito() {
           <div className="glass-card rounded-xl p-6 mb-8">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Saldo actual</p>
+                <p className="text-sm text-muted-foreground">{t("Saldo actual")}</p>
                 <p className="text-3xl font-display font-bold text-primary">
-                  {profile?.credits?.toFixed(1)} <span className="text-lg font-normal text-muted-foreground">créditos</span>
+                  {profile?.credits?.toFixed(1)} <span className="text-lg font-normal text-muted-foreground">{t("créditos")}</span>
                 </p>
               </div>
               <div className="w-14 h-14 rounded-xl bg-primary/20 flex items-center justify-center">
@@ -234,8 +236,8 @@ export default function Deposito() {
                 <Building2 className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <p className="font-semibold">Método de pagamento</p>
-                <p className="text-sm text-muted-foreground">Escolha uma opção e anexe sempre o comprovativo.</p>
+                <p className="font-semibold">{t("Método de pagamento")}</p>
+                <p className="text-sm text-muted-foreground">{t("Escolha uma opção e anexe sempre o comprovativo.")}</p>
               </div>
             </div>
             <RadioGroup
@@ -251,7 +253,7 @@ export default function Deposito() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <Label htmlFor={`payment-${option.value}`} className="cursor-pointer font-semibold">{option.label}</Label>
-                      {option.recommended && <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-semibold text-success">Recomendado</span>}
+                      {option.recommended && <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-semibold text-success">{t("Recomendado")}</span>}
                     </div>
                     <p className="mt-1 flex items-start gap-2 break-words text-sm text-muted-foreground">
                       {option.value !== 'bai' && <Phone className="mt-0.5 h-4 w-4 shrink-0" />}
@@ -280,7 +282,7 @@ export default function Deposito() {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Amount */}
             <div className="space-y-2">
-              <Label htmlFor="amount">Valor Transferido (Kz) *</Label>
+              <Label htmlFor="amount">{t("Valor Transferido (Kz) *")}</Label>
               <div className="relative">
                 <Input
                   id="amount"
@@ -299,16 +301,16 @@ export default function Deposito() {
               </div>
               {amount && parseFloat(amount) >= KZ_PER_CREDIT && (
                 <p className="text-sm text-success">
-                  Você receberá <span className="font-semibold">{calculatedCredits.toFixed(1)} créditos</span>
+                  Você receberá <span className="font-semibold">{calculatedCredits.toFixed(1)} {t("créditos")}</span>
                 </p>
               )}
             </div>
 
             {/* Proof Upload */}
             <div className="space-y-2">
-              <Label>Comprovativo de Transferência *</Label>
+              <Label>{t("Comprovativo de Transferência *")}</Label>
               <p className="text-sm text-muted-foreground">
-                Anexe uma imagem ou PDF do comprovativo bancário.
+                {t("Anexe uma imagem ou PDF do comprovativo bancário.")}
               </p>
 
               {!proofFile ? (
@@ -317,9 +319,9 @@ export default function Deposito() {
                   className="glass-card rounded-xl p-8 border-dashed border-2 border-border hover:border-primary/50 transition-colors cursor-pointer text-center"
                 >
                   <FileImage className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                  <p className="font-medium">Clique para selecionar</p>
+                  <p className="font-medium">{t("Clique para selecionar")}</p>
                   <p className="text-sm text-muted-foreground mt-1">
-                    JPG, PNG ou PDF (máximo 10MB)
+                    {t("JPG, PNG ou PDF (máximo 10MB)")}
                   </p>
                 </div>
               ) : (
@@ -329,7 +331,7 @@ export default function Deposito() {
                       {proofPreview ? (
                         <img
                           src={proofPreview}
-                          alt="Comprovativo"
+                          alt={t("Comprovativo")}
                           className="w-16 h-16 rounded-lg object-cover"
                         />
                       ) : (
