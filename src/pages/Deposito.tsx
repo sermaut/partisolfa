@@ -80,7 +80,7 @@ export default function Deposito() {
     try {
       await navigator.clipboard.writeText(option.copyValue);
       setCopiedPayment(option.value);
-      toast({ title: 'Dados copiados!', description: `${option.label}: ${option.value === 'bai' ? t(option.details) : option.details}` });
+      toast({ title: 'Dados copiados!', description: `${option.label}: ${t(option.details)}` });
       setTimeout(() => setCopiedPayment(null), 2000);
     } catch {
       toast({ title: 'Não foi possível copiar', description: 'Selecione e copie os dados do método escolhido.', variant: 'destructive' });
@@ -211,7 +211,7 @@ export default function Deposito() {
             {t("Depositar")} <span className="text-gradient-gold">{t("Créditos")}</span>
           </h1>
           <p className="text-muted-foreground mb-8">
-            Transfira o valor e anexe o comprovativo para adicionar créditos à sua conta.
+            {t("Transfira o valor e anexe o comprovativo para adicionar créditos à sua conta.")}
           </p>
 
           {/* Current Balance */}
@@ -301,7 +301,7 @@ export default function Deposito() {
               </div>
               {amount && parseFloat(amount) >= KZ_PER_CREDIT && (
                 <p className="text-sm text-success">
-                  Você receberá <span className="font-semibold">{calculatedCredits.toFixed(1)} {t("créditos")}</span>
+                  {t("Você receberá")} <span className="font-semibold">{calculatedCredits.toFixed(1)} {t("créditos")}</span>
                 </p>
               )}
             </div>
