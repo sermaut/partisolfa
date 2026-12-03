@@ -47,7 +47,7 @@ interface Notification {
 }
 
 export default function Notificacoes() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { user, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -187,7 +187,7 @@ export default function Notificacoes() {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('pt-AO', {
+    return new Date(dateString).toLocaleDateString(language === 'fr' ? 'fr-FR' : 'pt-AO', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
@@ -224,7 +224,7 @@ export default function Notificacoes() {
               </h1>
               {unreadCount > 0 && (
                 <p className="text-muted-foreground mt-1">
-                  {unreadCount} não lida{unreadCount > 1 ? 's' : ''}
+                  {unreadCount} {unreadCount > 1 ? t('não lidas') : t('não lida')}
                 </p>
               )}
             </div>
@@ -248,7 +248,7 @@ export default function Notificacoes() {
                     <AlertDialogHeader>
                       <AlertDialogTitle>{t("Eliminar todas as notificações?")}</AlertDialogTitle>
                       <AlertDialogDescription>
-                        Esta acção não pode ser revertida.
+                        {t('Esta acção não pode ser revertida.')}
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
@@ -293,10 +293,10 @@ export default function Notificacoes() {
                       </div>
                       <div className="min-w-0">
                         <h3 className="font-semibold text-sm truncate">
-                          {notification.title}
+                          {t(notification.title)}
                         </h3>
                         <p className="text-muted-foreground text-xs mt-1 line-clamp-2">
-                          {notification.message}
+                          {t(notification.message)}
                         </p>
                         <p className="text-muted-foreground text-xs mt-1 flex items-center gap-1">
                           <Clock className="w-3 h-3" />
@@ -336,7 +336,7 @@ export default function Notificacoes() {
               <div className="icon-container-premium">
                 <Bell className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
               </div>
-              <span className="truncate">{selectedNotification?.title}</span>
+              <span className="truncate">{selectedNotification?.title ? t(selectedNotification.title) : ''}</span>
             </ResponsiveDialogTitle>
           </ResponsiveDialogHeader>
           <ResponsiveDialogBody>
@@ -348,7 +348,7 @@ export default function Notificacoes() {
                 </div>
                 <div className="p-3 sm:p-4 bg-secondary/50 rounded-xl">
                   <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
-                    {selectedNotification.message}
+                    {t(selectedNotification.message)}
                   </p>
                 </div>
               </ResponsiveDialogSection>
