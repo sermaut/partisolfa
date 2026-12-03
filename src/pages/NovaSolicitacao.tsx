@@ -99,7 +99,7 @@ export default function NovaSolicitacao() {
     if (selectedFiles.length > remainingSlots) {
       toast({
         title: 'Limite de ficheiros',
-        description: `Pode adicionar no máximo mais ${remainingSlots} ficheiro(s).`,
+        description: `${t('Pode adicionar no máximo mais')} ${remainingSlots} ${t('ficheiro(s).')}`,
         variant: 'destructive',
       });
       return;
@@ -108,20 +108,20 @@ export default function NovaSolicitacao() {
     const newFiles: UploadedFile[] = [];
     selectedFiles.forEach((file) => {
       if (file.size > MAX_FILE_SIZE) {
-        toast({ title: 'Ficheiro demasiado grande', description: `${file.name} excede 20MB.`, variant: 'destructive' });
+        toast({ title: 'Ficheiro demasiado grande', description: `${file.name}: ${t('excede 20MB.')}`, variant: 'destructive' });
         return;
       }
       const fileType = getFileType(file.type);
       if (!fileType) {
-        toast({ title: 'Tipo não suportado', description: `${file.name} não é permitido.`, variant: 'destructive' });
+        toast({ title: t('Tipo não suportado'), description: `${file.name}: ${t('não é permitido.')}`, variant: 'destructive' });
         return;
       }
       if (!allowedTypesForService(serviceType).includes(fileType)) {
         toast({
           title: 'Tipo não permitido para este serviço',
           description: serviceType === 'transcricao'
-            ? 'Transcrição Musical aceita apenas imagens e áudios.'
-            : `${file.name} não é permitido.`,
+            ? t('Transcrição Musical aceita apenas imagens e áudios.')
+            : `${file.name}: ${t('não é permitido.')}`,
           variant: 'destructive',
         });
         return;
@@ -152,11 +152,11 @@ export default function NovaSolicitacao() {
 
   const openFormModal = () => {
     if (!serviceType) {
-      toast({ title: 'Selecione um serviço', description: 'Escolha o tipo de serviço primeiro.', variant: 'destructive' });
+      toast({ title: t('Selecione um serviço'), description: t('Escolha o tipo de serviço primeiro.'), variant: 'destructive' });
       return;
     }
     if (!hasEnoughCredits) {
-      toast({ title: 'Saldo insuficiente', description: 'Deposite créditos para continuar.', variant: 'destructive' });
+      toast({ title: 'Saldo insuficiente', description: t('Deposite créditos para continuar.'), variant: 'destructive' });
       return;
     }
     setShowFormModal(true);
@@ -164,7 +164,7 @@ export default function NovaSolicitacao() {
 
   const handleSubmit = async () => {
     if (!serviceType || !title || files.length === 0) {
-      toast({ title: 'Campos obrigatórios', description: 'Preencha todos os campos e anexe ficheiros.', variant: 'destructive' });
+      toast({ title: 'Campos obrigatórios', description: t('Preencha todos os campos e anexe ficheiros.'), variant: 'destructive' });
       return;
     }
 
@@ -229,7 +229,7 @@ export default function NovaSolicitacao() {
       if (failed === files.length) {
         toast({
           title: 'Falha no envio',
-          description: 'Nenhum ficheiro foi enviado. Tente novamente.',
+          description: t('Nenhum ficheiro foi enviado. Tente novamente.'),
           variant: 'destructive',
         });
         return;
@@ -237,7 +237,7 @@ export default function NovaSolicitacao() {
       if (failed > 0) {
         toast({
           title: 'Envio parcial',
-          description: `${failed} ficheiro(s) falharam. A solicitação foi criada com os restantes.`,
+          description: `${failed} ${t('ficheiro(s) falharam. A solicitação foi criada com os restantes.')}`,
           variant: 'destructive',
         });
       }
@@ -268,7 +268,7 @@ export default function NovaSolicitacao() {
       navigate('/dashboard');
     } catch (error) {
       console.error('Error submitting request:', error);
-      toast({ title: 'Erro', description: 'Não foi possível enviar a solicitação.', variant: 'destructive' });
+      toast({ title: 'Erro', description: t('Não foi possível enviar a solicitação.'), variant: 'destructive' });
     } finally {
       setIsSubmitting(false);
     }
@@ -397,7 +397,7 @@ export default function NovaSolicitacao() {
                   <Label htmlFor="modal-title">{t("Título *")}</Label>
                   <Input
                     id="modal-title"
-                    placeholder="Ex: Arranjo para coro - Música Tradicional"
+                    placeholder={t('Ex: Arranjo para coro - Música Tradicional')}
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     className="bg-secondary border-border"
@@ -534,7 +534,7 @@ export default function NovaSolicitacao() {
                               size="icon"
                               className="h-7 w-7 shrink-0"
                               onClick={() => removeFile(index)}
-                              aria-label={`Remover ${file.file.name}`}
+                              aria-label={`${t('Remover')} ${file.file.name}`}
                             >
                               <X className="w-4 h-4" />
                             </Button>
