@@ -253,7 +253,7 @@ export default function Register() {
           <div className="glass-card rounded-xl p-6 max-w-xs mx-auto">
             <h3 className="font-semibold text-primary mb-2">🎁 Bónus de Boas-vindas</h3>
             <p className="text-sm text-muted-foreground">
-              Ao criar a sua conta, recebe automaticamente <span className="text-primary font-semibold">1.5 créditos</span> para 
+              Ao criar a sua conta, recebe automaticamente <span className="text-primary font-semibold">{t("1.5 créditos")}</span> para 
               experimentar os nossos serviços!
             </p>
           </div>
@@ -338,7 +338,7 @@ export default function Register() {
                 <Input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
-                  placeholder="Mínimo 6 caracteres"
+                  placeholder={t("Mínimo 6 caracteres")}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="pl-10 pr-10 bg-secondary border-border"
@@ -375,7 +375,7 @@ export default function Register() {
 
             <div className="space-y-2">
               <Label htmlFor="referralCode">
-                Código de Convite <span className="text-muted-foreground">(opcional)</span>
+                {t("Código de Convite")} <span className="text-muted-foreground">(opcional)</span>
               </Label>
               <div className="relative">
                 <Gift className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
