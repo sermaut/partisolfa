@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -42,6 +43,7 @@ const MIN_WITHDRAWAL = 1000;
 const MAX_WITHDRAWAL = 15000;
 
 export default function ColaboradorLevantamento() {
+  const { t } = useLanguage();
   const { user, profile, isCollaborator, isLoading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -167,10 +169,10 @@ export default function ColaboradorLevantamento() {
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-3">
                 <ArrowDownCircle className="w-7 h-7 text-primary" />
-                Solicitar Levantamento
+                {t("Solicitar Levantamento")}
               </h1>
               <p className="text-muted-foreground mt-1">
-                Levantar saldo da tua conta
+                {t("Levantar saldo da tua conta")}
               </p>
             </div>
           </div>
@@ -179,12 +181,12 @@ export default function ColaboradorLevantamento() {
           <div className="bg-gradient-to-br from-primary/20 to-primary/5 rounded-2xl border border-primary/20 p-6 mb-8">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-muted-foreground mb-1">Saldo Disponível</p>
+                <p className="text-muted-foreground mb-1">{t("Saldo Disponível")}</p>
                 <p className="text-3xl font-bold text-primary">
                   {balanceKz.toLocaleString()} Kz
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
-                  {profile?.credits?.toFixed(1)} créditos
+                  {profile?.credits?.toFixed(1)} {t("créditos")}
                 </p>
               </div>
               <Wallet className="w-12 h-12 text-primary/30" />
@@ -193,26 +195,26 @@ export default function ColaboradorLevantamento() {
 
           {/* Request Form */}
           <div className="bg-card rounded-xl border border-border p-6 mb-8">
-            <h2 className="text-lg font-semibold mb-4">Novo Pedido</h2>
+            <h2 className="text-lg font-semibold mb-4">{t("Novo Pedido")}</h2>
             
             {hasPendingWithdrawal ? (
               <Alert>
                 <AlertCircle className="w-4 h-4" />
                 <AlertDescription>
-                  Já tens um pedido de levantamento pendente. Aguarda a aprovação antes de fazer um novo pedido.
+                  {t("Já tens um pedido de levantamento pendente. Aguarda a aprovação antes de fazer um novo pedido.")}
                 </AlertDescription>
               </Alert>
             ) : balanceKz < MIN_WITHDRAWAL ? (
               <Alert>
                 <AlertCircle className="w-4 h-4" />
                 <AlertDescription>
-                  Saldo insuficiente. O valor mínimo de levantamento é de {MIN_WITHDRAWAL.toLocaleString()} Kz.
+                  {t("Saldo insuficiente. O valor mínimo de levantamento é de")} {MIN_WITHDRAWAL.toLocaleString()} Kz.
                 </AlertDescription>
               </Alert>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="amount">Valor a levantar (Kz)</Label>
+                  <Label htmlFor="amount">{t("Valor a levantar (Kz)")}</Label>
                   <Input
                     id="amount"
                     type="number"
@@ -225,7 +227,7 @@ export default function ColaboradorLevantamento() {
                     required
                   />
                   <p className="text-sm text-muted-foreground">
-                    Mínimo: {MIN_WITHDRAWAL.toLocaleString()} Kz • Máximo: {MAX_WITHDRAWAL.toLocaleString()} Kz por levantamento
+                    {t("Mínimo:")} {MIN_WITHDRAWAL.toLocaleString()} Kz • Máximo: {MAX_WITHDRAWAL.toLocaleString()} Kz por levantamento
                   </p>
                 </div>
                 
@@ -239,13 +241,13 @@ export default function ColaboradorLevantamento() {
 
           {/* Withdrawal History */}
           <div>
-            <h2 className="text-lg font-semibold mb-4">Histórico de Levantamentos</h2>
+            <h2 className="text-lg font-semibold mb-4">{t("Histórico de Levantamentos")}</h2>
             
             {withdrawals.length === 0 ? (
               <div className="text-center py-8 bg-card rounded-xl border border-border">
                 <ArrowDownCircle className="w-10 h-10 mx-auto text-muted-foreground mb-3" />
                 <p className="text-muted-foreground">
-                  Nenhum levantamento solicitado.
+                  {t("Nenhum levantamento solicitado.")}
                 </p>
               </div>
             ) : (

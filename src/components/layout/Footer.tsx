@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
-import { Music2, Mail, Phone, MapPin } from 'lucide-react';
+import { Music2 } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
 
   return (
     <footer className="bg-card border-t border-border">
@@ -19,43 +21,42 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-muted-foreground max-w-md">
-              A sua plataforma de confiança para serviços musicais profissionais. 
-              Aperfeiçoamento de músicas, partituras e criação de arranjos com 
-              qualidade garantida.
+              {t('A sua plataforma de confiança para serviços musicais profissionais.', 'Votre plateforme de confiance pour des services musicaux professionnels.')} 
+              {t('Aperfeiçoamento de músicas, partituras e criação de arranjos com qualidade garantida.')}
             </p>
           </div>
 
           {/* Links */}
           <div>
-            <h2 className="font-display text-lg font-semibold mb-4">Links Rápidos</h2>
+            <h2 className="font-display text-lg font-semibold mb-4">{t('Links Rápidos', 'Liens rapides')}</h2>
             <nav className="flex flex-col gap-2" aria-label="Links rápidos">
               <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">
-                Início
+                {t("Início")}
               </Link>
               <Link to="/servicos" className="text-muted-foreground hover:text-primary transition-colors">
-                Serviços
+                {t("Serviços")}
               </Link>
               <Link to="/registar" className="text-muted-foreground hover:text-primary transition-colors">
-                Criar Conta
+                {t("Criar Conta")}
               </Link>
               <Link to="/login" className="text-muted-foreground hover:text-primary transition-colors">
-                Entrar
+                {t("Entrar")}
               </Link>
             </nav>
           </div>
 
           {/* Legal */}
           <div>
-            <h2 className="font-display text-lg font-semibold mb-4">Informações</h2>
+            <h2 className="font-display text-lg font-semibold mb-4">{t('Informações', 'Informations')}</h2>
             <nav className="flex flex-col gap-2" aria-label="Informações legais">
-              <Link to="/termos-uso" className="text-muted-foreground hover:text-primary transition-colors">
-                Termos de Uso
+              <Link to="/termos" className="text-muted-foreground hover:text-primary transition-colors">
+                {t("Termos de Uso")}
               </Link>
-              <Link to="/politica-privacidade" className="text-muted-foreground hover:text-primary transition-colors">
-                Política de Privacidade
+              <Link to="/privacidade" className="text-muted-foreground hover:text-primary transition-colors">
+                {t("Política de Privacidade")}
               </Link>
               <Link to="/aviso-legal" className="text-muted-foreground hover:text-primary transition-colors">
-                Aviso Legal
+                {t("Aviso Legal")}
               </Link>
             </nav>
           </div>
@@ -63,10 +64,10 @@ export function Footer() {
 
         <div className="border-t border-border mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            © {currentYear} PARTISOLFA. Todos os direitos reservados.
+            © {currentYear} PARTISOLFA. {t('Todos os direitos reservados.', 'Tous droits réservés.')}
           </p>
           <p className="text-sm text-muted-foreground">
-            Feito com ♪ em Angola
+            {t('Feito com ♪ em Angola', 'Fait avec ♪ en Angola')}
           </p>
         </div>
       </div>

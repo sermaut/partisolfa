@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -9,6 +10,7 @@ import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 
 export default function RecuperarSenha() {
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
@@ -69,7 +71,7 @@ export default function RecuperarSenha() {
               <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-6">
                 <CheckCircle className="w-8 h-8 text-green-500" />
               </div>
-              <h1 className="font-display text-3xl font-bold mb-2">E-mail Enviado!</h1>
+              <h1 className="font-display text-3xl font-bold mb-2">{t("E-mail Enviado!")}</h1>
               <p className="text-muted-foreground mb-8">
                 Enviámos um link de recuperação para <strong className="text-foreground">{email}</strong>. 
                 Verifique a sua caixa de entrada e siga as instruções.
@@ -80,11 +82,11 @@ export default function RecuperarSenha() {
                   className="w-full"
                   onClick={() => setEmailSent(false)}
                 >
-                  Enviar novamente
+                  {t("Enviar novamente")}
                 </Button>
                 <Link to="/login" className="block">
                   <Button variant="premium" className="w-full">
-                    Voltar ao Login
+                    {t("Voltar ao Login")}
                   </Button>
                 </Link>
               </div>
@@ -96,23 +98,23 @@ export default function RecuperarSenha() {
                 className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground underline underline-offset-2 transition-colors mb-8"
               >
                 <ArrowLeft className="w-4 h-4" />
-                Voltar ao login
+                {t("Voltar ao login")}
               </Link>
 
-              <h1 className="font-display text-3xl font-bold mb-2">Recuperar Palavra-passe</h1>
+              <h1 className="font-display text-3xl font-bold mb-2">{t("Recuperar Palavra-passe")}</h1>
               <p className="text-muted-foreground mb-8">
-                Introduza o seu e-mail e enviaremos um link para redefinir a sua palavra-passe.
+                {t("Introduza o seu e-mail e enviaremos um link para redefinir a sua palavra-passe.")}
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
-                  <Label htmlFor="email">E-mail</Label>
+                  <Label htmlFor="email">{t("E-mail")}</Label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <Input
                       id="email"
                       type="email"
-                      placeholder="seu@email.com"
+                      placeholder={t("seu@email.com")}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="pl-10 bg-secondary border-border"
@@ -137,7 +139,7 @@ export default function RecuperarSenha() {
           <p className="text-center mt-6 text-muted-foreground">
             Lembrou-se da palavra-passe?{' '}
             <Link to="/login" className="text-primary underline underline-offset-2 font-medium">
-              Entrar
+              {t("Entrar")}
             </Link>
           </p>
         </motion.div>
@@ -162,7 +164,7 @@ export default function RecuperarSenha() {
           </div>
           
           <h2 className="font-display text-4xl font-bold mb-4">
-            Não se preocupe
+            {t("Não se preocupe")}
           </h2>
           <p className="text-muted-foreground max-w-sm mx-auto">
             Recuperar o acesso à sua conta é simples e rápido. 

@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -23,6 +24,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function Perfil() {
+  const { t } = useLanguage();
   const { user, profile, refreshProfile, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -235,10 +237,10 @@ export default function Perfil() {
           animate={{ opacity: 1, y: 0 }}
         >
           <h1 className="font-display text-3xl font-bold mb-2">
-            Meu <span className="text-gradient-gold">Perfil</span>
+            {t("Meu")} <span className="text-gradient-gold">{t("Perfil")}</span>
           </h1>
           <p className="text-muted-foreground mb-8">
-            Gerencie as suas informações pessoais.
+            {t("Gerencie as suas informações pessoais.")}
           </p>
 
           <div className="glass-card rounded-xl p-6 space-y-6">
@@ -271,7 +273,7 @@ export default function Perfil() {
                 />
               </div>
               <p className="text-xs text-muted-foreground mt-2">
-                Clique para alterar a foto
+                {t("Clique para alterar a foto")}
               </p>
             </div>
 
@@ -280,21 +282,21 @@ export default function Perfil() {
               <div className="space-y-2">
                 <Label htmlFor="fullName">
                   <User className="w-4 h-4 inline mr-2" />
-                  Nome Completo
+                  {t("Nome Completo")}
                 </Label>
                 <Input
                   id="fullName"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   className="bg-secondary border-border"
-                  placeholder="O seu nome completo"
+                  placeholder={t("O seu nome completo")}
                 />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="email">
                   <Mail className="w-4 h-4 inline mr-2" />
-                  E-mail
+                  {t("E-mail")}
                 </Label>
                 <Input
                   id="email"
@@ -303,14 +305,14 @@ export default function Perfil() {
                   className="bg-secondary/50 border-border text-muted-foreground"
                 />
                 <p className="text-xs text-muted-foreground">
-                  O e-mail não pode ser alterado.
+                  {t("O e-mail não pode ser alterado.")}
                 </p>
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="phone">
                   <Phone className="w-4 h-4 inline mr-2" />
-                  Número de Telefone
+                  {t("Número de Telefone")}
                 </Label>
                 <Input
                   id="phone"
@@ -324,12 +326,12 @@ export default function Perfil() {
               <div className="space-y-2">
                 <Label>
                   <CreditCard className="w-4 h-4 inline mr-2" />
-                  Saldo de Créditos
+                  {t("Saldo de Créditos")}
                 </Label>
                 <div className="bg-secondary/50 rounded-lg p-4 flex items-center justify-between">
-                  <span className="text-muted-foreground">Saldo disponível</span>
+                  <span className="text-muted-foreground">{t("Saldo disponível")}</span>
                   <span className="text-xl font-display font-bold text-primary">
-                    {profile?.credits?.toFixed(1)} créditos
+                    {profile?.credits?.toFixed(1)} {t("créditos")}
                   </span>
                 </div>
               </div>
@@ -345,7 +347,7 @@ export default function Perfil() {
               {isSaving ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  A guardar...
+                  {t("A guardar...")}
                 </>
               ) : (
                 'Guardar Alterações'
@@ -360,13 +362,13 @@ export default function Perfil() {
                 <Gift className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <p className="font-semibold">Convide Amigos</p>
-                <p className="text-sm text-muted-foreground">Ganhe 300 Kz (2 créditos) por cada convite</p>
+                <p className="font-semibold">{t("Convide Amigos")}</p>
+                <p className="text-sm text-muted-foreground">{t("Ganhe 300 Kz (2 créditos) por cada convite")}</p>
               </div>
             </div>
 
             <div className="bg-secondary/50 rounded-lg p-4">
-              <p className="text-xs text-muted-foreground mb-2">O seu link de convite:</p>
+              <p className="text-xs text-muted-foreground mb-2">{t("O seu link de convite:")}</p>
               <div className="flex items-center gap-2">
                 <Input
                   value={getReferralLink()}
@@ -392,15 +394,14 @@ export default function Perfil() {
               <div className="flex items-center gap-3">
                 <Users className="w-5 h-5 text-primary" />
                 <div>
-                  <p className="text-sm font-medium">Pessoas convidadas</p>
+                  <p className="text-sm font-medium">{t("Pessoas convidadas")}</p>
                   <p className="text-2xl font-display font-bold text-primary">{referralCount}</p>
                 </div>
               </div>
             </div>
 
             <p className="text-xs text-muted-foreground">
-              Quando alguém se regista com o seu link e completa o primeiro depósito, 
-              você recebe automaticamente <span className="text-primary font-semibold">300 Kz (2 créditos)</span> de bónus!
+              {t("Quando alguém se regista com o seu link e completa o primeiro depósito, você recebe automaticamente")} <span className="text-primary font-semibold">{t("300 Kz (2 créditos)")}</span> {t("de bónus!")}
             </p>
           </div>
         </motion.div>

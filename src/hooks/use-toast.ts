@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import type { ToastActionElement, ToastProps } from "@/components/ui/toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const TOAST_LIMIT = 1;
 const TOAST_REMOVE_DELAY = 1000000;
@@ -164,7 +165,13 @@ function toast({ ...props }: Toast) {
 }
 
 function useToast() {
+  const { t } = useLanguage();
   const [state, setState] = React.useState<State>(memoryState);
+  const translatedToast = React.useCallback((props: Toast) => toast({
+    ...props,
+    title: typeof props.title === "string" ? t(props.title) : props.title,
+    description: typeof props.description === "string" ? t(props.description) : props.description,
+  }), [t]);
 
   React.useEffect(() => {
     listeners.push(setState);
@@ -178,7 +185,7 @@ function useToast() {
 
   return {
     ...state,
-    toast,
+    toast: translatedToast,
     dismiss: (toastId?: string) => dispatch({ type: "DISMISS_TOAST", toastId }),
   };
 }

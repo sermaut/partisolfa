@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -10,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 
 export default function Register() {
+  const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -241,18 +243,16 @@ export default function Register() {
           </div>
           
           <h2 className="font-display text-4xl font-bold mb-4">
-            Junte-se à <span className="text-gradient-gold">PARTISOLFA</span>
+            {t("Junte-se à")} <span className="text-gradient-gold">PARTISOLFA</span>
           </h2>
           <p className="text-muted-foreground max-w-sm mx-auto mb-8">
-            Crie a sua conta e comece a transformar as suas ideias musicais 
-            em obras-primas profissionais.
+            {t("Crie a sua conta e comece a transformar as suas ideias musicais em obras-primas profissionais.")}
           </p>
 
           <div className="glass-card rounded-xl p-6 max-w-xs mx-auto">
-            <h3 className="font-semibold text-primary mb-2">🎁 Bónus de Boas-vindas</h3>
+            <h3 className="font-semibold text-primary mb-2">{t("🎁 Bónus de Boas-vindas")}</h3>
             <p className="text-sm text-muted-foreground">
-              Ao criar a sua conta, recebe automaticamente <span className="text-primary font-semibold">1.5 créditos</span> para 
-              experimentar os nossos serviços!
+              {t("Ao criar a sua conta, recebe automaticamente")} <span className="text-primary font-semibold">{t("1.5 créditos")}</span> {t("para experimentar os nossos serviços!")}
             </p>
           </div>
         </motion.div>
@@ -291,20 +291,20 @@ export default function Register() {
             </span>
           </Link>
 
-          <h1 className="font-display text-3xl font-bold mb-2">Criar Conta</h1>
+          <h1 className="font-display text-3xl font-bold mb-2">{t("Criar Conta")}</h1>
           <p className="text-muted-foreground mb-8">
-            Preencha os dados abaixo para começar.
+            {t("Preencha os dados abaixo para começar.")}
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="fullName">Nome Completo</Label>
+              <Label htmlFor="fullName">{t("Nome Completo")}</Label>
               <div className="relative">
                 <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
                   id="fullName"
                   type="text"
-                  placeholder="O seu nome"
+                  placeholder={t("O seu nome")}
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   className="pl-10 bg-secondary border-border"
@@ -314,13 +314,13 @@ export default function Register() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="email">E-mail</Label>
+              <Label htmlFor="email">{t("E-mail")}</Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
                   id="email"
                   type="email"
-                  placeholder="seu@email.com"
+                  placeholder={t("seu@email.com")}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="pl-10 bg-secondary border-border"
@@ -330,13 +330,13 @@ export default function Register() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Palavra-passe</Label>
+              <Label htmlFor="password">{t("Palavra-passe")}</Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
-                  placeholder="Mínimo 6 caracteres"
+                  placeholder={t("Mínimo 6 caracteres")}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="pl-10 pr-10 bg-secondary border-border"
@@ -356,13 +356,13 @@ export default function Register() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirmar Palavra-passe</Label>
+              <Label htmlFor="confirmPassword">{t("Confirmar Palavra-passe")}</Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
                   id="confirmPassword"
                   type={showPassword ? 'text' : 'password'}
-                  placeholder="Repetir palavra-passe"
+                  placeholder={t("Repetir palavra-passe")}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   className="pl-10 bg-secondary border-border"
@@ -373,7 +373,7 @@ export default function Register() {
 
             <div className="space-y-2">
               <Label htmlFor="referralCode">
-                Código de Convite <span className="text-muted-foreground">(opcional)</span>
+                {t("Código de Convite")} <span className="text-muted-foreground">{t("(opcional)")}</span>
               </Label>
               <div className="relative">
                 <Gift className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
@@ -410,19 +410,19 @@ export default function Register() {
               )}
               {!codeValidationMessage && (
                 <p className="text-xs text-muted-foreground">
-                  Se foi convidado por alguém, insira o código de convite.
+                  {t("Se foi convidado por alguém, insira o código de convite.")}
                 </p>
               )}
             </div>
 
             <p className="text-xs text-muted-foreground">
-              Ao criar conta, concorda com os nossos{' '}
+              {t("Ao criar conta, concorda com os nossos")}{' '}
               <Link to="/termos" className="text-primary underline underline-offset-2">
-                Termos de Uso
+                {t("Termos de Uso")}
               </Link>{' '}
               e{' '}
               <Link to="/privacidade" className="text-primary underline underline-offset-2">
-                Política de Privacidade
+                {t("Política de Privacidade")}
               </Link>.
             </p>
 
@@ -438,9 +438,9 @@ export default function Register() {
           </form>
 
           <p className="text-center mt-6 text-muted-foreground">
-            Já tem uma conta?{' '}
+            {t("Já tem uma conta?")}{' '}
             <Link to="/login" className="text-primary underline underline-offset-2 font-medium">
-              Entrar
+              {t("Entrar")}
             </Link>
           </p>
         </motion.div>

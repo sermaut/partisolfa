@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -9,6 +10,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 
 export default function Login() {
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -59,20 +61,20 @@ export default function Login() {
             </span>
           </Link>
 
-          <h1 className="font-display text-3xl font-bold mb-2">Bem-vindo de volta</h1>
+          <h1 className="font-display text-3xl font-bold mb-2">{t("Bem-vindo de volta")}</h1>
           <p className="text-muted-foreground mb-8">
-            Entre na sua conta para continuar.
+            {t("Entre na sua conta para continuar.")}
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="email">E-mail</Label>
+              <Label htmlFor="email">{t("E-mail")}</Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
                   id="email"
                   type="email"
-                  placeholder="seu@email.com"
+                  placeholder={t("seu@email.com")}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="pl-10 bg-secondary border-border"
@@ -82,7 +84,7 @@ export default function Login() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Palavra-passe</Label>
+              <Label htmlFor="password">{t("Palavra-passe")}</Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
@@ -111,7 +113,7 @@ export default function Login() {
                 to="/recuperar-senha"
                 className="text-sm text-primary underline underline-offset-2"
               >
-                Esqueceu a palavra-passe?
+                {t("Esqueceu a palavra-passe?")}
               </Link>
             </div>
 
@@ -127,9 +129,9 @@ export default function Login() {
           </form>
 
           <p className="text-center mt-6 text-muted-foreground">
-            Não tem uma conta?{' '}
+            {t("Não tem uma conta?")}{' '}
             <Link to="/registar" className="text-primary underline underline-offset-2 font-medium">
-              Criar conta
+              {t("Criar conta")}
             </Link>
           </p>
         </motion.div>
@@ -154,11 +156,10 @@ export default function Login() {
           </div>
           
           <h2 className="font-display text-4xl font-bold mb-4">
-            Transforme a sua <span className="text-gradient-gold">música</span>
+            {t("Transforme a sua")} <span className="text-gradient-gold">{t("música")}</span>
           </h2>
           <p className="text-muted-foreground max-w-sm mx-auto">
-            Aceda à sua conta para gerir solicitações, depositar créditos e 
-            acompanhar o estado das suas tarefas.
+            {t("Aceda à sua conta para gerir solicitações, depositar créditos e acompanhar o estado das suas tarefas.")}
           </p>
         </motion.div>
 

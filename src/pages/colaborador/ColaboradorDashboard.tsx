@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -27,6 +28,7 @@ interface Stats {
 }
 
 export default function ColaboradorDashboard() {
+  const { t } = useLanguage();
   const { user, profile, isCollaborator, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -143,10 +145,10 @@ export default function ColaboradorDashboard() {
           {/* Header */}
           <div className="mb-8">
             <h1 className="text-2xl md:text-3xl font-bold">
-              Olá, {profile?.full_name?.split(' ')[0]}! 👋
+              {t("Olá,")} {profile?.full_name?.split(' ')[0]}! 👋
             </h1>
             <p className="text-muted-foreground mt-1">
-              Painel de Colaborador
+              {t("Painel de Colaborador")}
             </p>
           </div>
 
@@ -154,9 +156,9 @@ export default function ColaboradorDashboard() {
           <div className="metric-card metric-card--blue p-6 mb-8">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-primary-foreground/85 mb-1">Teu Saldo</p>
+                <p className="text-primary-foreground/85 mb-1">{t("Teu Saldo")}</p>
                 <p className="text-4xl font-bold text-primary-foreground">
-                  {stats.balance.toFixed(1)} <span className="text-xl">créditos</span>
+                  {stats.balance.toFixed(1)} <span className="text-xl">{t("créditos")}</span>
                 </p>
                 <p className="text-sm text-primary-foreground/85 mt-1">
                   ≈ {(stats.balance * 150).toLocaleString()} Kz
@@ -184,7 +186,7 @@ export default function ColaboradorDashboard() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{stats.pendingAssignments}</p>
-                  <p className="text-sm text-warning-foreground/85">Pendentes</p>
+                  <p className="text-sm text-warning-foreground/85">{t("Pendentes")}</p>
                 </div>
               </div>
             </div>
@@ -196,7 +198,7 @@ export default function ColaboradorDashboard() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{stats.acceptedAssignments}</p>
-                  <p className="text-sm text-primary-foreground/85">Em Progresso</p>
+                  <p className="text-sm text-primary-foreground/85">{t("Em Progresso")}</p>
                 </div>
               </div>
             </div>
@@ -208,14 +210,14 @@ export default function ColaboradorDashboard() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{stats.completedAssignments}</p>
-                  <p className="text-sm text-success-foreground/85">Concluídas</p>
+                  <p className="text-sm text-success-foreground/85">{t("Concluídas")}</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Quick Links */}
-          <h2 className="text-xl font-semibold mb-4">Acesso Rápido</h2>
+          <h2 className="text-xl font-semibold mb-4">{t("Acesso Rápido")}</h2>
           <div className="collaborator-dashboard-actions grid gap-4">
             {quickLinks.map((link) => (
               <Link

@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -34,6 +35,7 @@ interface Stats {
 }
 
 export default function AdminDashboard() {
+  const { t } = useLanguage();
   const { user, isAdmin, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -170,9 +172,9 @@ export default function AdminDashboard() {
             </div>
             <div>
               <h1 className="font-display text-3xl font-bold">
-                Painel <span className="text-gradient-gold">Administrativo</span>
+                {t("Painel")} <span className="text-gradient-gold">{t("Administrativo")}</span>
               </h1>
-              <p className="text-muted-foreground">Gerencie solicitações, depósitos e usuários</p>
+              <p className="text-muted-foreground">{t("Gerencie solicitações, depósitos e usuários")}</p>
             </div>
           </div>
 
@@ -185,7 +187,7 @@ export default function AdminDashboard() {
                 </div>
                 <span className="text-3xl font-display font-bold">{stats.pendingTasks}</span>
               </div>
-              <p className="text-sm text-primary-foreground/85">Tarefas Pendentes</p>
+              <p className="text-sm text-primary-foreground/85">{t("Tarefas Pendentes")}</p>
             </div>
 
             <div className="metric-card metric-card--blue p-6">
@@ -195,7 +197,7 @@ export default function AdminDashboard() {
                 </div>
                 <span className="text-3xl font-display font-bold">{stats.inProgressTasks}</span>
               </div>
-              <p className="text-sm text-primary-foreground/85">Em Progresso</p>
+              <p className="text-sm text-primary-foreground/85">{t("Em Progresso")}</p>
             </div>
 
             <div className="metric-card metric-card--green p-6">
@@ -205,7 +207,7 @@ export default function AdminDashboard() {
                 </div>
                 <span className="text-3xl font-display font-bold">{stats.completedTasks}</span>
               </div>
-              <p className="text-sm text-success-foreground/85">Concluídas</p>
+              <p className="text-sm text-success-foreground/85">{t("Concluídas")}</p>
             </div>
 
             <div className="metric-card metric-card--violet p-6">
@@ -215,12 +217,12 @@ export default function AdminDashboard() {
                 </div>
                 <span className="text-3xl font-display font-bold">{stats.pendingDeposits}</span>
               </div>
-              <p className="text-sm text-report-foreground/85">Depósitos Pendentes</p>
+              <p className="text-sm text-report-foreground/85">{t("Depósitos Pendentes")}</p>
             </div>
           </div>
 
           {/* Quick Links */}
-          <Link to="/admin/avaliacoes" className="brand-card brand-card--violet p-5 mb-5 flex items-center justify-between hover:border-primary/50"><span className="flex items-center gap-3"><MessageSquare className="text-report-foreground" /><span><strong>Avaliações dos clientes</strong><span className="brand-card-muted block text-sm">Gerir comentários e satisfação</span></span></span><ArrowRight className="text-report-foreground" /></Link>
+          <Link to="/admin/avaliacoes" className="brand-card brand-card--violet p-5 mb-5 flex items-center justify-between hover:border-primary/50"><span className="flex items-center gap-3"><MessageSquare className="text-report-foreground" /><span><strong>{t("Avaliações dos clientes")}</strong><span className="brand-card-muted block text-sm">{t("Gerir comentários e satisfação")}</span></span></span><ArrowRight className="text-report-foreground" /></Link>
           <div className="admin-dashboard-actions grid gap-4">
             <Link
               to="/admin/tarefas"
@@ -232,9 +234,9 @@ export default function AdminDashboard() {
                     <ClipboardList className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-semibold">Gerir Tarefas</h3>
+                    <h3 className="font-semibold">{t("Gerir Tarefas")}</h3>
                     <p className="brand-card-muted text-sm">
-                      Ver e processar solicitações
+                      {t("Ver e processar solicitações")}
                     </p>
                   </div>
                 </div>
@@ -252,9 +254,9 @@ export default function AdminDashboard() {
                     <CreditCard className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-semibold">Gerir Depósitos</h3>
+                    <h3 className="font-semibold">{t("Gerir Depósitos")}</h3>
                     <p className="brand-card-muted text-sm">
-                      Aprovar pedidos de depósito
+                      {t("Aprovar pedidos de depósito")}
                     </p>
                   </div>
                 </div>
@@ -272,7 +274,7 @@ export default function AdminDashboard() {
                     <Users className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-semibold">Usuários</h3>
+                    <h3 className="font-semibold">{t("Usuários")}</h3>
                     <p className="brand-card-muted text-sm">
                       {stats.totalUsers} usuários registados
                     </p>
@@ -292,7 +294,7 @@ export default function AdminDashboard() {
                     <Gift className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-semibold">Referências</h3>
+                    <h3 className="font-semibold">{t("Referências")}</h3>
                     <p className="brand-card-muted text-sm">
                       {stats.awardedReferrals}/{stats.totalReferrals} com bónus
                     </p>
@@ -312,7 +314,7 @@ export default function AdminDashboard() {
                     <UserCog className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-semibold">Colaboradores</h3>
+                    <h3 className="font-semibold">{t("Colaboradores")}</h3>
                     <p className="brand-card-muted text-sm">
                       {stats.totalCollaborators} colaborador{stats.totalCollaborators !== 1 ? 'es' : ''}
                     </p>
@@ -332,7 +334,7 @@ export default function AdminDashboard() {
                     <Wallet className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-semibold">Levantamentos</h3>
+                    <h3 className="font-semibold">{t("Levantamentos")}</h3>
                     <p className="brand-card-muted text-sm">
                       {stats.pendingWithdrawals} pendente{stats.pendingWithdrawals !== 1 ? 's' : ''}
                     </p>

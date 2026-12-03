@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -98,6 +99,7 @@ const statusConfig = {
 };
 
 export default function ColaboradorTarefas() {
+  const { t } = useLanguage();
   const { user, isCollaborator, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -492,7 +494,7 @@ export default function ColaboradorTarefas() {
                   onClick={() => handleOpenDetail(assignment)}
                 >
                   <Eye className="w-4 h-4 mr-1" />
-                  Ver
+                  {t("Ver")}
                 </Button>
                 <Button
                   size="sm"
@@ -503,7 +505,7 @@ export default function ColaboradorTarefas() {
                   }}
                 >
                   <CheckCircle className="w-4 h-4 mr-1" />
-                  Aceitar
+                  {t("Aceitar")}
                 </Button>
                 <Button
                   size="sm"
@@ -525,7 +527,7 @@ export default function ColaboradorTarefas() {
                 onClick={() => handleOpenDetail(assignment)}
               >
                 <Eye className="w-4 h-4 mr-1" />
-                Abrir
+                {t("Abrir")}
               </Button>
             )}
           </div>
@@ -610,10 +612,10 @@ export default function ColaboradorTarefas() {
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-3">
                 <ClipboardList className="w-7 h-7 text-primary" />
-                Minhas Tarefas
+                {t("Minhas Tarefas")}
               </h1>
               <p className="text-muted-foreground mt-1">
-                Gerir tarefas atribuídas
+                {t("Gerir tarefas atribuídas")}
               </p>
             </div>
           </div>
@@ -623,7 +625,7 @@ export default function ColaboradorTarefas() {
             <div className="mb-8">
               <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
                 <Clock className="w-5 h-5 text-yellow-500" />
-                Pendentes ({pendingAssignments.length})
+                {t('Pendentes')} ({pendingAssignments.length})
               </h2>
               <div className="grid gap-4">
                 {pendingAssignments.map(renderAssignmentCard)}
@@ -636,7 +638,7 @@ export default function ColaboradorTarefas() {
             <div className="mb-8">
               <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
                 <CheckCircle className="w-5 h-5 text-green-500" />
-                Em Progresso ({acceptedAssignments.length})
+                {t('Em Progresso')} ({acceptedAssignments.length})
               </h2>
               <div className="grid gap-4">
                 {acceptedAssignments.map(renderAssignmentCard)}
@@ -647,7 +649,7 @@ export default function ColaboradorTarefas() {
           {/* Other Assignments */}
           {otherAssignments.length > 0 && (
             <div>
-              <h2 className="text-lg font-semibold mb-4">Histórico</h2>
+              <h2 className="text-lg font-semibold mb-4">{t("Histórico")}</h2>
               <div className="grid gap-4">
                 {otherAssignments.map(renderAssignmentCard)}
               </div>
@@ -681,7 +683,7 @@ export default function ColaboradorTarefas() {
           <DialogHeader>
             <DialogTitle className="text-xl">{selectedAssignment?.task?.title}</DialogTitle>
             <DialogDescription>
-              Detalhes completos da tarefa atribuída
+              {t("Detalhes completos da tarefa atribuída")}
             </DialogDescription>
           </DialogHeader>
           
@@ -690,13 +692,13 @@ export default function ColaboradorTarefas() {
               {/* Basic Info */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <p className="text-sm text-muted-foreground">Serviço</p>
+                  <p className="text-sm text-muted-foreground">{t("Serviço")}</p>
                   <p className="font-medium">
                     {serviceConfig[selectedAssignment?.task?.service_type as keyof typeof serviceConfig]?.label}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm text-muted-foreground">Formato Desejado</p>
+                  <p className="text-sm text-muted-foreground">{t("Formato Desejado")}</p>
                   <p className="font-medium">
                     {selectedAssignment?.task?.result_format === 'audio' ? 'Áudio' : 
                      selectedAssignment?.task?.result_format === 'pdf' ? 'PDF' : 
@@ -704,15 +706,15 @@ export default function ColaboradorTarefas() {
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm text-muted-foreground">Cliente</p>
+                  <p className="text-sm text-muted-foreground">{t("Cliente")}</p>
                   <p className="font-medium">{selectedAssignment?.client?.full_name}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm text-muted-foreground">Vozes/partições</p>
+                  <p className="text-sm text-muted-foreground">{t("Vozes/partições")}</p>
                   <p className="font-medium">{selectedAssignment?.task?.voice_count ?? '—'}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm text-muted-foreground">Créditos</p>
+                  <p className="text-sm text-muted-foreground">{t("Créditos")}</p>
                   <p className="font-medium">{selectedAssignment?.task?.credits_used}</p>
                 </div>
               </div>
@@ -722,7 +724,7 @@ export default function ColaboradorTarefas() {
               {/* Description */}
               {selectedAssignment?.task?.description && (
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-muted-foreground">Descrição</p>
+                  <p className="text-sm font-medium text-muted-foreground">{t("Descrição")}</p>
                   <p className="text-sm bg-secondary/50 p-3 rounded-lg">{selectedAssignment.task.description}</p>
                 </div>
               )}
@@ -730,7 +732,7 @@ export default function ColaboradorTarefas() {
               {/* Recommendations */}
               {selectedAssignment?.task?.recommendations && (
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-muted-foreground">Recomendações</p>
+                  <p className="text-sm font-medium text-muted-foreground">{t("Recomendações")}</p>
                   <p className="text-sm bg-secondary/50 p-3 rounded-lg">{selectedAssignment.task.recommendations}</p>
                 </div>
               )}
@@ -749,19 +751,19 @@ export default function ColaboradorTarefas() {
                   </div>
                 ) : taskFiles.length === 0 ? (
                   <p className="text-sm text-muted-foreground text-center py-4">
-                    Nenhum ficheiro anexado.
+                    {t("Nenhum ficheiro anexado.")}
                   </p>
                 ) : (
                   <div className="space-y-2">
                     {taskFiles.filter(f => !f.is_result).length > 0 && (
                       <>
-                        <p className="text-xs text-muted-foreground uppercase tracking-wider">Ficheiros do Cliente</p>
+                        <p className="text-xs text-muted-foreground uppercase tracking-wider">{t("Ficheiros do Cliente")}</p>
                         {taskFiles.filter(f => !f.is_result).map(renderFileItem)}
                       </>
                     )}
                     {taskFiles.filter(f => f.is_result).length > 0 && (
                       <>
-                        <p className="text-xs text-muted-foreground uppercase tracking-wider mt-4">Resultados</p>
+                        <p className="text-xs text-muted-foreground uppercase tracking-wider mt-4">{t("Resultados")}</p>
                         {taskFiles.filter(f => f.is_result).map(renderFileItem)}
                       </>
                     )}
@@ -773,7 +775,7 @@ export default function ColaboradorTarefas() {
           
           <DialogFooter className="gap-2 sm:gap-0">
             <Button variant="outline" onClick={() => setShowDetailDialog(false)}>
-              Fechar
+              {t("Fechar")}
             </Button>
             {selectedAssignment?.status === 'pending' && (
               <Button
@@ -784,7 +786,7 @@ export default function ColaboradorTarefas() {
                 }}
               >
                 <CheckCircle className="w-4 h-4 mr-2" />
-                Aceitar Tarefa
+                {t("Aceitar Tarefa")}
               </Button>
             )}
           </DialogFooter>
@@ -802,7 +804,7 @@ export default function ColaboradorTarefas() {
           {previewImage && (
             <img 
               src={previewImage} 
-              alt="Preview" 
+              alt={t("Preview")} 
               className="w-full h-auto rounded-lg"
             />
           )}
@@ -813,14 +815,14 @@ export default function ColaboradorTarefas() {
       <AlertDialog open={showAcceptDialog} onOpenChange={setShowAcceptDialog}>
         <AlertDialogContent className="bg-card">
           <AlertDialogHeader>
-            <AlertDialogTitle>Aceitar Tarefa</AlertDialogTitle>
+            <AlertDialogTitle>{t("Aceitar Tarefa")}</AlertDialogTitle>
             <AlertDialogDescription>
               Tens a certeza que queres aceitar a tarefa "{selectedAssignment?.task?.title}"?
               Ao aceitar, comprometeste a concluí-la.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel>{t("Cancelar")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleAccept}
               className="bg-green-600 hover:bg-green-700"
@@ -836,14 +838,14 @@ export default function ColaboradorTarefas() {
       <AlertDialog open={showRejectDialog} onOpenChange={setShowRejectDialog}>
         <AlertDialogContent className="bg-card">
           <AlertDialogHeader>
-            <AlertDialogTitle>Rejeitar Tarefa</AlertDialogTitle>
+            <AlertDialogTitle>{t("Rejeitar Tarefa")}</AlertDialogTitle>
             <AlertDialogDescription>
               Tens a certeza que queres rejeitar a tarefa "{selectedAssignment?.task?.title}"?
               Esta acção não pode ser desfeita.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel>{t("Cancelar")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleReject}
               className="bg-destructive hover:bg-destructive/90"

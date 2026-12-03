@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState, useRef, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -128,6 +129,7 @@ const ITEMS_PER_PAGE = 10;
 const MAX_RESULT_FILES = 10;
 
 export default function AdminTarefas() {
+  const { t } = useLanguage();
   const { user, isAdmin, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -512,7 +514,7 @@ export default function AdminTarefas() {
         await supabase.from('notifications').insert({
           user_id: task.user_id,
           title: 'Estado da solicitação actualizado',
-          message: `A sua solicitação "${task.title}" está agora: ${statusLabel}`,
+          message: `A sua solicitação "${task.title}" está agora: ${t(statusLabel)}`,
         });
       }
 
@@ -778,40 +780,40 @@ export default function AdminTarefas() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <Button variant="ghost" size="sm" onClick={() => navigate('/admin')} className="mb-4">
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Voltar ao painel
+            {t("Voltar ao painel")}
           </Button>
 
           <div className="flex flex-col gap-4 mb-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <h1 className="font-display text-3xl font-bold">
-                Gerir <span className="text-gradient-gold">Tarefas</span>
+                {t("Gerir")} <span className="text-gradient-gold">{t("Tarefas")}</span>
               </h1>
 
               <div className="flex flex-wrap items-center gap-3">
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
                   <SelectTrigger className="w-full bg-secondary sm:w-[160px]">
-                    <SelectValue placeholder="Estado" />
+                    <SelectValue placeholder={t("Estado")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Todos Estados</SelectItem>
-                    <SelectItem value="pending">Pendentes</SelectItem>
-                    <SelectItem value="in_progress">Em Progresso</SelectItem>
-                    <SelectItem value="completed">Concluídas</SelectItem>
-                    <SelectItem value="cancelled">Canceladas</SelectItem>
+                    <SelectItem value="all">{t("Todos Estados")}</SelectItem>
+                    <SelectItem value="pending">{t("Pendentes")}</SelectItem>
+                    <SelectItem value="in_progress">{t("Em Progresso")}</SelectItem>
+                    <SelectItem value="completed">{t("Concluídas")}</SelectItem>
+                    <SelectItem value="cancelled">{t("Canceladas")}</SelectItem>
                   </SelectContent>
                 </Select>
 
                 <Select value={serviceFilter} onValueChange={setServiceFilter}>
                   <SelectTrigger className="w-full bg-secondary sm:w-[160px]">
-                    <SelectValue placeholder="Serviço" />
+                    <SelectValue placeholder={t("Serviço")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Todos Serviços</SelectItem>
-                    <SelectItem value="arranjo">Arranjo Musical</SelectItem>
-                    <SelectItem value="transcricao">Transcrição Musical</SelectItem>
-                    <SelectItem value="transposicao">Transposição (registo antigo)</SelectItem>
-                    <SelectItem value="aperfeicoamento">Aperfeiçoamento (legado)</SelectItem>
-                    <SelectItem value="acc">Criação de ACCs (legado)</SelectItem>
+                    <SelectItem value="all">{t("Todos Serviços")}</SelectItem>
+                    <SelectItem value="arranjo">{t("Arranjo Musical")}</SelectItem>
+                    <SelectItem value="transcricao">{t("Transcrição Musical")}</SelectItem>
+                    <SelectItem value="transposicao">{t("Transposição (registo antigo)")}</SelectItem>
+                    <SelectItem value="aperfeicoamento">{t("Aperfeiçoamento (legado)")}</SelectItem>
+                    <SelectItem value="acc">{t("Criação de ACCs (legado)")}</SelectItem>
                   </SelectContent>
 
                 </Select>
@@ -823,7 +825,7 @@ export default function AdminTarefas() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <Input
                 type="text"
-                placeholder="Pesquisar por título, descrição, nome do usuário ou e-mail..."
+                placeholder={t("Pesquisar por título, descrição, nome do usuário ou e-mail...")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 bg-secondary border-border"
@@ -849,7 +851,7 @@ export default function AdminTarefas() {
               </div>
               {totalPages > 1 && (
                 <div className="text-sm text-muted-foreground">
-                  Página {currentPage} de {totalPages}
+                  {t("Página")} {currentPage} {t("de")} {totalPages}
                 </div>
               )}
             </div>
@@ -858,7 +860,7 @@ export default function AdminTarefas() {
           {filteredTasks.length === 0 ? (
             <div className="glass-card rounded-xl p-12 text-center">
               <Music className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-              <h3 className="font-display text-lg font-semibold mb-2">Nenhuma tarefa encontrada</h3>
+              <h3 className="font-display text-lg font-semibold mb-2">{t("Nenhuma tarefa encontrada")}</h3>
               <p className="text-muted-foreground">
                 {searchQuery || serviceFilter !== 'all' 
                   ? 'Tente ajustar os filtros de pesquisa.'
@@ -873,7 +875,7 @@ export default function AdminTarefas() {
                     setServiceFilter('all');
                   }}
                 >
-                  Limpar filtros
+                  {t("Limpar filtros")}
                 </Button>
               )}
             </div>
@@ -923,10 +925,10 @@ export default function AdminTarefas() {
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="pending">Pendente</SelectItem>
-                            <SelectItem value="in_progress">Em Progresso</SelectItem>
-                            <SelectItem value="completed">Concluída</SelectItem>
-                            <SelectItem value="cancelled">Cancelada</SelectItem>
+                            <SelectItem value="pending">{t("Pendente")}</SelectItem>
+                            <SelectItem value="in_progress">{t("Em Progresso")}</SelectItem>
+                            <SelectItem value="completed">{t("Concluída")}</SelectItem>
+                            <SelectItem value="cancelled">{t("Cancelada")}</SelectItem>
                           </SelectContent>
                         </Select>
 
@@ -934,15 +936,15 @@ export default function AdminTarefas() {
                           variant="outline" 
                           size="sm" 
                           onClick={() => openAssignDialog(task)}
-                          title="Atribuir a colaboradores"
+                          title={t("Atribuir a colaboradores")}
                         >
                           <UserPlus className="w-4 h-4 mr-2" />
-                          Atribuir
+                          {t("Atribuir")}
                         </Button>
 
                         <Button variant="outline" size="sm" onClick={() => openTaskDetail(task)}>
                           <Eye className="w-4 h-4 mr-2" />
-                          Detalhes
+                          {t("Detalhes")}
                         </Button>
 
                         <AlertDialog>
@@ -953,15 +955,15 @@ export default function AdminTarefas() {
                           </AlertDialogTrigger>
                           <AlertDialogContent className="bg-card">
                             <AlertDialogHeader>
-                              <AlertDialogTitle>Eliminar tarefa?</AlertDialogTitle>
+                              <AlertDialogTitle>{t("Eliminar tarefa?")}</AlertDialogTitle>
                               <AlertDialogDescription>
                                 Esta acção não pode ser revertida. A tarefa "{task.title}" será eliminada permanentemente.
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
-                              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                              <AlertDialogCancel>{t("Cancelar")}</AlertDialogCancel>
                               <AlertDialogAction onClick={() => deleteTask(task.id)} className="bg-destructive hover:bg-destructive/90">
-                                Eliminar
+                                {t("Eliminar")}
                               </AlertDialogAction>
                             </AlertDialogFooter>
                           </AlertDialogContent>
@@ -1047,7 +1049,7 @@ export default function AdminTarefas() {
               <div className="icon-container-destructive">
                 <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-destructive" />
               </div>
-              Motivo do Cancelamento
+              {t("Motivo do Cancelamento")}
             </ResponsiveDialogTitle>
           </ResponsiveDialogHeader>
           <ResponsiveDialogBody>
@@ -1056,7 +1058,7 @@ export default function AdminTarefas() {
                 Por favor, indique o motivo do cancelamento. Os créditos serão devolvidos automaticamente ao usuário.
               </p>
               <Textarea
-                placeholder="Descreva o motivo do cancelamento..."
+                placeholder={t("Descreva o motivo do cancelamento...")}
                 value={cancellationReason}
                 onChange={(e) => setCancellationReason(e.target.value)}
                 className="min-h-[80px] sm:min-h-[100px] bg-secondary text-sm"
@@ -1065,7 +1067,7 @@ export default function AdminTarefas() {
           </ResponsiveDialogBody>
           <ResponsiveDialogFooter>
             <Button variant="outline" onClick={() => { setShowCancelDialog(false); setCancellationReason(''); setTaskToCancel(null); }} className="w-full sm:w-auto">
-              Voltar
+              {t("Voltar")}
             </Button>
             <Button variant="destructive" onClick={confirmCancellation} disabled={isUpdating || !cancellationReason.trim()} className="w-full sm:w-auto">
               {isUpdating ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
@@ -1099,23 +1101,23 @@ export default function AdminTarefas() {
                 <ResponsiveDialogSection delay={0.1}>
                   <div className="grid grid-cols-2 gap-2 sm:gap-3">
                     <div className="stat-card">
-                      <p className="text-[10px] sm:text-xs text-muted-foreground">Serviço</p>
+                      <p className="text-[10px] sm:text-xs text-muted-foreground">{t("Serviço")}</p>
                       <p className="font-medium text-xs sm:text-sm">{serviceLabels[selectedTask.service_type] || selectedTask.service_type}</p>
                     </div>
                     <div className="stat-card">
-                      <p className="text-[10px] sm:text-xs text-muted-foreground">Data</p>
+                      <p className="text-[10px] sm:text-xs text-muted-foreground">{t("Data")}</p>
                       <p className="font-medium text-xs sm:text-sm">{formatDate(selectedTask.created_at)}</p>
                     </div>
                     <div className="stat-card">
-                      <p className="text-[10px] sm:text-xs text-muted-foreground">Vozes/partições</p>
+                      <p className="text-[10px] sm:text-xs text-muted-foreground">{t("Vozes/partições")}</p>
                       <p className="font-medium text-xs sm:text-sm">{selectedTask.voice_count ?? '—'}</p>
                     </div>
                     <div className="stat-card">
-                      <p className="text-[10px] sm:text-xs text-muted-foreground">Usuário</p>
+                      <p className="text-[10px] sm:text-xs text-muted-foreground">{t("Usuário")}</p>
                       <p className="font-medium text-xs sm:text-sm truncate">{selectedTask.profiles?.full_name}</p>
                     </div>
                     <div className="stat-card">
-                      <p className="text-[10px] sm:text-xs text-muted-foreground">E-mail</p>
+                      <p className="text-[10px] sm:text-xs text-muted-foreground">{t("E-mail")}</p>
                       <p className="font-medium text-xs sm:text-sm truncate">{selectedTask.profiles?.email}</p>
                     </div>
                   </div>
@@ -1124,7 +1126,7 @@ export default function AdminTarefas() {
                 {selectedTask.result_format && (
                   <ResponsiveDialogSection delay={0.15}>
                     <div className="modal-gradient-premium rounded-xl p-3 sm:p-4 border border-primary/20">
-                      <Label className="text-primary mb-2 block text-xs sm:text-sm">Formato Preferido</Label>
+                      <Label className="text-primary mb-2 block text-xs sm:text-sm">{t("Formato Preferido")}</Label>
                       <div className="flex items-center gap-2">
                         {selectedTask.result_format === 'pdf' && <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-warning" />}
                         {selectedTask.result_format === 'audio' && <Headphones className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />}
@@ -1139,19 +1141,19 @@ export default function AdminTarefas() {
                 <ResponsiveDialogSection delay={0.2}>
                   {selectedTask.description && (
                     <div className="space-y-2">
-                      <Label className="text-muted-foreground text-xs sm:text-sm">Descrição</Label>
+                      <Label className="text-muted-foreground text-xs sm:text-sm">{t("Descrição")}</Label>
                       <p className="text-xs sm:text-sm whitespace-pre-wrap p-2 sm:p-3 bg-secondary/50 rounded-lg">{selectedTask.description}</p>
                     </div>
                   )}
                   {selectedTask.recommendations && (
                     <div className="space-y-2 mt-3 sm:mt-4">
-                      <Label className="text-muted-foreground text-xs sm:text-sm">Recomendações</Label>
+                      <Label className="text-muted-foreground text-xs sm:text-sm">{t("Recomendações")}</Label>
                       <p className="text-xs sm:text-sm whitespace-pre-wrap p-2 sm:p-3 bg-secondary/50 rounded-lg">{selectedTask.recommendations}</p>
                     </div>
                   )}
                   {selectedTask.cancellation_reason && (
                     <div className="modal-gradient-destructive rounded-xl p-3 sm:p-4 border border-destructive/20 mt-3 sm:mt-4">
-                      <Label className="text-destructive text-xs sm:text-sm">Motivo do Cancelamento</Label>
+                      <Label className="text-destructive text-xs sm:text-sm">{t("Motivo do Cancelamento")}</Label>
                       <p className="mt-1 text-xs sm:text-sm">{selectedTask.cancellation_reason}</p>
                     </div>
                   )}
@@ -1159,15 +1161,15 @@ export default function AdminTarefas() {
 
                 <ResponsiveDialogSection delay={0.25}>
                   <div className="divider-gradient mb-3 sm:mb-4" />
-                  <Label className="text-muted-foreground mb-2 sm:mb-3 block text-xs sm:text-sm">Ficheiros Enviados</Label>
+                  <Label className="text-muted-foreground mb-2 sm:mb-3 block text-xs sm:text-sm">{t("Ficheiros Enviados")}</Label>
                   <div className="space-y-2">
                     {loadingFiles ? (
                       <div className="flex items-center justify-center py-6">
                         <Loader2 className="w-5 h-5 animate-spin text-primary mr-2" />
-                        <span className="text-xs sm:text-sm text-muted-foreground">A carregar ficheiros...</span>
+                        <span className="text-xs sm:text-sm text-muted-foreground">{t("A carregar ficheiros...")}</span>
                       </div>
                     ) : taskFiles.filter((f) => !f.is_result).length === 0 ? (
-                      <p className="text-xs sm:text-sm text-muted-foreground text-center py-2">Nenhum ficheiro enviado</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground text-center py-2">{t("Nenhum ficheiro enviado")}</p>
                     ) : (
                       taskFiles.filter((f) => !f.is_result).map((file) => (
                         <div key={file.id} className="bg-secondary/50 rounded-lg p-2 sm:p-3 hover:bg-secondary/70 transition-colors">
@@ -1226,7 +1228,7 @@ export default function AdminTarefas() {
 
                 {taskFiles.filter((f) => f.is_result).length > 0 && (
                   <ResponsiveDialogSection delay={0.3}>
-                    <Label className="text-success mb-2 sm:mb-3 block text-xs sm:text-sm">Resultados Enviados</Label>
+                    <Label className="text-success mb-2 sm:mb-3 block text-xs sm:text-sm">{t("Resultados Enviados")}</Label>
                     <div className="space-y-2">
                       {taskFiles.filter((f) => f.is_result).map((file) => (
                         <div key={file.id} className="modal-gradient-success border border-success/30 rounded-lg p-2 sm:p-3">
@@ -1262,13 +1264,13 @@ export default function AdminTarefas() {
 
                 <ResponsiveDialogSection delay={0.35}>
                   <div className="divider-gradient mb-3 sm:mb-4" />
-                  <Label className="mb-2 sm:mb-3 block text-xs sm:text-sm">Enviar Resultado (até {MAX_RESULT_FILES} ficheiros)</Label>
+                  <Label className="mb-2 sm:mb-3 block text-xs sm:text-sm">{t('Enviar Resultado')} (max. {MAX_RESULT_FILES} {t('Ficheiros')})</Label>
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
                     <Button variant="premium" onClick={openResultDialog} disabled={isUploading} className="w-full sm:w-auto">
                       <Upload className="w-4 h-4 mr-2" />
-                      Carregar Resultado
+                      {t("Carregar Resultado")}
                     </Button>
-                    <p className="text-[10px] sm:text-xs text-muted-foreground">O usuário será notificado automaticamente</p>
+                    <p className="text-[10px] sm:text-xs text-muted-foreground">{t("O usuário será notificado automaticamente")}</p>
                   </div>
                 </ResponsiveDialogSection>
               </div>
@@ -1283,7 +1285,7 @@ export default function AdminTarefas() {
           <Button variant="ghost" size="icon" className="absolute top-4 right-4 text-white hover:bg-white/20 z-10" onClick={() => setPreviewImage(null)}>
             <X className="w-6 h-6" />
           </Button>
-          <img src={previewImage} alt="Preview" className="max-w-full max-h-full object-contain rounded-lg" onClick={(e) => e.stopPropagation()} />
+          <img src={previewImage} alt={t("Preview")} className="max-w-full max-h-full object-contain rounded-lg" onClick={(e) => e.stopPropagation()} />
         </div>
       )}
 
@@ -1295,21 +1297,21 @@ export default function AdminTarefas() {
               <div className="icon-container-premium">
                 <Users className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
               </div>
-              Atribuir Tarefa
+              {t("Atribuir Tarefa")}
             </ResponsiveDialogTitle>
           </ResponsiveDialogHeader>
           <ResponsiveDialogBody>
             <ResponsiveDialogSection delay={0.1} className="space-y-4">
               <div className="p-2 sm:p-3 modal-gradient-premium rounded-xl border border-primary/20">
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  Tarefa: <span className="font-medium text-foreground">{taskToAssign?.title}</span>
+                  {t("Tarefa:")} <span className="font-medium text-foreground">{taskToAssign?.title}</span>
                 </p>
               </div>
               <div className="space-y-2">
-                <Label className="text-sm">Selecionar Colaboradores</Label>
+                <Label className="text-sm">{t("Selecionar Colaboradores")}</Label>
                 {collaborators.length === 0 ? (
                   <p className="text-xs sm:text-sm text-muted-foreground py-4 text-center">
-                    Nenhum colaborador disponível.
+                    {t("Nenhum colaborador disponível.")}
                   </p>
                 ) : (
                   <div className="max-h-48 sm:max-h-60 overflow-y-auto space-y-2">
@@ -1352,7 +1354,7 @@ export default function AdminTarefas() {
           </ResponsiveDialogBody>
           <ResponsiveDialogFooter>
             <Button variant="outline" onClick={() => setShowAssignDialog(false)} className="w-full sm:w-auto">
-              Cancelar
+              {t("Cancelar")}
             </Button>
             <Button onClick={handleAssignTask} disabled={selectedCollaborators.length === 0 || isAssigning} className="w-full sm:w-auto">
               {isAssigning && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
@@ -1377,16 +1379,16 @@ export default function AdminTarefas() {
               <div className="icon-container-success">
                 <Upload className="w-4 h-4 sm:w-5 sm:h-5 text-success" />
               </div>
-              Enviar Resultado
+              {t("Enviar Resultado")}
             </ResponsiveDialogTitle>
           </ResponsiveDialogHeader>
           <ResponsiveDialogBody>
             <ResponsiveDialogSection delay={0.1} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="resultDescription" className="text-sm">Descrição do Resultado *</Label>
+                <Label htmlFor="resultDescription" className="text-sm">{t("Descrição do Resultado *")}</Label>
                 <Textarea
                   id="resultDescription"
-                  placeholder="Descreva o trabalho realizado, notas importantes sobre o resultado..."
+                  placeholder={t("Descreva o trabalho realizado, notas importantes sobre o resultado...")}
                   value={resultDescription}
                   onChange={(e) => setResultDescription(e.target.value)}
                   className="min-h-[80px] sm:min-h-[100px] bg-secondary text-sm"
@@ -1397,10 +1399,10 @@ export default function AdminTarefas() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="result-files-input" className="text-sm">Ficheiros</Label>
+                <Label htmlFor="result-files-input" className="text-sm">{t("Ficheiros")}</Label>
                 <FileDropzone
                   id="result-files-input"
-                  label="Selecionar ficheiros de resultado"
+                  label={t("Selecionar ficheiros de resultado")}
                   multiple
                   accept=".mp3,.wav,.aac,.pdf,.jpg,.jpeg,.png"
                   maxSize={20 * 1024 * 1024}
@@ -1410,7 +1412,7 @@ export default function AdminTarefas() {
                 />
 
                 {resultFiles.length > 0 && (
-                  <ul className="space-y-2 mt-2 sm:mt-3" aria-label="Ficheiros selecionados">
+                  <ul className="space-y-2 mt-2 sm:mt-3" aria-label={t("Ficheiros selecionados")}>
                     {resultFiles.map((file, index) => (
                       <li key={index} className="flex items-center justify-between p-2 sm:p-3 bg-secondary/50 rounded-lg border border-border">
                         <span className="text-xs sm:text-sm truncate flex-1">{file.name}</span>
@@ -1436,7 +1438,7 @@ export default function AdminTarefas() {
           </ResponsiveDialogBody>
           <ResponsiveDialogFooter>
             <Button variant="outline" onClick={() => setShowResultDialog(false)} className="w-full sm:w-auto">
-              Cancelar
+              {t("Cancelar")}
             </Button>
             <Button 
               variant="premium" 
