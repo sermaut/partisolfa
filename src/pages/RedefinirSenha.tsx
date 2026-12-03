@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -9,6 +10,7 @@ import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 
 export default function RedefinirSenha() {
+  const { t } = useLanguage();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -100,12 +102,12 @@ export default function RedefinirSenha() {
           <div className="w-16 h-16 rounded-full bg-destructive/20 flex items-center justify-center mx-auto mb-6">
             <Lock className="w-8 h-8 text-destructive" />
           </div>
-          <h1 className="font-display text-2xl font-bold mb-2">Link Inválido ou Expirado</h1>
+          <h1 className="font-display text-2xl font-bold mb-2">{t("Link Inválido ou Expirado")}</h1>
           <p className="text-muted-foreground mb-6">
             O link de recuperação é inválido ou expirou. Por favor, solicite um novo link.
           </p>
           <Link to="/recuperar-senha">
-            <Button variant="premium">Solicitar Novo Link</Button>
+            <Button variant="premium">{t("Solicitar Novo Link")}</Button>
           </Link>
         </motion.div>
       </div>
@@ -146,20 +148,20 @@ export default function RedefinirSenha() {
               </p>
               <Link to="/login">
                 <Button variant="premium" className="w-full">
-                  Ir para Login
+                  {t("Ir para Login")}
                 </Button>
               </Link>
             </motion.div>
           ) : (
             <>
-              <h1 className="font-display text-3xl font-bold mb-2">Redefinir Palavra-passe</h1>
+              <h1 className="font-display text-3xl font-bold mb-2">{t("Redefinir Palavra-passe")}</h1>
               <p className="text-muted-foreground mb-8">
-                Introduza a sua nova palavra-passe abaixo.
+                {t("Introduza a sua nova palavra-passe abaixo.")}
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
-                  <Label htmlFor="password">Nova Palavra-passe</Label>
+                  <Label htmlFor="password">{t("Nova Palavra-passe")}</Label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <Input
@@ -183,7 +185,7 @@ export default function RedefinirSenha() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="confirmPassword">Confirmar Palavra-passe</Label>
+                  <Label htmlFor="confirmPassword">{t("Confirmar Palavra-passe")}</Label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <Input
@@ -243,7 +245,7 @@ export default function RedefinirSenha() {
             Quase <span className="text-gradient-gold">pronto</span>
           </h2>
           <p className="text-muted-foreground max-w-sm mx-auto">
-            Defina uma nova palavra-passe segura para proteger a sua conta.
+            {t("Defina uma nova palavra-passe segura para proteger a sua conta.")}
           </p>
         </motion.div>
 
