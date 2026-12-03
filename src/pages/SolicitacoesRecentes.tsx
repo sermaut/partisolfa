@@ -57,7 +57,7 @@ const serviceLabels: Record<string, string> = {
 
 
 export default function SolicitacoesRecentes() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { user, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -145,7 +145,7 @@ export default function SolicitacoesRecentes() {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('pt-AO', {
+    return new Date(dateString).toLocaleDateString(language === 'fr' ? 'fr-FR' : 'pt-AO', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
@@ -183,7 +183,7 @@ export default function SolicitacoesRecentes() {
                 {t("Solicitações")} <span className="text-gradient-gold">{t("Feitas")}</span>
               </h1>
               <p className="text-muted-foreground mt-1">
-                {tasks.length} solicitaç{tasks.length !== 1 ? 'ões' : 'ão'}
+                {tasks.length} {tasks.length !== 1 ? t('solicitações') : t('solicitação')}
               </p>
             </div>
 
@@ -202,7 +202,7 @@ export default function SolicitacoesRecentes() {
                 {t("Você ainda não tem solicitações. Crie a sua primeira solicitação agora!")}
               </p>
               <Button variant="premium" onClick={() => navigate('/nova-solicitacao')}>
-                Criar Solicitação
+                {t('Criar Solicitação')}
               </Button>
             </div>
           ) : (
@@ -228,12 +228,12 @@ export default function SolicitacoesRecentes() {
                         <div>
                           <h3 className="font-semibold text-foreground">{task.title}</h3>
                           <p className="text-muted-foreground text-sm">
-                            {serviceLabels[task.service_type as keyof typeof serviceLabels]} • {formatDate(task.created_at)}
+                            {t(serviceLabels[task.service_type as keyof typeof serviceLabels] || task.service_type)} • {formatDate(task.created_at)}
                           </p>
-                          {task.voice_count && <p className="mt-1 text-sm text-muted-foreground">{task.voice_count} {task.voice_count === 1 ? 'voz/partição' : 'vozes/partições'}</p>}
+                          {task.voice_count && <p className="mt-1 text-sm text-muted-foreground">{task.voice_count} {task.voice_count === 1 ? t('Vozes ou partições') : t('Vozes ou partições')}</p>}
                           <span className={`inline-flex items-center mt-2 px-3 py-1 rounded-full text-xs font-medium ${status?.class}`}>
                             <StatusIcon className="w-3 h-3 mr-1" />
-                            {status?.label}
+                            {status?.label ? t(status.label) : ''}
                           </span>
                         </div>
                       </div>
@@ -269,7 +269,7 @@ export default function SolicitacoesRecentes() {
                             <AlertDialogHeader>
                               <AlertDialogTitle>{t("Eliminar solicitação?")}</AlertDialogTitle>
                               <AlertDialogDescription>
-                                Esta acção não pode ser revertida. A solicitação "{task.title}" e todos os ficheiros associados serão eliminados permanentemente.
+                                {t('Esta acção não pode ser revertida.')} {t('A solicitação')} "{task.title}" {t('e todos os ficheiros associados serão eliminados permanentemente.')}
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
