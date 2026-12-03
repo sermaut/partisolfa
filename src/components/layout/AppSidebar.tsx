@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Bell,
@@ -52,13 +53,14 @@ const collaboratorItems: NavigationItem[] = [
 ];
 
 export function AppSidebar() {
+  const { t } = useLanguage();
   const { pathname } = useLocation();
   const { isAdmin, isCollaborator } = useAuth();
   const items = isAdmin ? administratorItems : isCollaborator ? collaboratorItems : customerItems;
   const sectionLabel = isAdmin ? 'ADMINISTRAÇÃO' : isCollaborator ? 'COLABORAÇÃO' : 'A MINHA CONTA';
 
   return (
-    <aside className="app-sidebar" aria-label="Navegação principal">
+    <aside className="app-sidebar" aria-label={t("Navegação principal")}>
       <p className="app-sidebar-label">{sectionLabel}</p>
       <nav className="app-sidebar-nav">
         {items.map(({ label, href, icon: Icon }) => {
