@@ -284,7 +284,7 @@ export default function NovaSolicitacao() {
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <h1 className="font-display text-3xl md:text-4xl font-bold mb-2">
-            Nova <span className="text-gradient-gold">Solicitação</span>
+            {t("Nova")} <span className="text-gradient-gold">{t("Solicitação")}</span>
           </h1>
           <p className="text-muted-foreground mb-8">
             {t("Envie os ficheiros e informações para o seu serviço musical.")} 
@@ -317,7 +317,7 @@ export default function NovaSolicitacao() {
                       <p className="text-sm text-muted-foreground">{t(service.desc)}</p>
                       <p className="service-choice-cost text-sm font-semibold mt-2">{t(service.cost)}</p>
                       <p className="text-xs text-muted-foreground mt-1">{t("Prazo máximo: 3 dias")}</p>
-                      <p className="service-choice-hint">{serviceType === service.key ? 'Serviço selecionado' : 'Selecionar este serviço'}</p>
+                      <p className="service-choice-hint">{t(serviceType === service.key ? 'Serviço selecionado' : 'Selecionar este serviço')}</p>
                     </div>
                   </div>
                   {serviceType === service.key && <CheckCircle className="service-choice-selected absolute top-4 right-4 w-5 h-5" />}
