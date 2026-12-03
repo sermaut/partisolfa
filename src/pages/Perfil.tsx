@@ -237,7 +237,7 @@ export default function Perfil() {
           animate={{ opacity: 1, y: 0 }}
         >
           <h1 className="font-display text-3xl font-bold mb-2">
-            Meu <span className="text-gradient-gold">Perfil</span>
+            {t("Meu")} <span className="text-gradient-gold">{t("Perfil")}</span>
           </h1>
           <p className="text-muted-foreground mb-8">
             {t("Gerencie as suas informações pessoais.")}
@@ -401,8 +401,7 @@ export default function Perfil() {
             </div>
 
             <p className="text-xs text-muted-foreground">
-              Quando alguém se regista com o seu link e completa o primeiro depósito, 
-              você recebe automaticamente <span className="text-primary font-semibold">300 Kz (2 créditos)</span> de bónus!
+              {t("Quando alguém se regista com o seu link e completa o primeiro depósito, você recebe automaticamente")} <span className="text-primary font-semibold">{t("300 Kz (2 créditos)")}</span> {t("de bónus!")}
             </p>
           </div>
         </motion.div>
