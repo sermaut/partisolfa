@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -52,6 +53,7 @@ const serviceLabels: Record<string, string> = {
 
 
 export default function Historico() {
+  const { t } = useLanguage();
   const { user, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -132,7 +134,7 @@ export default function Historico() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <h1 className="font-display text-3xl md:text-4xl font-bold mb-2">
-                <span className="text-gradient-gold">Histórico</span> de Solicitações
+                <span className="text-gradient-gold">{t("Histórico")}</span> de Solicitações
               </h1>
               <p className="text-muted-foreground">
                 Acompanhe todas as suas solicitações e descarregue os resultados.
@@ -140,7 +142,7 @@ export default function Historico() {
             </div>
 
             <Button variant="premium" asChild>
-              <Link to="/nova-solicitacao">Nova Solicitação</Link>
+              <Link to="/nova-solicitacao">{t("Nova Solicitação")}</Link>
             </Button>
           </div>
 
@@ -149,19 +151,19 @@ export default function Historico() {
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
                 <Filter className="w-4 h-4 text-muted-foreground" />
-                <span className="text-sm text-muted-foreground">Filtros:</span>
+                <span className="text-sm text-muted-foreground">{t("Filtros:")}</span>
               </div>
               
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="w-[160px] bg-secondary">
-                  <SelectValue placeholder="Estado" />
+                  <SelectValue placeholder={t("Estado")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Todos os estados</SelectItem>
-                  <SelectItem value="pending">Pendente</SelectItem>
-                  <SelectItem value="in_progress">Em Progresso</SelectItem>
-                  <SelectItem value="completed">Concluída</SelectItem>
-                  <SelectItem value="cancelled">Cancelada</SelectItem>
+                  <SelectItem value="all">{t("Todos os estados")}</SelectItem>
+                  <SelectItem value="pending">{t("Pendente")}</SelectItem>
+                  <SelectItem value="in_progress">{t("Em Progresso")}</SelectItem>
+                  <SelectItem value="completed">{t("Concluída")}</SelectItem>
+                  <SelectItem value="cancelled">{t("Cancelada")}</SelectItem>
                 </SelectContent>
               </Select>
 
@@ -170,10 +172,10 @@ export default function Historico() {
                   <SelectValue placeholder="Serviço" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Todos os serviços</SelectItem>
-                  <SelectItem value="arranjo">Arranjo Musical</SelectItem>
-                  <SelectItem value="transcricao">Transcrição Musical</SelectItem>
-                  <SelectItem value="transposicao">Transposição (registo antigo)</SelectItem>
+                  <SelectItem value="all">{t("Todos os serviços")}</SelectItem>
+                  <SelectItem value="arranjo">{t("Arranjo Musical")}</SelectItem>
+                  <SelectItem value="transcricao">{t("Transcrição Musical")}</SelectItem>
+                  <SelectItem value="transposicao">{t("Transposição (registo antigo)")}</SelectItem>
                 </SelectContent>
 
               </Select>
@@ -185,7 +187,7 @@ export default function Historico() {
             <div className="glass-card rounded-xl p-12 text-center">
               <Music className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <h3 className="font-display text-lg font-semibold mb-2">
-                Nenhuma solicitação encontrada
+                {t("Nenhuma solicitação encontrada")}
               </h3>
               <p className="text-muted-foreground mb-4">
                 {tasks.length === 0
@@ -194,7 +196,7 @@ export default function Historico() {
               </p>
               {tasks.length === 0 && (
                 <Button variant="premium" asChild>
-                  <Link to="/nova-solicitacao">Nova Solicitação</Link>
+                  <Link to="/nova-solicitacao">{t("Nova Solicitação")}</Link>
                 </Button>
               )}
             </div>
