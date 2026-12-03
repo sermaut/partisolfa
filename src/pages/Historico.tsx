@@ -134,7 +134,7 @@ export default function Historico() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <h1 className="font-display text-3xl md:text-4xl font-bold mb-2">
-                <span className="text-gradient-gold">{t("Histórico")}</span> de Solicitações
+                <span className="text-gradient-gold">{t("Histórico")}</span> {t("de Solicitações")}
               </h1>
               <p className="text-muted-foreground">
                 Acompanhe todas as suas solicitações e descarregue os resultados.
@@ -169,7 +169,7 @@ export default function Historico() {
 
               <Select value={serviceFilter} onValueChange={setServiceFilter}>
                 <SelectTrigger className="w-[180px] bg-secondary">
-                  <SelectValue placeholder="Serviço" />
+                  <SelectValue placeholder={t("Serviço")} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">{t("Todos os serviços")}</SelectItem>
