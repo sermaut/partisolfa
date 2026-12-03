@@ -172,7 +172,7 @@ export default function AdminDashboard() {
             </div>
             <div>
               <h1 className="font-display text-3xl font-bold">
-                {t("Painel")} <span className="text-gradient-gold">Administrativo</span>
+                {t("Painel")} <span className="text-gradient-gold">{t("Administrativo")}</span>
               </h1>
               <p className="text-muted-foreground">{t("Gerencie solicitações, depósitos e usuários")}</p>
             </div>
