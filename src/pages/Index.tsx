@@ -127,7 +127,7 @@ export default function Index() {
       <section className="bg-white py-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
-            {benefits.map(({ icon: Icon, title, text }) => <div key={title} className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><Icon className="h-5 w-5" /></div><div><h3 className="font-bold text-slate-900">{title}</h3><p className="mt-1 text-sm leading-6 text-slate-600">{text}</p></div></div>)}
+            {benefits.map(({ icon: Icon, title, text }) => <div key={title} className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><Icon className="h-5 w-5" /></div><div><h3 className="font-bold text-slate-900">{t(title)}</h3><p className="mt-1 text-sm leading-6 text-slate-600">{t(text)}</p></div></div>)}
           </div>
         </div>
       </section>
