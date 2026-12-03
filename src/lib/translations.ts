@@ -392,7 +392,7 @@ export const ptFr: Record<string, string> = {
   "Saldo actual:": "Solde actuel :",
   "Concluídas": "Terminées",
   "Fechar menu": "Fermer le menu",
-  "Abrir menu": "Ouvrir le menu"
+  "Abrir menu": "Ouvrir le menu",
 
   "Arranjos profissionais personalizados, com correcção harmónica e melhoria de vozes.": "Des arrangements professionnels personnalisés, avec correction harmonique et amélioration des voix.",
   "Transcrição musical conforme o número de vozes ou partições pretendido.": "Transcription musicale selon le nombre de voix ou de parties souhaité.",
