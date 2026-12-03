@@ -230,7 +230,7 @@ export default function SolicitacoesRecentes() {
                           <p className="text-muted-foreground text-sm">
                             {t(serviceLabels[task.service_type as keyof typeof serviceLabels] || task.service_type)} • {formatDate(task.created_at)}
                           </p>
-                          {task.voice_count && <p className="mt-1 text-sm text-muted-foreground">{task.voice_count} {task.voice_count === 1 ? t('Vozes ou partições') : t('Vozes ou partições')}</p>}
+                          {task.voice_count && <p className="mt-1 text-sm text-muted-foreground">{task.voice_count} {task.voice_count === 1 ? t('voz/partição') : t('vozes/partições')}</p>}
                           <span className={`inline-flex items-center mt-2 px-3 py-1 rounded-full text-xs font-medium ${status?.class}`}>
                             <StatusIcon className="w-3 h-3 mr-1" />
                             {status?.label ? t(status.label) : ''}
