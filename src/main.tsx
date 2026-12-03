@@ -7,7 +7,32 @@ declare const __PARTISOLFA_BUILD_VERSION__: string;
 
 type UpdateServiceWorker = (reloadPage?: boolean) => Promise<void>;
 
-let updateServiceWorker: UpdateServiceWorker | undefined;
+const updateServiceWorker: UpdateServiceWorker = registerSW({
+  immediate: true,
+  onNeedRefresh() {
+    updatePending = true;
+    tryApplyPendingUpdate();
+  },
+  onRegisteredSW(_serviceWorkerUrl, registration) {
+    if (!registration) return;
+
+    serviceWorkerRegistration = registration;
+    void checkForUpdates();
+    window.setInterval(() => {
+      void checkForUpdates();
+    }, 15_000);
+
+    window.addEventListener("online", () => {
+      void checkForUpdates();
+    });
+    document.addEventListener("visibilitychange", () => {
+      void checkForUpdates();
+    });
+  },
+  onRegisterError(error) {
+    console.error("PARTISOLFA service worker registration failed:", error);
+  },
+});
 let serviceWorkerRegistration: ServiceWorkerRegistration | undefined;
 let updatePending = false;
 let updateInProgress = false;
@@ -164,35 +189,6 @@ async function checkForUpdates(): Promise<void> {
   await checkPublishedVersion();
   tryApplyPendingUpdate();
 }
-
-// Register immediately. A waiting version is activated automatically when the
-// page has no focused or modified form controls and no declared update lock.
-updateServiceWorker = registerSW({
-  immediate: true,
-  onNeedRefresh() {
-    updatePending = true;
-    tryApplyPendingUpdate();
-  },
-  onRegisteredSW(_serviceWorkerUrl, registration) {
-    if (!registration) return;
-
-    serviceWorkerRegistration = registration;
-    void checkForUpdates();
-    window.setInterval(() => {
-      void checkForUpdates();
-    }, 15_000);
-
-    window.addEventListener("online", () => {
-      void checkForUpdates();
-    });
-    document.addEventListener("visibilitychange", () => {
-      void checkForUpdates();
-    });
-  },
-  onRegisterError(error) {
-    console.error("PARTISOLFA service worker registration failed:", error);
-  },
-});
 
 // Retry as soon as a user finishes editing, submits a form, or the UI changes.
 const retryUpdateWhenSafe = () => {
