@@ -671,4 +671,6 @@ export const ptFr: Record<string, string> = {
   "e todos os ficheiros associados serão eliminados permanentemente.": "et tous les fichiers associés seront définitivement supprimés.",
   "Documento PDF": "Document PDF",
   "Ficheiro": "Fichier",
+  "voz/partição": "voix/partie",
+  "vozes/partições": "voix/parties",
 };
