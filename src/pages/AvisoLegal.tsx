@@ -57,7 +57,7 @@ const AvisoLegal = () => {
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-4">{t("5. Isenção de Garantias")}</h2>
             <p className="text-muted-foreground leading-relaxed">
-              {t("Os serviços são prestados "tal como estão" e "conforme disponíveis". A PARTISOLFA não garante que os serviços serão ininterruptos, oportunos, seguros ou isentos de erros. A qualidade dos resultados pode variar conforme a qualidade dos materiais originais fornecidos.")}
+              {t(`Os serviços são prestados "tal como estão" e "conforme disponíveis". A PARTISOLFA não garante que os serviços serão ininterruptos, oportunos, seguros ou isentos de erros. A qualidade dos resultados pode variar conforme a qualidade dos materiais originais fornecidos.`)}
             </p>
           </section>
 
