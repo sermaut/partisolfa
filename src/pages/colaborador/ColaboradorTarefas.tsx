@@ -625,7 +625,7 @@ export default function ColaboradorTarefas() {
             <div className="mb-8">
               <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
                 <Clock className="w-5 h-5 text-yellow-500" />
-                Pendentes ({pendingAssignments.length})
+                {t('Pendentes')} ({pendingAssignments.length})
               </h2>
               <div className="grid gap-4">
                 {pendingAssignments.map(renderAssignmentCard)}
@@ -638,7 +638,7 @@ export default function ColaboradorTarefas() {
             <div className="mb-8">
               <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
                 <CheckCircle className="w-5 h-5 text-green-500" />
-                Em Progresso ({acceptedAssignments.length})
+                {t('Em Progresso')} ({acceptedAssignments.length})
               </h2>
               <div className="grid gap-4">
                 {acceptedAssignments.map(renderAssignmentCard)}
@@ -683,7 +683,7 @@ export default function ColaboradorTarefas() {
           <DialogHeader>
             <DialogTitle className="text-xl">{selectedAssignment?.task?.title}</DialogTitle>
             <DialogDescription>
-              Detalhes completos da tarefa atribuída
+              {t("Detalhes completos da tarefa atribuída")}
             </DialogDescription>
           </DialogHeader>
           
@@ -710,7 +710,7 @@ export default function ColaboradorTarefas() {
                   <p className="font-medium">{selectedAssignment?.client?.full_name}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm text-muted-foreground">Vozes/partições</p>
+                  <p className="text-sm text-muted-foreground">{t("Vozes/partições")}</p>
                   <p className="font-medium">{selectedAssignment?.task?.voice_count ?? '—'}</p>
                 </div>
                 <div className="space-y-1">
