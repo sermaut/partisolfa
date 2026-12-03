@@ -167,9 +167,9 @@ export default function Dashboard() {
           <div>
             <p className="dashboard-section-eyebrow">{t("Resumo da conta")}</p>
             <h2 className="dashboard-section-title">{t("Indicadores informativos")}</h2>
-            <p className="dashboard-section-description">Consulte aqui o estado da sua conta e das suas solicitações.</p>
+            <p className="dashboard-section-description">{t("Consulte aqui o estado da sua conta e das suas solicitações.")}</p>
           </div>
-          <span className="dashboard-section-tag">Só para consulta</span>
+          <span className="dashboard-section-tag">{t("Só para consulta")}</span>
         </div>
 
         {/* Stats Cards */}
@@ -276,7 +276,7 @@ export default function Dashboard() {
                   <Gift className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-display font-semibold text-lg text-foreground">Programa de Convites</h3>
+                  <h3 className="font-display font-semibold text-lg text-foreground">{t("Programa de Convites")}</h3>
                   <p className="text-muted-foreground text-sm">
                     {t("Convide amigos e ganhe créditos!")}
                   </p>
@@ -286,21 +286,21 @@ export default function Dashboard() {
                 <div className="text-center">
                   <div className="text-muted-foreground flex items-center gap-1">
                     <Users className="w-4 h-4" />
-                    <span className="text-xs">Convidados</span>
+                    <span className="text-xs">{t("Convidados")}</span>
                   </div>
                   <p className="text-xl font-display font-bold">{referralStats.total}</p>
                 </div>
                 <div className="text-center">
                   <div className="text-muted-foreground flex items-center gap-1">
                     <CheckCircle className="w-4 h-4" />
-                    <span className="text-xs">Com Bónus</span>
+                    <span className="text-xs">{t("Com Bónus")}</span>
                   </div>
                   <p className="text-xl font-display font-bold text-report">{referralStats.awarded}</p>
                 </div>
                 <div className="text-center">
                   <div className="text-muted-foreground flex items-center gap-1">
                     <Wallet className="w-4 h-4" />
-                    <span className="text-xs">Ganhos</span>
+                    <span className="text-xs">{t("Ganhos")}</span>
                   </div>
                   <p className="text-xl font-display font-bold text-report">
                     {referralStats.bonusCredits.toFixed(1)}
@@ -318,7 +318,7 @@ export default function Dashboard() {
             <h2 className="dashboard-section-title">{t("Acessos rápidos")}</h2>
             <p className="dashboard-section-description">{t("Selecione um cartão para abrir a respetiva área.")}</p>
           </div>
-          <span className="dashboard-section-tag dashboard-section-tag--interactive">Toque para abrir <ArrowUpRight className="w-3.5 h-3.5" /></span>
+          <span className="dashboard-section-tag dashboard-section-tag--interactive">{t("Toque para abrir")} <ArrowUpRight className="w-3.5 h-3.5" /></span>
         </div>
 
         {/* Quick Actions */}
