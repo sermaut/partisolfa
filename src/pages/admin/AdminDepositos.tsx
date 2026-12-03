@@ -546,7 +546,7 @@ export default function AdminDepositos() {
               {t("Eliminar Depósito")}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {t("{t('Tem a certeza que deseja eliminar este depósito de')}")} <strong>{deleteDeposit?.amount_kz.toLocaleString()} Kz</strong>?
+              {t("{t('{t('Tem a certeza que deseja eliminar este depósito de')}')}")} <strong>{deleteDeposit?.amount_kz.toLocaleString()} Kz</strong>?
               <br /><br />
               {t("Esta acção irá eliminar permanentemente o registo do depósito e o ficheiro comprovativo.")}
               <br /><br />
