@@ -317,7 +317,7 @@ export function Header() {
                 </button>
               </div>
 
-              <div className="px-5 pt-4"><LanguageSwitcher /></div>
+              <div className="flex justify-center px-5 pt-4"><LanguageSwitcher /></div>
               <nav className="mobile-menu-nav" aria-label={t("Navegação principal", "Navigation principale")}>
                 {!user && (
                   <>
