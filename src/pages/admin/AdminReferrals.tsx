@@ -167,7 +167,7 @@ export default function AdminReferrals() {
             {t("Gestão de")} <span className="text-gradient-gold">{t("Referências")}</span>
           </h1>
           <p className="text-muted-foreground mb-8">
-            Visualize todos os convites e bónus atribuídos no sistema.
+            {t("Visualize todos os convites e bónus atribuídos no sistema.")}
           </p>
 
           {/* Stats Cards */}
