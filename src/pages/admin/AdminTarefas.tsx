@@ -514,7 +514,7 @@ export default function AdminTarefas() {
         await supabase.from('notifications').insert({
           user_id: task.user_id,
           title: 'Estado da solicitação actualizado',
-          message: `A sua solicitação "${task.title}" está agora: ${statusLabel}`,
+          message: `A sua solicitação "${task.title}" está agora: ${t(statusLabel)}`,
         });
       }
 
