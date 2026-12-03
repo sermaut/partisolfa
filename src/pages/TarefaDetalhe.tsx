@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -63,6 +64,7 @@ const serviceLabels: Record<string, string> = {
 
 
 export default function TarefaDetalhe() {
+  const { t } = useLanguage();
   const { id } = useParams<{ id: string }>();
   const { user, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -255,7 +257,7 @@ export default function TarefaDetalhe() {
               className="mb-4"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Voltar ao histórico
+              {t("Voltar ao histórico")}
             </Button>
 
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
@@ -303,8 +305,8 @@ export default function TarefaDetalhe() {
                   <Download className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="font-display text-lg font-semibold text-foreground">Resultado Disponível</h2>
-                  <p className="mt-0.5 text-sm text-muted-foreground">Os ficheiros do seu resultado estão prontos para descarregar.</p>
+                  <h2 className="font-display text-lg font-semibold text-foreground">{t("Resultado Disponível")}</h2>
+                  <p className="mt-0.5 text-sm text-muted-foreground">{t("Os ficheiros do seu resultado estão prontos para descarregar.")}</p>
                 </div>
               </div>
               <div className="space-y-3">
@@ -336,7 +338,7 @@ export default function TarefaDetalhe() {
                       ) : (
                         <>
                           <Download className="w-4 h-4 mr-2" />
-                          Descarregar
+                          {t("Descarregar")}
                         </>
                       )}
                     </Button>
@@ -349,7 +351,7 @@ export default function TarefaDetalhe() {
           {/* Collapsible sections - other details */}
           <details className="surface-blue mb-4 overflow-hidden rounded-xl border group" open={resultFiles.length === 0}>
             <summary className="flex cursor-pointer items-center justify-between gap-3 p-5 font-display text-lg font-semibold text-foreground">
-              Detalhes da Solicitação
+              {t("Detalhes da Solicitação")}
               <span className="text-sm text-muted-foreground transition-transform group-open:rotate-180">▼</span>
             </summary>
             <div className="px-5 pb-5 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -361,7 +363,7 @@ export default function TarefaDetalhe() {
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1 text-sm text-muted-foreground">
-                  <Clock className="w-4 h-4" /> Última Actualização
+                  <Clock className="w-4 h-4" /> {t("Última Actualização")}
                 </div>
                 <p className="text-sm">{formatDate(task.updated_at)}</p>
               </div>
@@ -374,7 +376,7 @@ export default function TarefaDetalhe() {
                 <p className="text-sm font-medium">{task.voice_count ?? '—'}</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground mb-1">Créditos utilizados</p>
+                <p className="text-sm text-muted-foreground mb-1">{t("Créditos utilizados")}</p>
                 <p className="text-sm font-medium">{task.credits_used}</p>
               </div>
             </div>
@@ -383,7 +385,7 @@ export default function TarefaDetalhe() {
           {task.description && (
             <details className="surface-cyan mb-4 overflow-hidden rounded-xl border group">
               <summary className="flex cursor-pointer items-center justify-between gap-3 p-5 font-display text-lg font-semibold text-foreground">
-                Descrição
+                {t("Descrição")}
                 <span className="text-sm text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
               </summary>
               <p className="px-5 pb-5 text-muted-foreground whitespace-pre-wrap">{task.description}</p>
@@ -393,7 +395,7 @@ export default function TarefaDetalhe() {
           {task.recommendations && (
             <details className="surface-violet mb-4 overflow-hidden rounded-xl border group">
               <summary className="flex cursor-pointer items-center justify-between gap-3 p-5 font-display text-lg font-semibold text-foreground">
-                Recomendações
+                {t("Recomendações")}
                 <span className="text-sm text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
               </summary>
               <p className="px-5 pb-5 text-muted-foreground whitespace-pre-wrap">{task.recommendations}</p>
