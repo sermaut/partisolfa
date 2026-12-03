@@ -172,7 +172,7 @@ export default function ColaboradorLevantamento() {
                 {t("Solicitar Levantamento")}
               </h1>
               <p className="text-muted-foreground mt-1">
-                Levantar saldo da tua conta
+                {t("Levantar saldo da tua conta")}
               </p>
             </div>
           </div>
@@ -201,14 +201,14 @@ export default function ColaboradorLevantamento() {
               <Alert>
                 <AlertCircle className="w-4 h-4" />
                 <AlertDescription>
-                  Já tens um pedido de levantamento pendente. Aguarda a aprovação antes de fazer um novo pedido.
+                  {t("Já tens um pedido de levantamento pendente. Aguarda a aprovação antes de fazer um novo pedido.")}
                 </AlertDescription>
               </Alert>
             ) : balanceKz < MIN_WITHDRAWAL ? (
               <Alert>
                 <AlertCircle className="w-4 h-4" />
                 <AlertDescription>
-                  Saldo insuficiente. O valor mínimo de levantamento é de {MIN_WITHDRAWAL.toLocaleString()} Kz.
+                  {t("Saldo insuficiente. O valor mínimo de levantamento é de")} {MIN_WITHDRAWAL.toLocaleString()} Kz.
                 </AlertDescription>
               </Alert>
             ) : (
@@ -227,7 +227,7 @@ export default function ColaboradorLevantamento() {
                     required
                   />
                   <p className="text-sm text-muted-foreground">
-                    Mínimo: {MIN_WITHDRAWAL.toLocaleString()} Kz • Máximo: {MAX_WITHDRAWAL.toLocaleString()} Kz por levantamento
+                    {t("Mínimo:")} {MIN_WITHDRAWAL.toLocaleString()} Kz • Máximo: {MAX_WITHDRAWAL.toLocaleString()} Kz por levantamento
                   </p>
                 </div>
                 
@@ -247,7 +247,7 @@ export default function ColaboradorLevantamento() {
               <div className="text-center py-8 bg-card rounded-xl border border-border">
                 <ArrowDownCircle className="w-10 h-10 mx-auto text-muted-foreground mb-3" />
                 <p className="text-muted-foreground">
-                  Nenhum levantamento solicitado.
+                  {t("Nenhum levantamento solicitado.")}
                 </p>
               </div>
             ) : (
