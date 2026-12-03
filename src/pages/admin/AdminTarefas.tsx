@@ -812,8 +812,8 @@ export default function AdminTarefas() {
                     <SelectItem value="arranjo">{t("Arranjo Musical")}</SelectItem>
                     <SelectItem value="transcricao">{t("Transcrição Musical")}</SelectItem>
                     <SelectItem value="transposicao">{t("Transposição (registo antigo)")}</SelectItem>
-                    <SelectItem value="aperfeicoamento">Aperfeiçoamento (legado)</SelectItem>
-                    <SelectItem value="acc">Criação de ACCs (legado)</SelectItem>
+                    <SelectItem value="aperfeicoamento">{t("Aperfeiçoamento (legado)")}</SelectItem>
+                    <SelectItem value="acc">{t("Criação de ACCs (legado)")}</SelectItem>
                   </SelectContent>
 
                 </Select>
@@ -851,7 +851,7 @@ export default function AdminTarefas() {
               </div>
               {totalPages > 1 && (
                 <div className="text-sm text-muted-foreground">
-                  Página {currentPage} de {totalPages}
+                  {t("Página")} {currentPage} {t("de")} {totalPages}
                 </div>
               )}
             </div>
@@ -1109,7 +1109,7 @@ export default function AdminTarefas() {
                       <p className="font-medium text-xs sm:text-sm">{formatDate(selectedTask.created_at)}</p>
                     </div>
                     <div className="stat-card">
-                      <p className="text-[10px] sm:text-xs text-muted-foreground">Vozes/partições</p>
+                      <p className="text-[10px] sm:text-xs text-muted-foreground">{t("Vozes/partições")}</p>
                       <p className="font-medium text-xs sm:text-sm">{selectedTask.voice_count ?? '—'}</p>
                     </div>
                     <div className="stat-card">
@@ -1264,7 +1264,7 @@ export default function AdminTarefas() {
 
                 <ResponsiveDialogSection delay={0.35}>
                   <div className="divider-gradient mb-3 sm:mb-4" />
-                  <Label className="mb-2 sm:mb-3 block text-xs sm:text-sm">Enviar Resultado (até {MAX_RESULT_FILES} ficheiros)</Label>
+                  <Label className="mb-2 sm:mb-3 block text-xs sm:text-sm">{t('Enviar Resultado')} (max. {MAX_RESULT_FILES} {t('Ficheiros')})</Label>
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
                     <Button variant="premium" onClick={openResultDialog} disabled={isUploading} className="w-full sm:w-auto">
                       <Upload className="w-4 h-4 mr-2" />
