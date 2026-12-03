@@ -5,12 +5,17 @@ on:
     branches: [main]
   push:
     branches:
+      - main
       - feat/corporate-blue-visual-2026-11-22
       - work/partisolfa-continuation-2026-11-24
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: partisolfa-validation-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
