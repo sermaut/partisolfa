@@ -234,7 +234,7 @@ export const ptFr: Record<string, string> = {
   "Oops! Page not found": "Oups ! Page introuvable",
   "Return to Home": "Retour à l’accueil",
   "Pré-visualizar": "Aperçu",
-  "Todos os direitos reservados.": "Tous droits réservés.",,
+  "Todos os direitos reservados.": "Tous droits réservés.",
 
   "Minha Conta": "Mon compte",
   "créditos": "crédits",
