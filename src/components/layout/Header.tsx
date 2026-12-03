@@ -123,21 +123,21 @@ export function Header() {
                 to="/"
                 className="text-base text-sidebar-foreground/85 hover:text-sidebar-primary transition-colors py-2"
               >
-                Início
+                {t("Início")}
               </Link>
             )}
             <Link
               to="/servicos"
               className="text-base text-sidebar-foreground/85 hover:text-sidebar-primary transition-colors py-2"
             >
-              Nossos Serviços
+              {t("Nossos Serviços")}
             </Link>
             {!user && (
               <Link
                 to="/termos-uso"
                 className="text-base text-sidebar-foreground/85 hover:text-sidebar-primary transition-colors py-2"
               >
-                Termos
+                {t("Termos")}
               </Link>
             )}
           </nav>
@@ -170,7 +170,7 @@ export function Header() {
                     <p className="font-semibold text-base">{profile?.full_name}</p>
                     <p className="text-sm text-muted-foreground">{profile?.email}</p>
                     <p className="text-base text-primary font-bold mt-2">
-                      {profile?.credits?.toFixed(1)} créditos
+                      {profile?.credits?.toFixed(1)} {t("créditos")}
                     </p>
                   </div>
                   <DropdownMenuSeparator className="bg-border" />
@@ -178,21 +178,21 @@ export function Header() {
                   <DropdownMenuItem asChild>
                     <Link to="/dashboard" className="cursor-pointer py-3 text-base">
                       <LayoutDashboard className="w-5 h-5 mr-3" />
-                      Painel
+                      {t("Painel")}
                     </Link>
                   </DropdownMenuItem>
                   
                   <DropdownMenuItem asChild>
                     <Link to="/servicos" className="cursor-pointer py-3 text-base">
                       <FileText className="w-5 h-5 mr-3" />
-                      Nossos Serviços
+                      {t("Nossos Serviços")}
                     </Link>
                   </DropdownMenuItem>
 
                   <DropdownMenuItem asChild>
                     <Link to="/nova-solicitacao" className="cursor-pointer py-3 text-base">
                       <PlusCircle className="w-5 h-5 mr-3" />
-                      Nova Solicitação
+                      {t("Nova Solicitação")}
                     </Link>
                   </DropdownMenuItem>
 
@@ -212,21 +212,21 @@ export function Header() {
                   <DropdownMenuItem asChild>
                     <Link to="/solicitacoes" className="cursor-pointer py-3 text-base">
                       <History className="w-5 h-5 mr-3" />
-                      Solicitações Feitas
+                      {t("Solicitações Feitas")}
                     </Link>
                   </DropdownMenuItem>
                   
                   <DropdownMenuItem asChild>
                     <Link to="/deposito" className="cursor-pointer py-3 text-base">
                       <CreditCard className="w-5 h-5 mr-3" />
-                      Depositar Créditos
+                      {t("Depositar Créditos")}
                     </Link>
                   </DropdownMenuItem>
                   
                   <DropdownMenuItem asChild>
                     <Link to="/perfil" className="cursor-pointer py-3 text-base">
                       <User className="w-5 h-5 mr-3" />
-                      Meu Perfil
+                      {t("Meu Perfil")}
                     </Link>
                   </DropdownMenuItem>
                   
@@ -236,7 +236,7 @@ export function Header() {
                       <DropdownMenuItem asChild>
                         <Link to="/admin" className="cursor-pointer py-3 text-base">
                           <Settings className="w-5 h-5 mr-3" />
-                          Administração
+                          {t("Administração")}
                         </Link>
                       </DropdownMenuItem>
                     </>
@@ -248,7 +248,7 @@ export function Header() {
                       <DropdownMenuItem asChild>
                         <Link to="/colaborador" className="cursor-pointer py-3 text-base">
                           <Users className="w-5 h-5 mr-3" />
-                          Painel Colaborador
+                          {t("Painel Colaborador")}
                         </Link>
                       </DropdownMenuItem>
                     </>
@@ -260,7 +260,7 @@ export function Header() {
                     className="cursor-pointer text-destructive focus:text-destructive py-3 text-base"
                   >
                     <LogOut className="w-5 h-5 mr-3" />
-                    Sair
+                    {t("Sair")}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -310,7 +310,7 @@ export function Header() {
                 <button
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
-                  aria-label="Fechar menu"
+                  aria-label={t("Fechar menu")}
                   className="mobile-menu-close"
                 >
                   <X className="w-6 h-6" />
@@ -322,13 +322,13 @@ export function Header() {
                 {!user && (
                   <>
                     <Link to="/" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/')}>
-                      <LayoutDashboard className="w-5 h-5" /> <span>Início</span>
+                      <LayoutDashboard className="w-5 h-5" /> <span>{t("Início")}</span>
                     </Link>
                     <Link to="/servicos" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/servicos')}>
-                      <FileText className="w-5 h-5" /> <span>Nossos Serviços</span>
+                      <FileText className="w-5 h-5" /> <span>{t("Nossos Serviços")}</span>
                     </Link>
                     <Link to="/termos-uso" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/termos-uso')}>
-                      <FileText className="w-5 h-5" /> <span>Termos</span>
+                      <FileText className="w-5 h-5" /> <span>{t("Termos")}</span>
                     </Link>
                   </>
                 )}
@@ -344,40 +344,40 @@ export function Header() {
                       </Avatar>
                       <div className="min-w-0">
                         <p className="font-bold truncate">{profile?.full_name || 'Minha Conta'}</p>
-                        <p className="text-sm font-semibold text-amber-300">{profile?.credits?.toFixed(1)} créditos</p>
+                        <p className="text-sm font-semibold text-amber-300">{profile?.credits?.toFixed(1)} {t("créditos")}</p>
                       </div>
                     </div>
 
                     <Link to="/dashboard" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/dashboard')}>
-                      <LayoutDashboard className="w-5 h-5" /><span>Painel</span>
+                      <LayoutDashboard className="w-5 h-5" /><span>{t("Painel")}</span>
                     </Link>
                     <Link to="/servicos" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/servicos')}>
-                      <FileText className="w-5 h-5" /><span>Nossos Serviços</span>
+                      <FileText className="w-5 h-5" /><span>{t("Nossos Serviços")}</span>
                     </Link>
                     <Link to="/nova-solicitacao" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/nova-solicitacao')}>
-                      <PlusCircle className="w-5 h-5" /><span>Nova Solicitação</span>
+                      <PlusCircle className="w-5 h-5" /><span>{t("Nova Solicitação")}</span>
                     </Link>
                     <Link to="/notificacoes" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/notificacoes')}>
-                      <Bell className="w-5 h-5" /><span>Notificações</span>
+                      <Bell className="w-5 h-5" /><span>{t("Notificações")}</span>
                       {unreadCount > 0 && <Badge variant="destructive" className="ml-auto">{unreadCount > 9 ? '9+' : unreadCount}</Badge>}
                     </Link>
                     <Link to="/solicitacoes" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/solicitacoes')}>
-                      <History className="w-5 h-5" /><span>Solicitações Feitas</span>
+                      <History className="w-5 h-5" /><span>{t("Solicitações Feitas")}</span>
                     </Link>
                     <Link to="/deposito" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/deposito')}>
-                      <CreditCard className="w-5 h-5" /><span>Depositar Créditos</span>
+                      <CreditCard className="w-5 h-5" /><span>{t("Depositar Créditos")}</span>
                     </Link>
                     <Link to="/perfil" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/perfil')}>
-                      <User className="w-5 h-5" /><span>Meu Perfil</span>
+                      <User className="w-5 h-5" /><span>{t("Meu Perfil")}</span>
                     </Link>
                     {isAdmin && (
                       <Link to="/admin" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/admin')}>
-                        <Settings className="w-5 h-5" /><span>Administração</span>
+                        <Settings className="w-5 h-5" /><span>{t("Administração")}</span>
                       </Link>
                     )}
                     {isCollaborator && (
                       <Link to="/colaborador" onClick={() => setIsMenuOpen(false)} className={mobileLinkClass('/colaborador')}>
-                        <Users className="w-5 h-5" /><span>Painel Colaborador</span>
+                        <Users className="w-5 h-5" /><span>{t("Painel Colaborador")}</span>
                       </Link>
                     )}
                     <button
@@ -385,7 +385,7 @@ export function Header() {
                       onClick={() => { void handleSignOut(); setIsMenuOpen(false); }}
                       className="mobile-menu-item mobile-menu-logout"
                     >
-                      <LogOut className="w-5 h-5" /><span>Sair</span>
+                      <LogOut className="w-5 h-5" /><span>{t("Sair")}</span>
                     </button>
                   </>
                 )}
@@ -393,10 +393,10 @@ export function Header() {
                 {!user && (
                   <div className="grid grid-cols-1 gap-3 pt-4">
                     <Button variant="outline" size="lg" asChild className="w-full border-2">
-                      <Link to="/login" onClick={() => setIsMenuOpen(false)}>Entrar</Link>
+                      <Link to="/login" onClick={() => setIsMenuOpen(false)}>{t("Entrar")}</Link>
                     </Button>
                     <Button variant="premium" size="lg" asChild className="w-full">
-                      <Link to="/registar" onClick={() => setIsMenuOpen(false)}>Criar Conta</Link>
+                      <Link to="/registar" onClick={() => setIsMenuOpen(false)}>{t("Criar Conta")}</Link>
                     </Button>
                   </div>
                 )}
