@@ -48,7 +48,7 @@ export default function Index() {
               <Sparkles className="h-4 w-4" /> {t("SERVIÇOS MUSICAIS PROFISSIONAIS")}
             </span>
             <h1 className="mb-6 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-              {t("Damos forma à sua")} <span className="text-[#ffc629]">música.</span>
+              {t("Damos forma à sua")} <span className="text-[#ffc629]">{t("música.")}</span>
             </h1>
             <p className="mb-9 max-w-xl text-base leading-7 text-blue-100/80 sm:text-lg">
               {t("Arranjos e transcrições musicais com atenção ao detalhe. Envie a sua partitura ou áudio e acompanhe cada solicitação na sua conta PARTISOLFA.")}
@@ -101,7 +101,7 @@ export default function Index() {
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <span className="text-xs font-bold uppercase tracking-[.22em] text-blue-700">{t("O que fazemos")}</span>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{t("Os nossos")} <span className="text-blue-700">serviços</span></h2>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{t("Os nossos")} <span className="text-blue-700">{t("serviços")}</span></h2>
             <p className="mt-4 text-slate-600">{t("Escolha a solução musical adequada ao seu projecto e conheça as condições antes de solicitar.")}</p>
           </div>
           <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
@@ -135,7 +135,7 @@ export default function Index() {
       <section className="bg-[#071d35] py-16 text-center text-white md:py-20">
         <div className="container mx-auto max-w-3xl px-4">
           <h2 className="text-3xl font-extrabold sm:text-4xl">{t("O próximo passo da sua música começa aqui.")}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-blue-100/75">Crie a sua conta e receba 1,5 créditos de bónus para experimentar os nossos serviços.</p>
+          <p className="mx-auto mt-4 max-w-xl text-blue-100/75">{t("Crie a sua conta e receba 1,5 créditos de bónus para experimentar os nossos serviços.")}</p>
           {!user && <Button asChild size="lg" className="mt-8 bg-[#ffc629] font-bold text-[#17243a] hover:bg-[#ffd65b]"><Link to="/registar">{t("Criar conta gratuita")} <ArrowRight className="h-4 w-4" /></Link></Button>}
         </div>
       </section>
