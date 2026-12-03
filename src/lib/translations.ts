@@ -663,4 +663,12 @@ export const ptFr: Record<string, string> = {
   "A sua solicitação está a ser processada.": "Votre demande est en cours de traitement.",
   "O resultado está disponível para download.": "Le résultat est disponible au téléchargement.",
   "Esta solicitação foi cancelada.": "Cette demande a été annulée.",
+  "Transposição Musical (registo antigo)": "Transposition musicale (ancien enregistrement)",
+  "Não lida": "Non lue",
+  "não lida": "non lue",
+  "não lidas": "non lues",
+  "A solicitação": "La demande",
+  "e todos os ficheiros associados serão eliminados permanentemente.": "et tous les fichiers associés seront définitivement supprimés.",
+  "Documento PDF": "Document PDF",
+  "Ficheiro": "Fichier",
 };
