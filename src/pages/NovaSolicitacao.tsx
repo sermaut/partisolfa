@@ -358,7 +358,7 @@ export default function NovaSolicitacao() {
                 <div>
                   <p className="font-medium text-warning">{t("Saldo insuficiente")}</p>
                   <p className="text-sm text-muted-foreground">
-                    Precisa de {serviceCost} créditos.{' '}
+                    {t("Precisa de")} {serviceCost} créditos.{' '}
                     <Button variant="link" className="p-0 h-auto text-primary" onClick={() => navigate('/deposito')}>
                       {t("Depositar créditos")}
                     </Button>
@@ -474,7 +474,7 @@ export default function NovaSolicitacao() {
 
               <ResponsiveDialogSection delay={0.4}>
                 <div className="space-y-3">
-                  <Label htmlFor="task-files-input">Ficheiros * (máx. {MAX_FILES})</Label>
+                  <Label htmlFor="task-files-input">{t('Ficheiros')} * (max. {MAX_FILES})</Label>
                   <FileDropzone
                     id="task-files-input"
                     label={t("Selecionar ficheiros")}
