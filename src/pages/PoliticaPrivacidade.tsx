@@ -21,9 +21,7 @@ const PoliticaPrivacidade = () => {
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-4">{t("1. Introdução")}</h2>
             <p className="text-muted-foreground leading-relaxed">
-              A PARTISOLFA está comprometida com a protecção da privacidade dos seus utilizadores. Esta Política 
-              de Privacidade explica como recolhemos, utilizamos, armazenamos e protegemos as suas informações 
-              pessoais.
+              {t("A PARTISOLFA está comprometida com a protecção da privacidade dos seus utilizadores. Esta Política de Privacidade explica como recolhemos, utilizamos, armazenamos e protegemos as suas informações pessoais.")}
             </p>
           </section>
 
@@ -33,10 +31,10 @@ const PoliticaPrivacidade = () => {
               {t("Recolhemos os seguintes tipos de informação:")}
             </p>
             <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
-              <li><strong>Dados de registo:</strong> nome completo, endereço de email, palavra-passe encriptada</li>
-              <li><strong>Dados de transacção:</strong> histórico de depósitos, créditos utilizados</li>
-              <li><strong>{t("Ficheiros submetidos:")}</strong> áudios, imagens e documentos enviados para processamento</li>
-              <li><strong>Dados de utilização:</strong> registos de acesso, páginas visitadas, interacções na plataforma</li>
+              <li><strong>{t("Dados de registo:")}</strong> {t("nome completo, endereço de email, palavra-passe encriptada")}</li>
+              <li><strong>{t("Dados de transacção:")}</strong> {t("histórico de depósitos, créditos utilizados")}</li>
+              <li><strong>{t("Ficheiros submetidos:")}</strong> {t("áudios, imagens e documentos enviados para processamento")}</li>
+              <li><strong>{t("Dados de utilização:")}</strong> {t("registos de acesso, páginas visitadas, interacções na plataforma")}</li>
             </ul>
           </section>
 
@@ -57,30 +55,26 @@ const PoliticaPrivacidade = () => {
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-4">{t("4. Armazenamento e Segurança")}</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Os seus dados são armazenados em servidores seguros com encriptação de ponta-a-ponta. Implementamos 
-              medidas técnicas e organizacionais apropriadas para proteger os seus dados contra acesso não 
-              autorizado, alteração, divulgação ou destruição.
+              {t("Os seus dados são armazenados em servidores seguros com encriptação de ponta-a-ponta. Implementamos medidas técnicas e organizacionais apropriadas para proteger os seus dados contra acesso não autorizado, alteração, divulgação ou destruição.")}
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-4">{t("5. Partilha de Dados")}</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Não vendemos, alugamos ou partilhamos os seus dados pessoais com terceiros, excepto:
+              {t("Não vendemos, alugamos ou partilhamos os seus dados pessoais com terceiros, excepto:")}
             </p>
             <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
               <li>{t("Quando necessário para prestar os serviços (processadores de pagamento)")}</li>
               <li>{t("Quando exigido por lei ou ordem judicial")}</li>
-              <li>Com o seu consentimento expresso</li>
+              <li>{t("Com o seu consentimento expresso")}</li>
             </ul>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-4">{t("6. Retenção de Dados")}</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Mantemos os seus dados pessoais apenas pelo tempo necessário para cumprir as finalidades para as 
-              quais foram recolhidos. Os ficheiros submetidos são mantidos durante 90 dias após a conclusão do 
-              serviço, podendo ser eliminados a pedido do utilizador.
+              {t("Mantemos os seus dados pessoais apenas pelo tempo necessário para cumprir as finalidades para as quais foram recolhidos. Os ficheiros submetidos são mantidos durante 90 dias após a conclusão do serviço, podendo ser eliminados a pedido do utilizador.")}
             </p>
           </section>
 
@@ -101,23 +95,21 @@ const PoliticaPrivacidade = () => {
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-4">{t("8. Cookies")}</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Utilizamos cookies estritamente necessários para o funcionamento da plataforma, como manter a sua 
-              sessão activa. Não utilizamos cookies de rastreamento ou publicidade.
+              {t("Utilizamos cookies estritamente necessários para o funcionamento da plataforma, como manter a sua sessão activa. Não utilizamos cookies de rastreamento ou publicidade.")}
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-4">{t("9. Alterações à Política")}</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Esta política pode ser actualizada periodicamente. As alterações serão publicadas nesta página 
-              com a data de actualização.
+              {t("Esta política pode ser actualizada periodicamente. As alterações serão publicadas nesta página com a data de actualização.")}
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-4">{t("10. Contacto")}</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Para exercer os seus direitos ou esclarecer dúvidas sobre privacidade, contacte-nos através do email: 
+              {t("Para exercer os seus direitos ou esclarecer dúvidas sobre privacidade, contacte-nos através do email:")} 
               <a href="mailto:privacidade@partisolfa.com" className="text-primary hover:underline ml-1">
                 privacidade@partisolfa.com
               </a>
