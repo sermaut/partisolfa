@@ -64,7 +64,7 @@ const serviceLabels: Record<string, string> = {
 
 
 export default function TarefaDetalhe() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { id } = useParams<{ id: string }>();
   const { user, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -196,7 +196,7 @@ export default function TarefaDetalhe() {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('pt-AO', {
+    return new Date(dateString).toLocaleDateString(language === 'fr' ? 'fr-FR' : 'pt-AO', {
       day: '2-digit',
       month: 'long',
       year: 'numeric',
@@ -274,14 +274,14 @@ export default function TarefaDetalhe() {
                     {limitTitleWords(task.title)}
                   </h1>
                   <p className="text-muted-foreground">
-                    {serviceLabels[task.service_type as keyof typeof serviceLabels]}
+                    {t(serviceLabels[task.service_type as keyof typeof serviceLabels] || task.service_type)}
                   </p>
                 </div>
               </div>
 
               <span className={`self-start md:self-auto flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium ${status.class} flex items-center gap-2`}>
                 <StatusIcon className="w-4 h-4" />
-                {status.label}
+                {t(status.label)}
               </span>
             </div>
 
@@ -293,7 +293,7 @@ export default function TarefaDetalhe() {
               <div className="mt-0.5 rounded-lg bg-card/70 p-2 text-primary">
                 <StatusIcon className="h-5 w-5" />
               </div>
-              <p className="min-w-0 flex-1 pt-1 leading-relaxed text-foreground">{status.description}</p>
+              <p className="min-w-0 flex-1 pt-1 leading-relaxed text-foreground">{t(status.description)}</p>
             </div>
           </div>
 
@@ -322,7 +322,7 @@ export default function TarefaDetalhe() {
                       <div className="min-w-0 flex-1">
                         <p className="break-words font-semibold text-foreground" title={file.file_name}>{file.file_name}</p>
                         <p className="mt-1 text-xs text-muted-foreground">
-                          {formatFileSize(file.file_size)} · {getFileTypeLabel(file.file_type)}
+                          {formatFileSize(file.file_size)} · {t(getFileTypeLabel(file.file_type))}
                         </p>
                       </div>
                     </div>
@@ -357,7 +357,7 @@ export default function TarefaDetalhe() {
             <div className="px-5 pb-5 grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-1 text-sm text-muted-foreground">
-                  <Calendar className="w-4 h-4" /> Data de Criação
+                  <Calendar className="w-4 h-4" /> {t('Data de Criação')}
                 </div>
                 <p className="text-sm">{formatDate(task.created_at)}</p>
               </div>
@@ -369,10 +369,10 @@ export default function TarefaDetalhe() {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground mb-1">{t("Prazo máximo")}</p>
-                <p className="text-sm font-medium">Até 3 dias após a criação</p>
+                <p className="text-sm font-medium">{t('Até 3 dias após a criação')}</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground mb-1">Vozes ou partições</p>
+                <p className="text-sm text-muted-foreground mb-1">{t('Vozes ou partições')}</p>
                 <p className="text-sm font-medium">{task.voice_count ?? '—'}</p>
               </div>
               <div>
@@ -408,7 +408,7 @@ export default function TarefaDetalhe() {
           {uploadedFiles.length > 0 && (
             <details className="surface-green mb-4 overflow-hidden rounded-xl border group">
               <summary className="flex cursor-pointer items-center justify-between gap-3 p-5 font-display text-lg font-semibold text-foreground">
-                Ficheiros Enviados ({uploadedFiles.length})
+                {t('Ficheiros Enviados')} ({uploadedFiles.length})
                 <span className="text-sm text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
               </summary>
               <div className="px-5 pb-5 space-y-3">
