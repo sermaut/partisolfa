@@ -267,7 +267,7 @@ export default function SolicitacoesRecentes() {
                           </AlertDialogTrigger>
                           <AlertDialogContent className="bg-card">
                             <AlertDialogHeader>
-                              <AlertDialogTitle>Eliminar solicitação?</AlertDialogTitle>
+                              <AlertDialogTitle>{t("Eliminar solicitação?")}</AlertDialogTitle>
                               <AlertDialogDescription>
                                 Esta acção não pode ser revertida. A solicitação "{task.title}" e todos os ficheiros associados serão eliminados permanentemente.
                               </AlertDialogDescription>
