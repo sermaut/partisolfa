@@ -62,7 +62,7 @@ export default function NovaSolicitacao() {
   
 
   const [serviceType, setServiceType] = useState<'arranjo' | 'transcricao' | null>(null);
-  const [voiceCount, setVoiceCount] = useState(1);
+  const [voiceCount, setVoiceCount] = useState('4');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [recommendations, setRecommendations] = useState('');
@@ -73,7 +73,10 @@ export default function NovaSolicitacao() {
   const [showFormModal, setShowFormModal] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<FileProgress[]>([]);
 
-  const { credits: serviceCost, kz: serviceKz } = calculateTaskPrice(serviceType, voiceCount);
+  const normalizedVoiceCount = voiceCount.trim() === ''
+    ? 4
+    : Math.max(1, Math.floor(Number(voiceCount) || 4));
+  const { credits: serviceCost, kz: serviceKz } = calculateTaskPrice(serviceType, normalizedVoiceCount);
   const hasEnoughCredits = (profile?.credits || 0) >= serviceCost && serviceCost > 0;
 
   // Allowed file types per service
@@ -179,7 +182,7 @@ export default function NovaSolicitacao() {
           description,
           recommendations,
           service_type: serviceType,
-          voice_count: voiceCount,
+          voice_count: normalizedVoiceCount,
           credits_used: serviceCost,
           result_format: resultFormat,
           result_comment: resultComment || null,
@@ -331,8 +334,8 @@ export default function NovaSolicitacao() {
             <div className="glass-card mb-6 rounded-xl border border-primary/30 p-4">
               <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_10rem] sm:items-end">
                 <div>
-                  <Label htmlFor="voice-count">{t("Número de vozes ou partições *")}</Label>
-                  <p className="mt-1 text-sm text-muted-foreground">{t("Selecione quantas vozes ou partições pretende receber.")}</p>
+                  <Label htmlFor="voice-count">{t("Número de vozes ou partições")}</Label>
+                  <p className="mt-1 text-sm text-muted-foreground">{t("Padrão: 4 vozes. Se deixar vazio, serão consideradas 4 vozes.", "Par défaut : 4 voix. Si le champ reste vide, 4 voix seront prises en compte.")}</p>
                 </div>
                 <Input
                   id="voice-count"
@@ -340,7 +343,7 @@ export default function NovaSolicitacao() {
                   min={1}
                   step={1}
                   value={voiceCount}
-                  onChange={(event) => setVoiceCount(Math.max(1, Math.floor(Number(event.target.value) || 1)))}
+                  onChange={(event) => setVoiceCount(event.target.value)}
                   className="bg-secondary border-border"
                   aria-describedby="voice-count-total"
                 />
