@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -76,6 +77,7 @@ const paymentMethodLabels: Record<string, string> = {
 };
 
 export default function AdminDepositos() {
+  const { t } = useLanguage();
   const { user, isAdmin, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -303,23 +305,23 @@ export default function AdminDepositos() {
             className="mb-4"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Voltar ao painel
+            {t("Voltar ao painel")}
           </Button>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <h1 className="font-display text-3xl font-bold">
-              Gerir <span className="text-gradient-gold">Depósitos</span>
+              {t("Gerir")} <span className="text-gradient-gold">{t("Depósitos")}</span>
             </h1>
 
             <Select value={statusFilter} onValueChange={setStatusFilter}>
               <SelectTrigger className="w-full bg-secondary sm:w-[180px]">
-                <SelectValue placeholder="Filtrar por estado" />
+                <SelectValue placeholder={t("Filtrar por estado")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Todos</SelectItem>
-                <SelectItem value="pending">Pendentes</SelectItem>
-                <SelectItem value="approved">Aprovados</SelectItem>
-                <SelectItem value="rejected">Rejeitados</SelectItem>
+                <SelectItem value="all">{t("Todos")}</SelectItem>
+                <SelectItem value="pending">{t("Pendentes")}</SelectItem>
+                <SelectItem value="approved">{t("Aprovados")}</SelectItem>
+                <SelectItem value="rejected">{t("Rejeitados")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -329,7 +331,7 @@ export default function AdminDepositos() {
             <div className="glass-card rounded-xl p-12 text-center">
               <CreditCard className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <h3 className="font-display text-lg font-semibold mb-2">
-                Nenhum depósito encontrado
+                {t("Nenhum depósito encontrado")}
               </h3>
               <p className="text-muted-foreground">
                 Não existem depósitos com o estado selecionado.
@@ -353,7 +355,7 @@ export default function AdminDepositos() {
                         </div>
                         <div>
                           <h3 className="font-semibold">
-                            {deposit.amount_kz.toLocaleString()} Kz → {deposit.credits_amount} créditos
+                            {deposit.amount_kz.toLocaleString()} Kz → {deposit.credits_amount} {t("créditos")}
                           </h3>
                           <p className="brand-card-muted text-sm">
                             {formatDate(deposit.created_at)}
@@ -379,7 +381,7 @@ export default function AdminDepositos() {
                           onClick={() => openDepositDetail(deposit)}
                         >
                           <Eye className="w-4 h-4 mr-2" />
-                          Ver detalhes
+                          {t("Ver detalhes")}
                         </Button>
 
                         <Button
@@ -405,7 +407,7 @@ export default function AdminDepositos() {
         <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto bg-card">
           <DialogHeader>
             <DialogTitle className="font-display text-xl">
-              Detalhes do Depósito
+              {t("Detalhes do Depósito")}
             </DialogTitle>
           </DialogHeader>
 
@@ -413,38 +415,38 @@ export default function AdminDepositos() {
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-muted-foreground">Valor</p>
+                  <p className="text-muted-foreground">{t("Valor")}</p>
                   <p className="font-medium text-lg">{selectedDeposit.amount_kz.toLocaleString()} Kz</p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">Créditos</p>
+                  <p className="text-muted-foreground">{t("Créditos")}</p>
                   <p className="font-medium text-lg text-primary">{selectedDeposit.credits_amount}</p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">Método de pagamento</p>
+                  <p className="text-muted-foreground">{t("Método de pagamento")}</p>
                   <p className="font-medium">{paymentMethodLabels[selectedDeposit.payment_method || ''] || 'Transferência bancária (registo antigo)'}</p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">Usuário</p>
+                  <p className="text-muted-foreground">{t("Usuário")}</p>
                   <p className="font-medium">{selectedDeposit.profiles?.full_name}</p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">E-mail</p>
+                  <p className="text-muted-foreground">{t("E-mail")}</p>
                   <p className="font-medium">{selectedDeposit.profiles?.email}</p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">Data</p>
+                  <p className="text-muted-foreground">{t("Data")}</p>
                   <p className="font-medium">{formatDate(selectedDeposit.created_at)}</p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">Saldo Actual</p>
-                  <p className="font-medium">{selectedDeposit.profiles?.credits?.toFixed(1)} créditos</p>
+                  <p className="text-muted-foreground">{t("Saldo Actual")}</p>
+                  <p className="font-medium">{selectedDeposit.profiles?.credits?.toFixed(1)} {t("créditos")}</p>
                 </div>
               </div>
 
               {/* Proof Image */}
               <div>
-                <Label className="text-muted-foreground mb-3 block">Comprovativo</Label>
+                <Label className="text-muted-foreground mb-3 block">{t("Comprovativo")}</Label>
                 {proofUrl ? (
                   <div className="relative">
                     {selectedDeposit.proof_file_name.toLowerCase().endsWith('.pdf') ? (
@@ -458,14 +460,14 @@ export default function AdminDepositos() {
                             rel="noopener noreferrer"
                             className="text-sm text-primary hover:underline"
                           >
-                            Abrir PDF
+                            {t("Abrir PDF")}
                           </a>
                         </div>
                       </div>
                     ) : (
                       <img
                         src={proofUrl}
-                        alt="Comprovativo"
+                        alt={t("Comprovativo")}
                         className="w-full rounded-lg border border-border"
                       />
                     )}
@@ -480,7 +482,7 @@ export default function AdminDepositos() {
               {/* Admin Notes */}
               {selectedDeposit.status === 'pending' && (
                 <div>
-                  <Label htmlFor="notes">Notas (opcional)</Label>
+                  <Label htmlFor="notes">{t("Notas (opcional)")}</Label>
                   <Textarea
                     id="notes"
                     placeholder="Adicionar notas sobre este depósito..."
@@ -493,7 +495,7 @@ export default function AdminDepositos() {
 
               {selectedDeposit.admin_notes && selectedDeposit.status !== 'pending' && (
                 <div>
-                  <Label className="text-muted-foreground">Notas do Administrador</Label>
+                  <Label className="text-muted-foreground">{t("Notas do Administrador")}</Label>
                   <p className="mt-1 text-sm bg-secondary/50 rounded-lg p-3">
                     {selectedDeposit.admin_notes}
                   </p>
@@ -541,7 +543,7 @@ export default function AdminDepositos() {
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2 text-destructive">
               <AlertTriangle className="w-5 h-5" />
-              Eliminar Depósito
+              {t("Eliminar Depósito")}
             </AlertDialogTitle>
             <AlertDialogDescription>
               Tem a certeza que deseja eliminar este depósito de <strong>{deleteDeposit?.amount_kz.toLocaleString()} Kz</strong>?
@@ -552,7 +554,7 @@ export default function AdminDepositos() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeleting}>{t("Cancelar")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDeleteDeposit}
               disabled={isDeleting}
