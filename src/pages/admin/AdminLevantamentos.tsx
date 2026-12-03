@@ -358,7 +358,7 @@ export default function AdminLevantamentos() {
               {t("Valor:")} <span className="font-medium text-foreground">{processingWithdrawal?.amount_kz.toLocaleString()} Kz</span>
             </p>
             <div className="space-y-2">
-              <Label htmlFor="notes">Notas {processAction === 'rejected' && '(motivo)'}</Label>
+              <Label htmlFor="notes">{t("Notas")} {processAction === 'rejected' && '(motivo)'}</Label>
               <Textarea
                 id="notes"
                 value={adminNotes}
@@ -378,7 +378,7 @@ export default function AdminLevantamentos() {
               variant={processAction === 'approved' ? 'default' : 'destructive'}
             >
               {isProcessing && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-              {processAction === 'approved' ? 'Aprovar' : 'Rejeitar'}
+              {t(processAction === 'approved' ? 'Aprovar' : 'Rejeitar')}
             </Button>
           </DialogFooter>
         </DialogContent>
