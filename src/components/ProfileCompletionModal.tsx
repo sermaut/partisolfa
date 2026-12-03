@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { 
   Camera,
   Phone,
@@ -32,6 +33,7 @@ export function ProfileCompletionModal({
   userName,
   onComplete 
 }: ProfileCompletionModalProps) {
+  const { t } = useLanguage();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -148,10 +150,10 @@ export function ProfileCompletionModal({
       >
         <DialogHeader>
           <DialogTitle className="font-display text-xl">
-            Complete o seu Perfil
+            {t('Complete o seu Perfil')}
           </DialogTitle>
           <DialogDescription>
-            Para continuar, precisamos de algumas informações adicionais.
+            {t('Para continuar, precisamos de algumas informações adicionais.')}
           </DialogDescription>
         </DialogHeader>
 
@@ -181,11 +183,11 @@ export function ProfileCompletionModal({
               />
             </div>
             <Label className="mt-3 text-sm">
-              Foto de Perfil <span className="text-destructive">*</span>
+              {t('Foto de Perfil')} <span className="text-destructive">*</span>
             </Label>
             {!avatarFile && (
               <p className="text-xs text-muted-foreground">
-                Clique para seleccionar uma foto
+                {t('Clique para seleccionar uma foto')}
               </p>
             )}
           </div>
@@ -194,7 +196,7 @@ export function ProfileCompletionModal({
           <div className="space-y-2">
             <Label htmlFor="phone">
               <Phone className="w-4 h-4 inline mr-2" />
-              Número de Telefone <span className="text-destructive">*</span>
+              {t('Número de Telefone')} <span className="text-destructive">*</span>
             </Label>
             <Input
               id="phone"
@@ -215,10 +217,10 @@ export function ProfileCompletionModal({
             {isSaving ? (
               <>
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                {isUploading ? 'A carregar foto...' : 'A guardar...'}
+                {isUploading ? t('A carregar foto...') : t('A guardar...')}
               </>
             ) : (
-              'Continuar'
+              t('Continuar')
             )}
           </Button>
         </div>
