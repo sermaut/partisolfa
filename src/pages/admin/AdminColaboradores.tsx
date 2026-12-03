@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -105,6 +106,7 @@ const taskStatusConfig = {
 };
 
 export default function AdminColaboradores() {
+  const { t } = useLanguage();
   const { user, isAdmin, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -531,7 +533,7 @@ export default function AdminColaboradores() {
               <div>
                 <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-3">
                   <Users className="w-7 h-7 text-primary" />
-                  Colaboradores
+                  {t("Colaboradores")}
                 </h1>
                 <p className="text-muted-foreground mt-1">
                   {collaborators.length} colaborador{collaborators.length !== 1 ? 'es' : ''} registado{collaborators.length !== 1 ? 's' : ''}
@@ -540,7 +542,7 @@ export default function AdminColaboradores() {
             </div>
             <Button onClick={() => setShowAddDialog(true)} className="gap-2">
               <Plus className="w-4 h-4" />
-              Adicionar Colaborador
+              {t("Adicionar Colaborador")}
             </Button>
           </div>
 
@@ -548,7 +550,7 @@ export default function AdminColaboradores() {
           <div className="relative mb-6">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <Input
-              placeholder="Pesquisar por nome ou email..."
+              placeholder={t("Pesquisar por nome ou email...")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10"
@@ -623,7 +625,7 @@ export default function AdminColaboradores() {
                           }}
                         >
                           <ArrowUpDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 sm:mr-1" />
-                          <span className="hidden sm:inline">Saldo</span>
+                          <span className="hidden sm:inline">{t("Saldo")}</span>
                         </Button>
                         <Button
                           variant="outline"
@@ -645,7 +647,7 @@ export default function AdminColaboradores() {
                             setDeletingCompletelyCollaborator(collaborator);
                             setShowDeleteCompletelyDialog(true);
                           }}
-                          title="Eliminar completamente"
+                          title={t("Eliminar completamente")}
                         >
                           <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </Button>
@@ -657,7 +659,7 @@ export default function AdminColaboradores() {
                       <div className="px-3 sm:px-4 pb-3 sm:pb-4 border-t border-border pt-3 sm:pt-4 bg-muted/30">
                         {taskCount === 0 ? (
                           <p className="text-xs sm:text-sm text-muted-foreground text-center py-2">
-                            Nenhuma tarefa atribuída
+                            {t("Nenhuma tarefa atribuída")}
                           </p>
                         ) : (
                           <div className="space-y-2">
@@ -714,16 +716,16 @@ export default function AdminColaboradores() {
               <div className="icon-container-premium">
                 <Plus className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
               </div>
-              Adicionar Colaborador
+              {t("Adicionar Colaborador")}
             </ResponsiveDialogTitle>
           </ResponsiveDialogHeader>
           <ResponsiveDialogBody>
             <ResponsiveDialogSection delay={0.1} className="space-y-4">
               <div className="space-y-2">
-                <Label>Selecionar Utilizador</Label>
+                <Label>{t("Selecionar Utilizador")}</Label>
                 <Select value={selectedUserId} onValueChange={setSelectedUserId}>
                   <SelectTrigger className="bg-secondary">
-                    <SelectValue placeholder="Escolha um utilizador..." />
+                    <SelectValue placeholder={t("Escolha um utilizador...")} />
                   </SelectTrigger>
                   <SelectContent className="bg-card border-border max-h-60">
                     {allUsers.map((u) => (
@@ -743,7 +745,7 @@ export default function AdminColaboradores() {
           </ResponsiveDialogBody>
           <ResponsiveDialogFooter>
             <Button variant="outline" onClick={() => setShowAddDialog(false)} className="w-full sm:w-auto">
-              Cancelar
+              {t("Cancelar")}
             </Button>
             <Button onClick={handleAddCollaborator} disabled={!selectedUserId || isAdding} className="w-full sm:w-auto">
               {isAdding && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
@@ -761,21 +763,21 @@ export default function AdminColaboradores() {
               <div className="icon-container-premium">
                 <ArrowUpDown className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
               </div>
-              Editar Saldo
+              {t("Editar Saldo")}
             </ResponsiveDialogTitle>
           </ResponsiveDialogHeader>
           <ResponsiveDialogBody>
             <ResponsiveDialogSection delay={0.1} className="space-y-4">
               <div className="p-3 sm:p-4 modal-gradient-premium rounded-xl border border-primary/20">
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  Colaborador: <span className="font-medium text-foreground">{editingCollaborator?.full_name}</span>
+                  {t("Colaborador:")} <span className="font-medium text-foreground">{editingCollaborator?.full_name}</span>
                 </p>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-                  Saldo actual: <span className="font-medium text-primary">{editingCollaborator?.credits.toFixed(1)} créditos</span>
+                  {t("Saldo actual:")} <span className="font-medium text-primary">{editingCollaborator?.credits.toFixed(1)} {t("créditos")}</span>
                 </p>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="credits" className="text-sm">Novo saldo (créditos)</Label>
+                <Label htmlFor="credits" className="text-sm">{t("Novo saldo (créditos)")}</Label>
                 <Input
                   id="credits"
                   type="number"
@@ -791,7 +793,7 @@ export default function AdminColaboradores() {
           </ResponsiveDialogBody>
           <ResponsiveDialogFooter>
             <Button variant="outline" onClick={() => setShowEditDialog(false)} className="w-full sm:w-auto">
-              Cancelar
+              {t("Cancelar")}
             </Button>
             <Button onClick={handleUpdateCredits} disabled={newCredits === '' || isUpdating} className="w-full sm:w-auto">
               {isUpdating && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
@@ -805,14 +807,14 @@ export default function AdminColaboradores() {
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent className="bg-card max-w-[95vw] sm:max-w-md">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-base sm:text-lg">Remover Colaborador</AlertDialogTitle>
+            <AlertDialogTitle className="text-base sm:text-lg">{t("Remover Colaborador")}</AlertDialogTitle>
             <AlertDialogDescription className="text-left text-xs sm:text-sm">
               Tens a certeza que queres remover <strong>{deletingCollaborator?.full_name}</strong> da função de colaborador?
               O utilizador continuará a ter acesso à plataforma como utilizador regular.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex-col sm:flex-row gap-2">
-            <AlertDialogCancel className="w-full sm:w-auto">Cancelar</AlertDialogCancel>
+            <AlertDialogCancel className="w-full sm:w-auto">{t("Cancelar")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleRemoveCollaborator}
               className="bg-destructive hover:bg-destructive/90 w-full sm:w-auto"
@@ -830,19 +832,19 @@ export default function AdminColaboradores() {
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2 text-destructive text-base sm:text-lg">
               <Trash2 className="w-4 h-4 sm:w-5 sm:h-5" />
-              Eliminar Colaborador
+              {t("Eliminar Colaborador")}
             </AlertDialogTitle>
             <AlertDialogDescription className="text-left text-xs sm:text-sm">
               Tem a certeza que deseja eliminar <strong>{deletingCompletelyCollaborator?.full_name}</strong> completamente?
               <br /><br />
               Esta acção irá eliminar permanentemente:
               <ul className="list-disc list-inside mt-2 space-y-1 text-xs sm:text-sm">
-                <li>Perfil do colaborador</li>
-                <li>Todas as solicitações</li>
-                <li>Todos os depósitos</li>
-                <li>Todas as notificações</li>
-                <li>Todas as atribuições de tarefas</li>
-                <li>Todos os levantamentos</li>
+                <li>{t("Perfil do colaborador")}</li>
+                <li>{t("Todas as solicitações")}</li>
+                <li>{t("Todos os depósitos")}</li>
+                <li>{t("Todas as notificações")}</li>
+                <li>{t("Todas as atribuições de tarefas")}</li>
+                <li>{t("Todos os levantamentos")}</li>
                 <li>Todos os ficheiros associados</li>
               </ul>
               <br />
@@ -850,7 +852,7 @@ export default function AdminColaboradores() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex-col sm:flex-row gap-2">
-            <AlertDialogCancel disabled={isDeletingCompletely} className="w-full sm:w-auto">Cancelar</AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeletingCompletely} className="w-full sm:w-auto">{t("Cancelar")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDeleteCollaboratorCompletely}
               disabled={isDeletingCompletely}
