@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -10,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 
 export default function Register() {
+  const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -291,20 +293,20 @@ export default function Register() {
             </span>
           </Link>
 
-          <h1 className="font-display text-3xl font-bold mb-2">Criar Conta</h1>
+          <h1 className="font-display text-3xl font-bold mb-2">{t("Criar Conta")}</h1>
           <p className="text-muted-foreground mb-8">
             Preencha os dados abaixo para começar.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="fullName">Nome Completo</Label>
+              <Label htmlFor="fullName">{t("Nome Completo")}</Label>
               <div className="relative">
                 <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
                   id="fullName"
                   type="text"
-                  placeholder="O seu nome"
+                  placeholder={t("O seu nome")}
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   className="pl-10 bg-secondary border-border"
@@ -314,13 +316,13 @@ export default function Register() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="email">E-mail</Label>
+              <Label htmlFor="email">{t("E-mail")}</Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
                   id="email"
                   type="email"
-                  placeholder="seu@email.com"
+                  placeholder={t("seu@email.com")}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="pl-10 bg-secondary border-border"
@@ -330,7 +332,7 @@ export default function Register() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Palavra-passe</Label>
+              <Label htmlFor="password">{t("Palavra-passe")}</Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
@@ -356,13 +358,13 @@ export default function Register() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirmar Palavra-passe</Label>
+              <Label htmlFor="confirmPassword">{t("Confirmar Palavra-passe")}</Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
                   id="confirmPassword"
                   type={showPassword ? 'text' : 'password'}
-                  placeholder="Repetir palavra-passe"
+                  placeholder={t("Repetir palavra-passe")}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   className="pl-10 bg-secondary border-border"
@@ -418,11 +420,11 @@ export default function Register() {
             <p className="text-xs text-muted-foreground">
               Ao criar conta, concorda com os nossos{' '}
               <Link to="/termos" className="text-primary underline underline-offset-2">
-                Termos de Uso
+                {t("Termos de Uso")}
               </Link>{' '}
               e{' '}
               <Link to="/privacidade" className="text-primary underline underline-offset-2">
-                Política de Privacidade
+                {t("Política de Privacidade")}
               </Link>.
             </p>
 
@@ -440,7 +442,7 @@ export default function Register() {
           <p className="text-center mt-6 text-muted-foreground">
             Já tem uma conta?{' '}
             <Link to="/login" className="text-primary underline underline-offset-2 font-medium">
-              Entrar
+              {t("Entrar")}
             </Link>
           </p>
         </motion.div>
