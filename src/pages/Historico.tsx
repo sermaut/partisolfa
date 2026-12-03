@@ -137,7 +137,7 @@ export default function Historico() {
                 <span className="text-gradient-gold">{t("Histórico")}</span> {t("de Solicitações")}
               </h1>
               <p className="text-muted-foreground">
-                Acompanhe todas as suas solicitações e descarregue os resultados.
+                {t('Acompanhe todas as suas solicitações e descarregue os resultados.')}
               </p>
             </div>
 
