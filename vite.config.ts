@@ -6,6 +6,8 @@ import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
 
 const buildVersion = new Date().toISOString();
+// Workbox uses browser RequestInit here; the Node typings omit its cache option.
+const htmlFetchOptions = { cache: "no-store" } as unknown as RequestInit;
 
 const emitBuildVersion = (): Plugin => ({
   name: "partisolfa-build-version",
@@ -56,7 +58,7 @@ export default defineConfig(({ mode }) => ({
             urlPattern: ({ request }) => request.mode === "navigate",
             handler: "NetworkOnly",
             options: {
-              fetchOptions: { cache: "no-store" },
+              fetchOptions: htmlFetchOptions,
             },
           },
           {

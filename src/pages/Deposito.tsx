@@ -60,6 +60,40 @@ const PAYMENT_OPTIONS: Array<{
   },
 ];
 
+function PaymentMethodLogo({ method }: { method: PaymentMethod }) {
+  if (method === 'express') {
+    return (
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10" aria-hidden="true">
+        <svg viewBox="0 0 32 32" className="h-8 w-8">
+          <path className="fill-primary" d="M4 13.5c2.6-4.4 6.4-6.5 11.6-6.5h4.8V4l7.2 6.8-7.2 6.7v-3.1h-4.8c-3.1 0-5.3 1.2-7 3.7L4 13.5Z" />
+          <path className="fill-success" d="M28 18.5c-2.6 4.4-6.4 6.5-11.6 6.5h-4.8v3l-7.2-6.8 7.2-6.7v3.1h4.8c3.1 0 5.3-1.2 7-3.7l4.6 4.6Z" />
+        </svg>
+      </div>
+    );
+  }
+
+  if (method === 'unitel_money') {
+    return (
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-warning/15 text-warning" aria-hidden="true">
+        <svg viewBox="0 0 32 32" className="h-8 w-8" fill="none">
+          <path d="M7 6v11a9 9 0 0 0 18 0V6" className="stroke-current" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="23.5" cy="23.5" r="5.5" className="fill-primary" />
+          <path d="M23.5 20.5v6M25.2 21.8c-.4-.5-1-.8-1.8-.8-1 0-1.7.5-1.7 1.2 0 2 3.5.7 3.5 2.6 0 .7-.7 1.2-1.8 1.2-.8 0-1.5-.3-2-.9" className="stroke-primary-foreground" strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
+      <svg viewBox="0 0 32 32" className="h-8 w-8" fill="none">
+        <path d="M5 12 16 6l11 6H5Z" className="fill-warning" />
+        <path d="M7 14h18M8 25h16M6 28h20M10 15v9m6-9v9m6-9v9" className="stroke-primary" strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+}
+
 export default function Deposito() {
   const { t } = useLanguage();
   const { user, profile } = useAuth();
@@ -248,19 +282,34 @@ export default function Deposito() {
               className="space-y-3"
             >
               {PAYMENT_OPTIONS.map((option) => (
-                <div key={option.value} className={`flex items-start gap-3 rounded-xl border p-4 ${paymentMethod === option.value ? 'border-primary bg-primary/5' : 'border-border bg-card'}`}>
+                <div
+                  key={option.value}
+                  onClick={() => setPaymentMethod(option.value)}
+                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors hover:border-primary/50 focus-within:ring-2 focus-within:ring-ring ${paymentMethod === option.value ? 'border-primary bg-primary/5' : 'border-border bg-card'}`}
+                >
                   <RadioGroupItem value={option.value} id={`payment-${option.value}`} className="mt-1" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Label htmlFor={`payment-${option.value}`} className="cursor-pointer font-semibold">{t(option.label)}</Label>
+                  <PaymentMethodLogo method={option.value} />
+                  <Label htmlFor={`payment-${option.value}`} className="min-w-0 flex-1 cursor-pointer">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold">{t(option.label)}</span>
                       {option.recommended && <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-semibold text-success">{t("Recomendado")}</span>}
-                    </div>
-                    <p className="mt-1 flex items-start gap-2 break-words text-sm text-muted-foreground">
+                    </span>
+                    <span className="mt-1 flex items-start gap-2 break-words text-sm text-muted-foreground">
                       {option.value !== 'bai' && <Phone className="mt-0.5 h-4 w-4 shrink-0" />}
                       {option.value === 'bai' ? `${t(BANK_DETAILS.bank)} · IBAN ${BANK_DETAILS.iban}` : option.details}
-                    </p>
-                  </div>
-                  <Button type="button" variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => copyPaymentDetails(option)} aria-label={`${t("Copiar dados de")} ${t(option.label)}`}>
+                    </span>
+                  </Label>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 shrink-0"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      void copyPaymentDetails(option);
+                    }}
+                    aria-label={`${t("Copiar dados de")} ${t(option.label)}`}
+                  >
                     {copiedPayment === option.value ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
                   </Button>
                 </div>
