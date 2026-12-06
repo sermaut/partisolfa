@@ -3,3 +3,4 @@
 - Use shared semantic color-card variants for repeated informational cards, while keeping form controls, tables, and modal shells neutral so strong colors remain accessible and purposeful.
 - Keep customer reviews in a dedicated `public.task_reviews` table with authenticated owner/admin access through RLS, because reviews have distinct ownership and retention rules from tasks.
 - Store per-task voice/part counts on tasks and selected payment methods on deposits, preserving each record’s existing ownership rules so operational details stay with their records.
+- Credit deposit balances atomically in the database on the first pending-to-approved transition, preventing stale client balances and repeat crediting.

@@ -11,6 +11,11 @@ import {
   Eye,
   Loader2,
   FileImage,
+  FileText,
+  Download,
+  RotateCw,
+  ZoomIn,
+  ZoomOut,
   Trash2,
   AlertTriangle
 } from 'lucide-react';
@@ -27,12 +32,13 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from '@/components/ui/dialog';
+  ResponsiveDialog,
+  ResponsiveDialogContent,
+  ResponsiveDialogHeader,
+  ResponsiveDialogBody,
+  ResponsiveDialogFooter,
+  ResponsiveDialogTitle,
+} from '@/components/ui/responsive-dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import {
@@ -45,6 +51,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { canProcessPendingDeposit } from '@/lib/depositApproval';
 
 interface Deposit {
   id: string;
@@ -57,6 +64,7 @@ interface Deposit {
   payment_method: string | null;
   admin_notes: string | null;
   created_at: string;
+  proofPreviewUrl?: string;
   profiles?: {
     full_name: string;
     email: string;
@@ -76,6 +84,8 @@ const paymentMethodLabels: Record<string, string> = {
   unitel_money: 'Unitel Money',
 };
 
+const isImageProof = (fileName: string) => /\.(jpe?g|png)$/i.test(fileName);
+
 export default function AdminDepositos() {
   const { t } = useLanguage();
   const { user, isAdmin, isLoading: authLoading } = useAuth();
@@ -89,6 +99,10 @@ export default function AdminDepositos() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [adminNotes, setAdminNotes] = useState('');
   const [proofUrl, setProofUrl] = useState<string | null>(null);
+  const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  const [isProofLoading, setIsProofLoading] = useState(false);
+  const [proofZoom, setProofZoom] = useState(1);
+  const [proofRotation, setProofRotation] = useState(0);
   const [deleteDeposit, setDeleteDeposit] = useState<Deposit | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -117,20 +131,38 @@ export default function AdminDepositos() {
       const { data, error } = await query;
       if (error) throw error;
 
-      // Fetch user profiles for each deposit
-      const depositsWithProfiles = await Promise.all(
-        (data || []).map(async (deposit) => {
-          const { data: profileData } = await supabase
-            .from('profiles')
-            .select('full_name, email, credits')
-            .eq('user_id', deposit.user_id)
-            .single();
-          
-          return { ...deposit, profiles: profileData };
-        })
-      );
+      const rows = data || [];
+      const userIds = [...new Set(rows.map((deposit) => deposit.user_id))];
+      const imageProofs = rows.filter((deposit) => isImageProof(deposit.proof_file_name));
 
-      setDeposits(depositsWithProfiles);
+      const profilesRequest = userIds.length
+        ? supabase.from('profiles').select('user_id, full_name, email, credits').in('user_id', userIds)
+        : Promise.resolve({ data: [], error: null });
+      const previewsRequest = imageProofs.length
+        ? supabase.storage.from('deposit-proofs').createSignedUrls(
+            imageProofs.map((deposit) => deposit.proof_file_path),
+            3600,
+          )
+        : Promise.resolve({ data: [], error: null });
+
+      const [profilesResult, previewsResult] = await Promise.all([profilesRequest, previewsRequest]);
+      if (profilesResult.error) throw profilesResult.error;
+
+      const profilesByUser = new Map(
+        (profilesResult.data || []).map((profile) => [profile.user_id, profile] as const),
+      );
+      const previewsByPath = new Map<string, string>();
+      if (!previewsResult.error) {
+        for (const preview of previewsResult.data || []) {
+          if (preview.path && preview.signedUrl) previewsByPath.set(preview.path, preview.signedUrl);
+        }
+      }
+
+      setDeposits(rows.map((deposit) => ({
+        ...deposit,
+        profiles: profilesByUser.get(deposit.user_id),
+        proofPreviewUrl: previewsByPath.get(deposit.proof_file_path),
+      })));
     } catch (error) {
       console.error('Error fetching deposits:', error);
       toast({
@@ -146,21 +178,42 @@ export default function AdminDepositos() {
   const openDepositDetail = async (deposit: Deposit) => {
     setSelectedDeposit(deposit);
     setAdminNotes(deposit.admin_notes || '');
-    
-    // Get proof URL
-    const { data } = await supabase.storage
-      .from('deposit-proofs')
-      .createSignedUrl(deposit.proof_file_path, 3600);
-    
-    if (data) {
-      setProofUrl(data.signedUrl);
+    setProofUrl(null);
+    setDownloadUrl(null);
+    setProofZoom(1);
+    setProofRotation(0);
+    setIsProofLoading(true);
+
+    try {
+      const storage = supabase.storage.from('deposit-proofs');
+      const [previewResult, downloadResult] = await Promise.all([
+        storage.createSignedUrl(deposit.proof_file_path, 3600),
+        storage.createSignedUrl(deposit.proof_file_path, 3600, { download: deposit.proof_file_name }),
+      ]);
+
+      if (previewResult.error) throw previewResult.error;
+      if (!previewResult.data) throw new Error('Proof preview is unavailable');
+      setProofUrl(previewResult.data.signedUrl);
+      if (downloadResult.data?.signedUrl) setDownloadUrl(downloadResult.data.signedUrl);
+    } catch (error) {
+      console.error('Error loading deposit proof:', error);
+      toast({
+        title: t('Erro'),
+        description: t('Não foi possível carregar o comprovativo.'),
+        variant: 'destructive',
+      });
+    } finally {
+      setIsProofLoading(false);
     }
   };
 
   const closeDialog = () => {
     setSelectedDeposit(null);
     setProofUrl(null);
+    setDownloadUrl(null);
     setAdminNotes('');
+    setProofZoom(1);
+    setProofRotation(0);
   };
 
   const processDeposit = async (action: 'approve' | 'reject') => {
@@ -170,29 +223,31 @@ export default function AdminDepositos() {
     try {
       const newStatus = action === 'approve' ? 'approved' : 'rejected';
 
-      // Update deposit status
-      const { error: depositError } = await supabase
+      // The database applies approved credits atomically with this status change.
+      const { data: processedDeposit, error: depositError } = await supabase
         .from('deposits')
         .update({ 
           status: newStatus,
           admin_notes: adminNotes || null
         })
-        .eq('id', selectedDeposit.id);
+        .eq('id', selectedDeposit.id)
+        .eq('status', 'pending')
+        .select('id')
+        .maybeSingle();
 
       if (depositError) throw depositError;
+      if (!processedDeposit) {
+        toast({
+          title: t('Depósito já processado'),
+          description: t('Este pedido já não está pendente. A lista foi actualizada.'),
+        });
+        closeDialog();
+        await fetchDeposits();
+        return;
+      }
 
-      // If approved, add credits to user
+      // Notify the customer after the atomic database update succeeds.
       if (action === 'approve') {
-        const newCredits = (selectedDeposit.profiles?.credits || 0) + selectedDeposit.credits_amount;
-        
-        const { error: profileError } = await supabase
-          .from('profiles')
-          .update({ credits: newCredits })
-          .eq('user_id', selectedDeposit.user_id);
-
-        if (profileError) throw profileError;
-
-        // Send success notification
         await supabase.from('notifications').insert({
           user_id: selectedDeposit.user_id,
           title: 'Depósito aprovado!',
@@ -215,7 +270,7 @@ export default function AdminDepositos() {
       });
 
       closeDialog();
-      fetchDeposits();
+      void fetchDeposits();
     } catch (error) {
       console.error('Error processing deposit:', error);
       toast({

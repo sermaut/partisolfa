@@ -7,3 +7,5 @@
 - [ ] Harmonize cards across the site with the vivid homepage/dashboard palette, preserving legibility and functionality.
 - [ ] Restore customer task reviews in Lovable Cloud with owner/admin access controls.
 - [ ] Passo 1: actualizar preços por voz/partição, métodos de depósito com comprovativo obrigatório, ligações legais e bordas dos cartões de serviços.
+- [ ] Depósitos: creditar saldo atomicamente uma única vez na aprovação e actualizar o saldo do utilizador em tempo real.
+- [ ] Comprovativos: miniaturas na administração, visualização de imagens/PDF, zoom, rotação e confirmação antes do envio.
