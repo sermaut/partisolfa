@@ -51,7 +51,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { canProcessPendingDeposit } from '@/lib/depositApproval';
 
 interface Deposit {
   id: string;
@@ -458,16 +457,18 @@ export default function AdminDepositos() {
       </div>
 
       {/* Deposit Detail Dialog */}
-      <Dialog open={!!selectedDeposit} onOpenChange={(open) => !open && closeDialog()}>
-        <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto bg-card">
-          <DialogHeader>
-            <DialogTitle className="font-display text-xl">
+      <ResponsiveDialog open={!!selectedDeposit} onOpenChange={(open) => !open && closeDialog()}>
+        <ResponsiveDialogContent className="max-w-xl bg-card">
+          <ResponsiveDialogHeader>
+            <ResponsiveDialogTitle className="font-display text-xl">
               {t("Detalhes do Depósito")}
-            </DialogTitle>
-          </DialogHeader>
+            </ResponsiveDialogTitle>
+          </ResponsiveDialogHeader>
 
           {selectedDeposit && (
-            <div className="space-y-6">
+            <>
+              <ResponsiveDialogBody>
+                <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <p className="text-muted-foreground">{t("Valor")}</p>
@@ -557,9 +558,12 @@ export default function AdminDepositos() {
                 </div>
               )}
 
+                </div>
+              </ResponsiveDialogBody>
+
               {/* Actions */}
               {selectedDeposit.status === 'pending' && (
-                <DialogFooter className="gap-2">
+                <ResponsiveDialogFooter className="gap-2">
                   <Button
                     variant="outline"
                     onClick={() => processDeposit('reject')}
@@ -585,12 +589,12 @@ export default function AdminDepositos() {
                     )}
                     Aprovar
                   </Button>
-                </DialogFooter>
+                </ResponsiveDialogFooter>
               )}
-            </div>
+            </>
           )}
-        </DialogContent>
-      </Dialog>
+        </ResponsiveDialogContent>
+      </ResponsiveDialog>
 
       {/* Delete Confirmation Dialog */}
       <AlertDialog open={!!deleteDeposit} onOpenChange={(open) => !open && setDeleteDeposit(null)}>
