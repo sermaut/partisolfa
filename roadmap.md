@@ -9,3 +9,5 @@
 - [ ] Passo 1: actualizar preços por voz/partição, métodos de depósito com comprovativo obrigatório, ligações legais e bordas dos cartões de serviços.
 - [ ] Depósitos: creditar saldo atomicamente uma única vez na aprovação e actualizar o saldo do utilizador em tempo real.
 - [ ] Comprovativos: miniaturas na administração, visualização de imagens/PDF, zoom, rotação e confirmação antes do envio.
+- [x] Enriquecer as avaliações administrativas com nome do cliente e título da solicitação.
+- [x] Auditar o fluxo dos códigos de convite e identificar falhas de validação e registo.
