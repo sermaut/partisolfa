@@ -1,5 +1,5 @@
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
@@ -49,9 +49,10 @@ const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const MAX_FILES = 10;
 
 interface UploadedFile {
+  id: string;
   file: File;
   type: 'audio' | 'image' | 'document';
-  preview?: string;
+  preview: string;
 }
 
 export default function NovaSolicitacao() {
@@ -69,6 +70,12 @@ export default function NovaSolicitacao() {
   const [resultFormat, setResultFormat] = useState<'pdf' | 'audio' | 'image'>('pdf');
   const [resultComment, setResultComment] = useState('');
   const [files, setFiles] = useState<UploadedFile[]>([]);
+  const [selectedFileIds, setSelectedFileIds] = useState<string[]>([]);
+  const filesRef = useRef<UploadedFile[]>([]);
+  filesRef.current = files;
+  useEffect(() => () => {
+    filesRef.current.forEach((uploadedFile) => URL.revokeObjectURL(uploadedFile.preview));
+  }, []);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showFormModal, setShowFormModal] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<FileProgress[]>([]);
@@ -129,20 +136,52 @@ export default function NovaSolicitacao() {
         });
         return;
       }
-      const uploadedFile: UploadedFile = { file, type: fileType };
-      if (fileType === 'image') uploadedFile.preview = URL.createObjectURL(file);
-      newFiles.push(uploadedFile);
+      const alreadyAdded = [...files, ...newFiles].some((existing) =>
+        existing.file.name === file.name &&
+        existing.file.size === file.size &&
+        existing.file.lastModified === file.lastModified &&
+        existing.file.type === file.type,
+      );
+      if (alreadyAdded) {
+        toast({ title: 'Ficheiro duplicado', description: `${file.name}: ${t('já foi adicionado.')}`, variant: 'destructive' });
+        return;
+      }
+      newFiles.push({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        file,
+        type: fileType,
+        preview: URL.createObjectURL(file),
+      });
     });
 
     setFiles((prev) => [...prev, ...newFiles]);
   };
 
-  const removeFile = (index: number) => {
+  const removeFiles = (ids: string[]) => {
+    const idsToRemove = new Set(ids);
     setFiles((prev) => {
-      const file = prev[index];
-      if (file.preview) URL.revokeObjectURL(file.preview);
-      return prev.filter((_, i) => i !== index);
+      prev.forEach((uploadedFile) => {
+        if (idsToRemove.has(uploadedFile.id)) URL.revokeObjectURL(uploadedFile.preview);
+      });
+      return prev.filter((uploadedFile) => !idsToRemove.has(uploadedFile.id));
     });
+    setSelectedFileIds((prev) => prev.filter((id) => !idsToRemove.has(id)));
+  };
+
+  const removeFile = (id: string) => removeFiles([id]);
+
+  const removeAllFiles = () => {
+    if (!window.confirm(t('Tem a certeza de que pretende remover todos os anexos?'))) return;
+    removeFiles(files.map((uploadedFile) => uploadedFile.id));
+    setUploadProgress([]);
+  };
+
+  const toggleFileSelection = (id: string, checked: boolean) => {
+    setSelectedFileIds((prev) => checked ? [...prev, id] : prev.filter((item) => item !== id));
+  };
+
+  const toggleSelectAll = () => {
+    setSelectedFileIds((prev) => prev.length === files.length ? [] : files.map((uploadedFile) => uploadedFile.id));
   };
 
   const getFileIcon = (type: 'audio' | 'image' | 'document') => {
@@ -495,52 +534,67 @@ export default function NovaSolicitacao() {
 
                   {files.length > 0 && (
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-xs text-muted-foreground">
-                          {files.length} ficheiro{files.length > 1 ? 's' : ''} selecionado{files.length > 1 ? 's' : ''}
+                          {files.length} ficheiro{files.length > 1 ? 's' : ''} anexado{files.length > 1 ? 's' : ''} · {(files.reduce((total, item) => total + item.file.size, 0) / (1024 * 1024)).toFixed(1)} MB no total
                         </p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Button type="button" variant="outline" size="sm" className="h-7 text-xs" onClick={toggleSelectAll} disabled={isSubmitting}>
+                            {selectedFileIds.length === files.length ? t('Desmarcar todos') : t('Selecionar todos')}
+                          </Button>
+                          {selectedFileIds.length > 0 && (
+                            <Button type="button" variant="ghost" size="sm" className="h-7 text-xs text-destructive hover:text-destructive" onClick={() => removeFiles(selectedFileIds)} disabled={isSubmitting}>
+                              <X className="mr-1 h-3.5 w-3.5" /> Remover selecionados ({selectedFileIds.length})
+                            </Button>
+                          )}
                         <Button
                           type="button"
                           variant="ghost"
                           size="sm"
                           className="h-7 text-xs text-destructive hover:text-destructive"
-                          onClick={() => {
-                            files.forEach((f) => f.preview && URL.revokeObjectURL(f.preview));
-                            setFiles([]);
-                            setUploadProgress([]);
-                          }}
+                          onClick={removeAllFiles}
+                          disabled={isSubmitting}
                           aria-label={t("Remover todos os ficheiros selecionados")}
                         >
                           <X className="w-3.5 h-3.5 mr-1" />
                           {t("Remover todos")}
                         </Button>
+                        </div>
                       </div>
-                      <ul className="space-y-2" aria-label={t("Ficheiros selecionados")}>
-                        {files.map((file, index) => (
-                          <li
-                            key={index}
-                            className={`${file.type === 'audio' ? 'surface-violet' : file.type === 'image' ? 'surface-green' : 'surface-blue'} flex items-center justify-between gap-3 rounded-xl border p-3`}
-                          >
-                            <div className="flex min-w-0 items-center gap-3">
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-card/70 shadow-sm">
-                                {getFileIcon(file.type)}
-                              </div>
-                              <div className="min-w-0">
-                                <span className="block break-words text-sm font-semibold text-foreground">{file.file.name}</span>
-                                <span className="mt-0.5 block text-xs text-muted-foreground">
-                                  {(file.file.size / (1024 * 1024)).toFixed(1)} MB · {file.type === 'audio' ? 'Áudio' : file.type === 'image' ? 'Imagem' : 'Documento PDF'}
-                                </span>
+                      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label={t("Ficheiros selecionados")}>
+                        {files.map((file) => (
+                          <li key={file.id} className={`${file.type === 'audio' ? 'surface-violet' : file.type === 'image' ? 'surface-green' : 'surface-blue'} min-w-0 overflow-hidden rounded-xl border p-3`}>
+                            <div className="mb-2 flex items-start gap-2">
+                              <input
+                                type="checkbox"
+                                checked={selectedFileIds.includes(file.id)}
+                                onChange={(event) => toggleFileSelection(file.id, event.target.checked)}
+                                disabled={isSubmitting}
+                                aria-label={`${t('Selecionar')} ${file.file.name}`}
+                                className="mt-1 h-4 w-4 shrink-0 accent-primary"
+                              />
+                              <div className="flex min-w-0 flex-1 items-start gap-2">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-card/70">{getFileIcon(file.type)}</div>
+                                <div className="min-w-0 flex-1">
+                                  <span className="block break-words text-sm font-semibold text-foreground">{file.file.name}</span>
+                                  <span className="mt-0.5 block text-xs text-muted-foreground">{(file.file.size / (1024 * 1024)).toFixed(1)} MB · {file.type === 'audio' ? 'Áudio' : file.type === 'image' ? 'Imagem' : 'PDF'}</span>
+                                </div>
+                                <Button type="button" variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => removeFile(file.id)} disabled={isSubmitting} aria-label={`${t('Remover')} ${file.file.name}`}>
+                                  <X className="h-4 w-4" />
+                                </Button>
                               </div>
                             </div>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="h-7 w-7 shrink-0"
-                              onClick={() => removeFile(index)}
-                              aria-label={`${t('Remover')} ${file.file.name}`}
-                            >
-                              <X className="w-4 h-4" />
-                            </Button>
+                            {file.type === 'image' && (
+                              <a href={file.preview} target="_blank" rel="noreferrer" aria-label={`${t('Ampliar imagem')} ${file.file.name}`} className="block overflow-hidden rounded-lg border border-border/70 bg-background/50">
+                                <img src={file.preview} alt={file.file.name} className="h-40 w-full object-contain" />
+                              </a>
+                            )}
+                            {file.type === 'document' && (
+                              <iframe title={`${t('Pré-visualização do PDF')} — ${file.file.name}`} src={file.preview} className="h-56 w-full rounded-lg border border-border bg-background" />
+                            )}
+                            {file.type === 'audio' && (
+                              <audio controls preload="metadata" src={file.preview} className="w-full" aria-label={`${t('Reproduzir')} ${file.file.name}`} />
+                            )}
                           </li>
                         ))}
                       </ul>
