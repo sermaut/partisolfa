@@ -28,9 +28,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
-  ResponsiveDialogHeader,
   ResponsiveDialogBody,
-  ResponsiveDialogFooter,
   ResponsiveDialogTitle,
   ResponsiveDialogSection,
 } from '@/components/ui/responsive-dialog';
@@ -422,18 +420,17 @@ export default function NovaSolicitacao() {
       {/* Form Modal */}
       <ResponsiveDialog open={showFormModal} onOpenChange={setShowFormModal}>
         <ResponsiveDialogContent variant="premium" size="xl" className="h-[calc(100dvh-2rem)] sm:h-[min(90dvh,52rem)]">
-          <ResponsiveDialogHeader>
-            <ResponsiveDialogTitle className="flex items-center gap-3">
-              <div className="icon-container-premium">
-              {serviceType === 'arranjo' ? <FileMusic className="w-5 h-5 text-primary" /> :
-                 <Music className="w-5 h-5 text-primary" />}
+          <ResponsiveDialogBody className="h-full">
+            <div className="space-y-5 pb-2">
+              <div className="pt-4 pr-10 sm:pt-6">
+                <ResponsiveDialogTitle className="flex items-center gap-3">
+                  <div className="icon-container-premium">
+                    {serviceType === 'arranjo' ? <FileMusic className="w-5 h-5 text-primary" /> :
+                      <Music className="w-5 h-5 text-primary" />}
+                  </div>
+                  {t("Nova Solicitação")}
+                </ResponsiveDialogTitle>
               </div>
-              {t("Nova Solicitação")}
-            </ResponsiveDialogTitle>
-
-          </ResponsiveDialogHeader>
-          <ResponsiveDialogBody>
-            <div className="space-y-5">
               <ResponsiveDialogSection delay={0.1}>
                 <div className="space-y-2">
                   <Label htmlFor="modal-title">{t("Título *")}</Label>
@@ -604,19 +601,19 @@ export default function NovaSolicitacao() {
                   <UploadProgressList items={uploadProgress} />
                 </div>
               </ResponsiveDialogSection>
+
+              <Button
+                type="button"
+                variant="premium"
+                onClick={handleSubmit}
+                disabled={isSubmitting || !title || files.length === 0}
+                className="w-full"
+              >
+                {isSubmitting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                Enviar ({serviceCost} {serviceCost === 1 ? 'crédito' : 'créditos'} · {serviceKz} Kz)
+              </Button>
             </div>
           </ResponsiveDialogBody>
-          <ResponsiveDialogFooter className="bg-card">
-            <Button
-              variant="premium"
-              onClick={handleSubmit}
-              disabled={isSubmitting || !title || files.length === 0}
-              className="w-full"
-            >
-              {isSubmitting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-              Enviar ({serviceCost} {serviceCost === 1 ? 'crédito' : 'créditos'} · {serviceKz} Kz)
-            </Button>
-          </ResponsiveDialogFooter>
         </ResponsiveDialogContent>
       </ResponsiveDialog>
     </Layout>
