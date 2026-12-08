@@ -421,7 +421,7 @@ export default function NovaSolicitacao() {
 
       {/* Form Modal */}
       <ResponsiveDialog open={showFormModal} onOpenChange={setShowFormModal}>
-        <ResponsiveDialogContent variant="premium" size="xl">
+        <ResponsiveDialogContent variant="premium" size="xl" className="h-[calc(100dvh-2rem)] sm:h-[min(90dvh,52rem)]">
           <ResponsiveDialogHeader>
             <ResponsiveDialogTitle className="flex items-center gap-3">
               <div className="icon-container-premium">
@@ -606,15 +606,12 @@ export default function NovaSolicitacao() {
               </ResponsiveDialogSection>
             </div>
           </ResponsiveDialogBody>
-          <ResponsiveDialogFooter>
-            <Button variant="outline" onClick={() => setShowFormModal(false)} className="w-full sm:w-auto">
-              {t("Cancelar")}
-            </Button>
+          <ResponsiveDialogFooter className="bg-card">
             <Button
               variant="premium"
               onClick={handleSubmit}
               disabled={isSubmitting || !title || files.length === 0}
-              className="w-full sm:w-auto"
+              className="w-full"
             >
               {isSubmitting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
               Enviar ({serviceCost} {serviceCost === 1 ? 'crédito' : 'créditos'} · {serviceKz} Kz)
