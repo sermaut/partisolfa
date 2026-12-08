@@ -38,13 +38,13 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     emitBuildVersion(),
     VitePWA({
-      // Prompt mode lets the application delay activation while a form is dirty.
-      registerType: "prompt",
+      // Automatically activate new service workers and reload open application tabs.
+      registerType: "autoUpdate",
       injectRegister: false,
       includeAssets: ["favicon.ico", "robots.txt"],
       workbox: {
         clientsClaim: true,
-        skipWaiting: false,
+        skipWaiting: true,
         cleanupOutdatedCaches: true,
         // Always request the current HTML from the hosting server.
         navigateFallback: null,
