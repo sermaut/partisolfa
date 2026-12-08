@@ -107,7 +107,7 @@ interface ResponsiveDialogBodyProps {
 }
 
 const ResponsiveDialogBody = ({ className, children }: ResponsiveDialogBodyProps) => (
-  <div className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6", className)}>
+  <div className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y px-4 sm:px-6", className)}>
     <div className="pb-4">
       {children}
     </div>
