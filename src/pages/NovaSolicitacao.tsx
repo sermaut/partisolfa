@@ -420,7 +420,7 @@ export default function NovaSolicitacao() {
       {/* Form Modal */}
       <ResponsiveDialog open={showFormModal} onOpenChange={setShowFormModal}>
         <ResponsiveDialogContent variant="premium" size="xl" className="h-[calc(100dvh-2rem)] sm:h-[min(90dvh,52rem)]">
-          <ResponsiveDialogBody className="h-full">
+          <ResponsiveDialogBody>
             <div className="space-y-5 pb-2">
               <div className="pt-4 pr-10 sm:pt-6">
                 <ResponsiveDialogTitle className="flex items-center gap-3">
