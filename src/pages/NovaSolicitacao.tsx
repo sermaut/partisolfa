@@ -539,7 +539,7 @@ export default function NovaSolicitacao() {
                           {files.length} ficheiro{files.length > 1 ? 's' : ''} anexado{files.length > 1 ? 's' : ''} · {(files.reduce((total, item) => total + item.file.size, 0) / (1024 * 1024)).toFixed(1)} MB no total
                         </p>
                         <div className="flex flex-wrap items-center gap-2">
-                          <Button type="button" variant="outline" size="sm" className="h-7 text-xs" onClick={toggleSelectAll}>
+                          <Button type="button" variant="outline" size="sm" className="h-7 text-xs" onClick={toggleSelectAll} disabled={isSubmitting}>
                             {selectedFileIds.length === files.length ? t('Desmarcar todos') : t('Selecionar todos')}
                           </Button>
                           {selectedFileIds.length > 0 && (
@@ -553,11 +553,13 @@ export default function NovaSolicitacao() {
                           size="sm"
                           className="h-7 text-xs text-destructive hover:text-destructive"
                           onClick={removeAllFiles}
+                          disabled={isSubmitting}
                           aria-label={t("Remover todos os ficheiros selecionados")}
                         >
                           <X className="w-3.5 h-3.5 mr-1" />
                           {t("Remover todos")}
                         </Button>
+                        </div>
                       </div>
                       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label={t("Ficheiros selecionados")}>
                         {files.map((file) => (
