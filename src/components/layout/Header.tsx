@@ -15,7 +15,7 @@ import {
   History,
   Users
 } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -32,7 +32,7 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 export function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(true);
   const { t } = useLanguage();
   const [unreadCount, setUnreadCount] = useState(0);
   const { user, profile, isAdmin, isCollaborator, signOut } = useAuth();
@@ -59,8 +59,14 @@ export function Header() {
     };
   }, [isMenuOpen]);
 
+  const previousPath = useRef(location.pathname);
+
   useEffect(() => {
-    setIsMenuOpen(false);
+    // Keep the initial drawer open; close it only when the route actually changes.
+    if (previousPath.current !== location.pathname) {
+      previousPath.current = location.pathname;
+      setIsMenuOpen(false);
+    }
   }, [location.pathname]);
 
   useEffect(() => {
