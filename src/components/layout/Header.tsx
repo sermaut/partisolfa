@@ -59,15 +59,14 @@ export function Header() {
     };
   }, [isMenuOpen]);
 
-  const hasMountedPath = useRef(false);
+  const previousPath = useRef(location.pathname);
 
   useEffect(() => {
-    // Keep the initial drawer open on first entry; close it on later route changes.
-    if (!hasMountedPath.current) {
-      hasMountedPath.current = true;
-      return;
+    // Keep the initial drawer open; close it only when the route actually changes.
+    if (previousPath.current !== location.pathname) {
+      previousPath.current = location.pathname;
+      setIsMenuOpen(false);
     }
-    setIsMenuOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
